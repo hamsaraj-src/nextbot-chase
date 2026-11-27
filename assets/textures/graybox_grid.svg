@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- 1 m graybox grid cell (original). Lines on two edges so tiles share one line. -->
+  <rect width="256" height="256" fill="#e6e6e6"/>
+  <rect width="256" height="6" fill="#8c8c8c"/>
+  <rect width="6" height="256" fill="#8c8c8c"/>
+  <rect y="127" width="256" height="2" fill="#bdbdbd"/>
+  <rect x="127" width="2" height="256" fill="#bdbdbd"/>
+</svg>

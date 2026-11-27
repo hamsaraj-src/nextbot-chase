@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560">
+  <!-- Placeholder A "Grinner": original art for Nextbot Chase -->
+  <rect x="20" y="40" width="360" height="480" rx="150" fill="#e8452c" stroke="#111" stroke-width="14"/>
+  <circle cx="130" cy="210" r="78" fill="#fff" stroke="#111" stroke-width="12"/>
+  <circle cx="275" cy="200" r="92" fill="#fff" stroke="#111" stroke-width="12"/>
+  <circle cx="150" cy="225" r="26" fill="#111"/>
+  <circle cx="250" cy="180" r="30" fill="#111"/>
+  <path d="M80 360 Q200 500 320 360 Z" fill="#111"/>
+  <rect x="120" y="362" width="36" height="36" fill="#fff"/>
+  <rect x="166" y="362" width="36" height="42" fill="#fff"/>
+  <rect x="212" y="362" width="36" height="40" fill="#fff"/>
+  <rect x="258" y="362" width="30" height="30" fill="#fff"/>
+</svg>

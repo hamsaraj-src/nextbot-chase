@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560">
+  <!-- Placeholder C "Ghost": original art for Nextbot Chase -->
+  <path d="M30 520 L30 210 Q30 30 200 30 Q370 30 370 210 L370 520 L310 470 L255 520 L200 470 L145 520 L90 470 Z" fill="#8e44d9" stroke="#111" stroke-width="14" stroke-linejoin="round"/>
+  <ellipse cx="135" cy="210" rx="48" ry="70" fill="#111"/>
+  <ellipse cx="265" cy="210" rx="48" ry="70" fill="#111"/>
+  <circle cx="150" cy="185" r="14" fill="#fff"/>
+  <circle cx="280" cy="185" r="14" fill="#fff"/>
+  <ellipse cx="200" cy="360" rx="46" ry="58" fill="#111"/>
+  <ellipse cx="85" cy="310" rx="30" ry="18" fill="#ff8fc8"/>
+  <ellipse cx="315" cy="310" rx="30" ry="18" fill="#ff8fc8"/>
+</svg>
