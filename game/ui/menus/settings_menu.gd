@@ -29,6 +29,7 @@ const TOGGLES: Dictionary[String, String] = {
 	"invert_y": "Invert look up/down",
 	"fullscreen": "Fullscreen",
 	"vsync": "V-Sync",
+	"camera_effects": "Lens & motion blur",
 }
 ## Volume slider -> the toggle that mutes it (slider greys out when the toggle is off).
 const SLIDER_ENABLED_BY: Dictionary[String, String] = {
@@ -39,7 +40,7 @@ const SLIDER_ENABLED_BY: Dictionary[String, String] = {
 const SECTIONS: Dictionary[String, Array] = {
 	"AUDIO": ["master_volume", "music_enabled", "music_volume", "sfx_enabled", "sfx_volume"],
 	"CONTROLS": ["mouse_sensitivity", "invert_y"],
-	"DISPLAY": ["fov", "fullscreen", "vsync"],
+	"DISPLAY": ["fov", "camera_effects", "fullscreen", "vsync"],
 }
 const DESKTOP_ONLY: Array[String] = ["fullscreen", "vsync"]
 

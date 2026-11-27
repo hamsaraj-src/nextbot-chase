@@ -1,21 +1,25 @@
 [gd_resource type="Resource" script_class="NextbotData" format=3]
 
 [ext_resource type="Script" path="res://game/nextbot/nextbot_data.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/nextbots/placeholder_a.svg" id="2_face"]
+[ext_resource type="Texture2D" path="res://assets/sprites/chasers/stretcher.png" id="2_face"]
+[ext_resource type="Resource" path="res://game/nextbot/looks/stretcher_look.tres" id="5_look"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_clap.wav" id="6_clap"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_bot_grinner.wav" id="3_sound"]
 
 [resource]
 script = ExtResource("1_script")
-display_name = "Placeholder A (Grinner)"
+display_name = "Stretcher"
 face = ExtResource("2_face")
 tint = Color(1, 1, 1, 1)
-height = 2.2
+height = 2.35
 shadow_size = 1.4
+figure = ExtResource("5_look")
 sound = ExtResource("3_sound")
 sound_pitch = 1.0
 sound_volume_db = 0.0
 sound_full_distance = 3.0
 sound_max_distance = 40.0
+clap_sound = ExtResource("6_clap")
 speed = 8.5
 kill_radius = 1.0
 repath_interval = 0.25

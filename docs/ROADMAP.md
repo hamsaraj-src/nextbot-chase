@@ -52,8 +52,8 @@ Goal: answer "is running away fun?" with gray boxes.
 - [ ] Grapple: ray to layer-5 surfaces up to 30 m, pull 18 m/s, release on arrival/jump/2 s, 1.5 s cooldown, rope drawn from hand to hit point. Mark atrium walls and balcony undersides as grapple surfaces.
 - [ ] Camera rig: FOV 100° + 10° sprint (eased), roll on turn (≤ 15°) and fall (≤ 25°), head bob. All values in `PlayerTuning`. *Sprint FOV done early (2026-11-27 review fixes); roll and head bob still to do.*
 - [ ] Arms: placeholder arm meshes that swing while running and reach forward on jump, fall, grab and grapple. *Pulled forward on owner request (2026-11-27): procedural `BodyRig` with arms, hands, fingers and legs; run swing, jump/fall reach, look sway, landing dip done. Grab and grapple poses still to do with those mechanics.*
-- [ ] `DeathTuning` resource + `death_sequence.gd` implementing `GAME_DESIGN.md` §6 exactly (fling, grayscale, detached camera 3.5 m away, bots keep moving, respawn at 2.2 s).
-- [ ] Ragdoll: simple humanoid ragdoll (rigid bodies + joints, or `PhysicalBoneSimulator3D` on a free rigged placeholder). Must never fall through the floor.
+- [x] `DeathTuning` resource + `death_sequence.gd` implementing `GAME_DESIGN.md` §6 (fling, grayscale, death camera, bots keep moving, respawn at 2.2 s). *Done 2026-11-27; camera rides the ragdoll's head by default (reference video), the 3.5 m orbit camera is a tuning switch.*
+- [x] Ragdoll: simple humanoid ragdoll (rigid bodies + joints). Must never fall through the floor. *15 parts, cone-twist/hinge joints, CCD; tested on every map.*
 - [ ] Audio placeholders: per-bot loop with 40 m falloff, footsteps, grapple fire/zip, death sting.
 - [ ] Tests: grapple target validation (range, layer, cooldown), death sequence timing (respawn at 2.2 s ± 0.1), saturation restored after respawn.
 

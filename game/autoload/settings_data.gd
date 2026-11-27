@@ -23,7 +23,9 @@ const SILENT_DB: float = -80.0
 
 @export_group("Display")
 ## Horizontal field of view, degrees. Sprint FOV bonus (M2) adds on top.
-@export_range(75.0, 120.0, 1.0) var fov: float = 100.0
+@export_range(75.0, 120.0, 1.0) var fov: float = 110.0
+## Fisheye lens and turn motion blur. Off for anyone who finds them uncomfortable.
+@export var camera_effects: bool = true
 ## Desktop only.
 @export var fullscreen: bool = false
 ## Desktop only.

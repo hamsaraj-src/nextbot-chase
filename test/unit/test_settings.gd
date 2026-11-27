@@ -15,7 +15,8 @@ func test_defaults_file_matches_script_defaults() -> void:
 	assert_eq(defaults.master_volume, 0.8)
 	assert_true(defaults.music_enabled)
 	assert_true(defaults.sfx_enabled)
-	assert_eq(defaults.fov, 100.0)
+	assert_eq(defaults.fov, 110.0)
+	assert_true(defaults.camera_effects)
 
 
 func test_missing_file_gives_defaults() -> void:
@@ -58,9 +59,9 @@ func test_volume_db() -> void:
 func test_option_names_cover_every_option() -> void:
 	var names: PackedStringArray = SettingsData.option_names()
 	for option: String in ["master_volume", "music_enabled", "music_volume", "sfx_enabled", "sfx_volume",
-			"mouse_sensitivity", "invert_y", "fov", "fullscreen", "vsync"]:
+			"mouse_sensitivity", "invert_y", "fov", "camera_effects", "fullscreen", "vsync"]:
 		assert_has(names, option)
-	assert_eq(names.size(), 10)
+	assert_eq(names.size(), 11)
 
 
 func test_option_range_reads_export_hint() -> void:

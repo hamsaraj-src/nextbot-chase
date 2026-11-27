@@ -7,6 +7,8 @@ const SETTLE_FRAMES: int = 20
 const PREVIEW_SIZE: Vector2i = Vector2i(640, 360)
 ## Map scene -> [output png, camera position, look-at point].
 const SHOTS: Dictionary[String, Array] = {
+	"res://game/levels/village/village.tscn": [
+		"res://assets/textures/maps/village.png", Vector3(-2, 1.8, 9.5), Vector3(3, 2.5, -10)],
 	"res://game/levels/graybox/graybox.tscn": [
 		"res://assets/textures/maps/atrium.png", Vector3(-3, 1.8, 8.5), Vector3(3, 4.5, -8)],
 	"res://game/levels/backrooms/backrooms.tscn": [
@@ -24,7 +26,7 @@ func _render_all() -> void:
 	for scene_path: String in SHOTS:
 		var shot: Array = SHOTS[scene_path]
 		var level: Node = (load(scene_path) as PackedScene).instantiate()
-		for ui: String in ["NextbotDirector", "GameOverMenu", "PauseMenu", "DebugOverlay", "Player"]:
+		for ui: String in ["NextbotDirector", "GameOverMenu", "PauseMenu", "DebugOverlay", "Player", "ScreenEffects", "CameraEffects"]:
 			level.get_node(ui).free()
 		root.add_child(level)
 		var camera: Camera3D = Camera3D.new()

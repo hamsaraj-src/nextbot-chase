@@ -15,15 +15,22 @@ const UI_CLICK: String = "res://assets/audio/sfx/placeholder_ui_click.wav"
 const UI_HOVER: String = "res://assets/audio/sfx/placeholder_ui_hover.wav"
 const BOT_GRINNER: String = "res://assets/audio/sfx/placeholder_bot_grinner.wav"
 const BOT_CYCLOPS: String = "res://assets/audio/sfx/placeholder_bot_cyclops.wav"
-const BOT_GHOST: String = "res://assets/audio/sfx/placeholder_bot_ghost.wav"
 const STEP_PREFIX: String = "res://assets/audio/sfx/placeholder_step_%d.wav"
 const STEP_VARIANTS: int = 4
 const LAND: String = "res://assets/audio/sfx/placeholder_land.wav"
 const BREATH_CALM: String = "res://assets/audio/sfx/placeholder_breath_calm.wav"
 const BREATH_HEAVY: String = "res://assets/audio/sfx/placeholder_breath_heavy.wav"
 const CATCH_STING: String = "res://assets/audio/sfx/placeholder_catch_sting.wav"
+const CLAP: String = "res://assets/audio/sfx/placeholder_clap.wav"
+const CHASE_THEME: String = "res://assets/audio/music/placeholder_chase_theme.wav"
+const CHASE_BPM: float = 128.0
+const CHASE_BARS: int = 16
+## A minor progression, one chord per bar: Am, F, C, G (root frequencies of the bass, A1-based).
+const CHASE_ROOTS: Array[float] = [55.0, 43.65, 65.41, 49.0]
+## A minor pentatonic for the lead arpeggio (A4 up).
+const CHASE_LEAD: Array[float] = [440.0, 523.25, 587.33, 659.25, 783.99, 880.0]
 ## Files whose .import must set edit/loop_mode=2.
-const LOOPING: Array[String] = [MENU_THEME, AMBIENT, GARAGE, BOT_GRINNER, BOT_CYCLOPS, BOT_GHOST,
+const LOOPING: Array[String] = [MENU_THEME, AMBIENT, GARAGE, CHASE_THEME, BOT_GRINNER, BOT_CYCLOPS,
 		BREATH_CALM, BREATH_HEAVY]
 ## Short loops blend less so their rhythm survives the seam.
 const SHORT_LOOP_BLEND_SECONDS: float = 0.4
@@ -40,13 +47,14 @@ func _initialize() -> void:
 	_save(UI_HOVER, _hover())
 	_save(BOT_GRINNER, _loop(_grinner(3.2 + SHORT_LOOP_BLEND_SECONDS), SHORT_LOOP_BLEND_SECONDS))
 	_save(BOT_CYCLOPS, _loop(_cyclops(4.0 + SHORT_LOOP_BLEND_SECONDS), SHORT_LOOP_BLEND_SECONDS))
-	_save(BOT_GHOST, _loop(_ghost(4.0 + SHORT_LOOP_BLEND_SECONDS), SHORT_LOOP_BLEND_SECONDS))
 	for i: int in STEP_VARIANTS:
 		_save(STEP_PREFIX % (i + 1), _step(100 + i))
 	_save(LAND, _land())
 	_save(BREATH_CALM, _loop(_breath(false, 14.4 + SHORT_LOOP_BLEND_SECONDS), SHORT_LOOP_BLEND_SECONDS))
 	_save(BREATH_HEAVY, _loop(_breath(true, 12.0 + SHORT_LOOP_BLEND_SECONDS), SHORT_LOOP_BLEND_SECONDS))
 	_save(CATCH_STING, _sting())
+	_save(CLAP, _clap())
+	_save(CHASE_THEME, _chase_theme())
 	quit()
 
 
@@ -95,45 +103,6 @@ func _cyclops(seconds: float) -> PackedFloat32Array:
 		var flutter: float = 0.75 + 0.25 * sin(TAU * 23.0 * t)
 		rumble = lerpf(rumble, rng.randf_range(-1.0, 1.0), 0.02)
 		out[i] = tanh(saw * 0.5) * breathe * flutter + rumble * 0.6
-	return out
-
-
-## Ghost: a high wail sliding up and down with vibrato, over breathy air.
-func _ghost(seconds: float) -> PackedFloat32Array:
-	var count: int = int(seconds * RATE)
-	var out: PackedFloat32Array = _silence(count)
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 44
-	var phase: float = 0.0
-	var air: Vector3 = Vector3.ZERO  # Band-pass filter state.
-	for i: int in count:
-		var t: float = float(i) / RATE
-		var f: float = 520.0 + 180.0 * sin(TAU * t / 2.0) + 8.0 * sin(TAU * 5.5 * t)
-		phase += TAU * f / RATE
-		var swell: float = 0.6 + 0.4 * sin(TAU * t / 4.0)
-		air = _bandpass(air, rng.randf_range(-1.0, 1.0), f * 2.0, 0.3)
-		out[i] = (sin(phase) + 0.2 * sin(phase * 1.5)) * swell + air.y * 0.5
-	return out
-
-
-## Catch sting: a noise slam and a clashing, falling chord that rings out.
-func _sting() -> PackedFloat32Array:
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 99
-	var count: int = int(0.9 * RATE)
-	var out: PackedFloat32Array = _silence(count)
-	var phases: Array[float] = [0.0, 0.0, 0.0]
-	var bases: Array[float] = [220.0, 233.08, 311.13]  # A3, A#3, D#4: a minor second and a tritone.
-	var slam: Vector3 = Vector3.ZERO
-	for i: int in count:
-		var t: float = float(i) / RATE
-		var bend: float = lerpf(1.0, 0.82, minf(t / 0.6, 1.0))
-		var chord: float = 0.0
-		for k: int in bases.size():
-			phases[k] += TAU * bases[k] * bend / RATE
-			chord += sin(phases[k]) + 0.4 * sin(phases[k] * 2.0)
-		slam = _bandpass(slam, rng.randf_range(-1.0, 1.0), 700.0, 0.8)
-		out[i] = tanh(chord * 0.7) * exp(-t * 4.0) + slam.y * exp(-t * 18.0) * 1.5
 	return out
 
 

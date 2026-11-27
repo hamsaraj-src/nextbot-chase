@@ -189,6 +189,7 @@ func _pose_legs() -> void:
 
 func _build_arm(side: float) -> Limb:
 	var sleeve: StandardMaterial3D = _material(tuning.sleeve_color)
+	var glove: StandardMaterial3D = _material(tuning.glove_color)
 	var skin: StandardMaterial3D = _material(tuning.skin_color)
 	var limb: Limb = Limb.new()
 	limb.side = side
@@ -196,18 +197,19 @@ func _build_arm(side: float) -> Limb:
 			Vector3(tuning.shoulder_offset.x * side, tuning.shoulder_offset.y, tuning.shoulder_offset.z))
 	limb.middle = _segment(limb.root, "UpperArm", tuning.upper_arm_length, tuning.upper_arm_radius, sleeve, false)
 	limb.end = _segment(limb.middle, "Forearm", tuning.forearm_length, tuning.forearm_radius, sleeve, false)
-	_build_hand(limb, skin)
+	_build_hand(limb, glove, skin)
 	return limb
 
 
-## Palm faces the wrist's local +Z; fingers hang along -Y and curl toward +Z.
-func _build_hand(limb: Limb, skin: StandardMaterial3D) -> void:
+## Palm faces the wrist's local +Z; fingers hang along -Y and curl toward +Z. Fingerless glove:
+## palm, thumb and finger bases are gloved, fingertips are bare.
+func _build_hand(limb: Limb, glove: StandardMaterial3D, skin: StandardMaterial3D) -> void:
 	var palm: MeshInstance3D = MeshInstance3D.new()
 	palm.name = "Palm"
 	var palm_mesh: BoxMesh = BoxMesh.new()
 	palm_mesh.size = tuning.palm_size
 	palm.mesh = palm_mesh
-	palm.material_override = skin
+	palm.material_override = glove
 	palm.position = Vector3(0.0, -tuning.palm_size.y * 0.5, 0.0)
 	_no_shadow(palm)
 	limb.end.add_child(palm)
@@ -218,7 +220,7 @@ func _build_hand(limb: Limb, skin: StandardMaterial3D) -> void:
 		# Middle fingers a little longer than index and little finger.
 		var length: float = tuning.finger_length * (1.0 if i == 1 or i == 2 else 0.85)
 		var knuckle: Node3D = _pivot(limb.end, "Finger%d" % i, Vector3(x, -tuning.palm_size.y, 0.0))
-		var tip_joint: Node3D = _segment(knuckle, "Base", length * FINGER_BASE_SHARE, tuning.finger_radius, skin, false)
+		var tip_joint: Node3D = _segment(knuckle, "Base", length * FINGER_BASE_SHARE, tuning.finger_radius, glove, false)
 		_segment(tip_joint, "Tip", length * (1.0 - FINGER_BASE_SHARE), tuning.finger_radius * 0.9, skin, false)
 		limb.finger_joints.append(knuckle)
 		limb.finger_joints.append(tip_joint)
@@ -227,12 +229,16 @@ func _build_hand(limb: Limb, skin: StandardMaterial3D) -> void:
 	var inner_x: float = -limb.side * tuning.palm_size.x * 0.5
 	limb.thumb = _pivot(limb.end, "Thumb", Vector3(inner_x, -tuning.palm_size.y * 0.3, tuning.palm_size.z * 0.5))
 	limb.thumb.rotation.z = deg_to_rad(35.0) * limb.side
-	_segment(limb.thumb, "Bone", tuning.thumb_length, tuning.finger_radius * 1.1, skin, false)
+	var thumb_tip: Node3D = _segment(limb.thumb, "Bone", tuning.thumb_length * FINGER_BASE_SHARE,
+			tuning.finger_radius * 1.1, glove, false)
+	_segment(thumb_tip, "Tip", tuning.thumb_length * (1.0 - FINGER_BASE_SHARE), tuning.finger_radius, skin, false)
 
 
 func _build_legs() -> void:
 	var trousers: StandardMaterial3D = _material(tuning.trousers_color)
+	var stripe: StandardMaterial3D = _material(tuning.stripe_color)
 	var shoes: StandardMaterial3D = _material(tuning.shoe_color)
+	var sole_material: StandardMaterial3D = _material(tuning.sole_color)
 
 	var pelvis: MeshInstance3D = MeshInstance3D.new()
 	pelvis.name = "Pelvis"
@@ -250,6 +256,8 @@ func _build_legs() -> void:
 				Vector3(tuning.hip_offset.x * side, tuning.hip_offset.y, tuning.hip_offset.z))
 		limb.middle = _segment(limb.root, "Thigh", tuning.thigh_length, tuning.thigh_radius, trousers, true)
 		limb.end = _segment(limb.middle, "Shin", tuning.shin_length, tuning.shin_radius, trousers, true)
+		_add_stripe(limb.root, side, tuning.thigh_length, tuning.thigh_radius, stripe)
+		_add_stripe(limb.middle, side, tuning.shin_length, tuning.shin_radius, stripe)
 		var foot: MeshInstance3D = MeshInstance3D.new()
 		foot.name = "Foot"
 		var foot_mesh: BoxMesh = BoxMesh.new()
@@ -259,7 +267,27 @@ func _build_legs() -> void:
 		# Heel under the ankle, toes pointing forward (-Z).
 		foot.position = Vector3(0.0, -tuning.foot_size.y * 0.5, -tuning.foot_size.z * 0.5 + tuning.shin_radius)
 		limb.end.add_child(foot)
+		var sole: MeshInstance3D = MeshInstance3D.new()
+		sole.name = "Sole"
+		var sole_mesh: BoxMesh = BoxMesh.new()
+		sole_mesh.size = Vector3(tuning.foot_size.x + 0.01, tuning.sole_height, tuning.foot_size.z + 0.01)
+		sole.mesh = sole_mesh
+		sole.material_override = sole_material
+		sole.position = Vector3(0.0, -tuning.foot_size.y * 0.5 - tuning.sole_height * 0.5, 0.0)
+		foot.add_child(sole)
 		_legs.append(limb)
+
+
+## Thin stripe down the outer side of a leg segment hanging from `pivot`.
+func _add_stripe(pivot: Node3D, side: float, length: float, radius: float, material: StandardMaterial3D) -> void:
+	var stripe: MeshInstance3D = MeshInstance3D.new()
+	stripe.name = "Stripe"
+	var mesh: BoxMesh = BoxMesh.new()
+	mesh.size = Vector3(0.004, length, tuning.stripe_width)
+	stripe.mesh = mesh
+	stripe.material_override = material
+	stripe.position = Vector3(side * radius * 0.98, -length * 0.5, 0.0)
+	pivot.add_child(stripe)
 
 
 ## Adds a capsule hanging along -Y from `parent` and returns a pivot at its far end.

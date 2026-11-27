@@ -12,6 +12,10 @@ extends Resource
 @export var height: float = 2.2
 ## Width of the soft round shadow under the bot, m.
 @export var shadow_size: float = 1.4
+## When set, the bot is a 3D cartoon figure (ChaserFigure) instead of the flat face billboard.
+@export var figure: ChaserLook
+## How quickly a 3D figure turns to face the player, 1/s.
+@export var figure_turn_rate: float = 10.0
 
 @export_group("Sound")
 ## Looping sound, unique per bot: the player's only warning.
@@ -23,6 +27,9 @@ extends Resource
 @export var sound_full_distance: float = 3.0
 ## The sound fades smoothly from full to silent between sound_full_distance and this, m.
 @export var sound_max_distance: float = 40.0
+## Played each time a 3D figure's hands meet; same distance fade as the voice.
+@export var clap_sound: AudioStream
+@export var clap_volume_db: float = -8.0
 
 @export_group("Chase")
 ## Straight-line speed, m/s. Instant acceleration, no turn slowdown.

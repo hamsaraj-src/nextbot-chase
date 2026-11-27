@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ChaserLook" format=3]
+
+[ext_resource type="Script" path="res://game/nextbot/chaser_look.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+floats = true
+body_size = Vector3(0.75, 1.15, 0.62)
+neck_length = 0.0
+head_radius = 0.36
+arm_length = 0.5
+arm_radius = 0.07
+hand_radius = 0.08
+shoulder_width = 0.33
+eye_radius = 0.07
+eye_spacing = 0.13
+pupil_scale = 0.0
+mouth_size = Vector2(0.12, 0.14)
+brows = false
+skin = Color(0.96, 0.96, 0.98, 1)
+shirt = Color(0.96, 0.96, 0.98, 1)
+lower = Color(0.92, 0.92, 0.95, 1)
+eye_white = Color(0.03, 0.03, 0.05, 1)
+pupil = Color(0.03, 0.03, 0.05, 1)
+mouth = Color(0.05, 0.05, 0.08, 1)
+clap_rate = 3.0
+float_height = 0.45

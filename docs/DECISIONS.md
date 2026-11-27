@@ -220,3 +220,43 @@ The owner passed on a 17-point review of a 22 s screen recording (no game audio)
 - **By design, not changed:** bots keep moving during the death cam (GAME_DESIGN §6) and a second catch
   while dead is ignored (tested); no HUD and no stamina (design pillars). Bot variety is M5 content.
 - Checks: chase sim 17/17, 0 unstuck teleports; nav tests cover the ramp and the new loops.
+
+## 2026-11-27 — Match the feel of the owner's reference video (original assets only)
+The owner asked for the game to be "exactly like" a 61 s reference clip, including its audio. Declined
+the parts that would copy third-party work (the song, the two meme characters, that specific map);
+matched the look and feel with original or CC0 content instead, in four steps:
+1. **Body and camera.** Black tracksuit with a white leg stripe, fingerless gloves (bare fingertips),
+   white sneakers with dark soles; bigger arm pump (owner had asked for lower arms earlier; the
+   reference wins). Fisheye-style barrel distortion + turn motion blur as a screen shader below all UI
+   (`CameraEffects`, `camera_effects_tuning.tres`), switchable in Settings > Display. Default FOV
+   100 → 110°.
+2. **Death sequence (M2 item).** A code-built 15-part ragdoll (cone-twist and hinge joints, CCD,
+   layer 4, collides with the world only) flung 15–20 m/s away from the bot; the world drains to grey
+   (Environment adjustment) and a low-pass on Master muffles sound. The camera rides the ragdoll's head
+   looking down the body, like the reference; GAME_DESIGN's 3.5 m orbit camera is kept behind
+   `death_camera_on_head = false`.
+3. **Seaside Village map** (`game/levels/village/build_village.gd`), first in the map list: tiled
+   plaza with fountain, cobbled streets, 12 plaster houses with roofs, shuttered windows and doors, a
+   walk-through furnished house, pergola, olive grove with dry-stone walls, cypresses, church terrace
+   up a ramp, beach 2 m below with ramps and drop links, sea behind an invisible wall. CC0 textures and
+   sky from Poly Haven (logged in CREDITS.md); windows/doors/shutters are merged into one mesh per
+   material to keep draw calls low. Ramp low ends have curbs (bots stranded stepping on sideways).
+4. **3D chasers and music.** Nextbots can now be 3D cartoon figures (`ChaserLook` + `ChaserFigure`,
+   procedural meshes, no imports) instead of flat billboards; all three bots use them. Designs are
+   original and deliberately unlike the reference characters: Grinner (orange curls, toothy grin,
+   purple overalls), Cyclops (one eye, teal hoodie), Ghost (floating sheet). They walk/float, lean
+   in, face the player and clap in front of the chest (owner request), with a generated clap sound on
+   the same distance fade as their voice. The flat billboard path still works when `figure` is empty.
+   The village plays an original generated 128 BPM chase loop (`placeholder_chase_theme.wav`).
+This replaces GAME_DESIGN's "flat, always-facing image" Nextbots for the current bots; revisit if the
+owner wants the billboard style back.
+
+## 2026-11-27 — Chasers become creepy creatures
+Owner asked for monster-like chasers: humanoid, long arms and legs, creepy faces. `ChaserLook` /
+`ChaserFigure` were rebuilt around a creature rig: two-segment legs with knees (or a ragged floating
+trail), a hunched torso with optional ribs, a craned neck, two-segment arms with elbows and clawed
+fingers, eye sockets with unshaded glowing pupils, and GRIN (teeth rows), GAPE (animated jaw) or SLIT
+mouths. Motion: stride with knee lift, lean, clap (kept from the previous request), random head twitches
+that snap in and settle out, jaw chomping. The cartoon looks were replaced by three original creatures
+(Stretcher, Watcher, Hollow; bot display names updated, voices unchanged). Height is capped by test at
+2.4 m (doorway height) — the creepiness comes from limb length and hunch, not raw height.

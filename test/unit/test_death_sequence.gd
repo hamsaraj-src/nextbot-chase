@@ -91,3 +91,34 @@ func test_last_life_ends_in_game_over_not_respawn() -> void:
 	assert_false(player.is_alive, "no respawn after the last life")
 	assert_true(GameState.is_game_over())
 	assert_eq(get_signal_emit_count(Events, "player_respawned"), 2)
+
+
+func test_catch_flings_a_ragdoll_with_the_death_camera() -> void:
+	var bot: Node3D = Node3D.new()
+	add_child_autofree(bot)
+	bot.global_position = player.global_position + Vector3(0, 0, -2)
+	Events.player_caught.emit(bot, player)
+	assert_not_null(death.ragdoll)
+	assert_true(death.ragdoll.camera.current, "death camera takes over")
+	var pelvis: RigidBody3D = death.ragdoll.body("Pelvis")
+	assert_gt(pelvis.linear_velocity.z, 0.0, "flung away from the bot")
+	assert_gt(pelvis.linear_velocity.y, 0.0, "and upward")
+	assert_between(pelvis.linear_velocity.length(), death.tuning.fling_speed_min - 0.01, death.tuning.fling_speed_max + 0.01)
+	assert_eq(death.ragdoll.parts().size(), 15, "pelvis, torso, head + 2 × (upper arm, forearm, hand, thigh, shin, foot)")
+
+
+func test_respawn_clears_ragdoll_and_restores_camera() -> void:
+	Events.player_caught.emit(null, player)
+	var ragdoll: Ragdoll = death.ragdoll
+	death.advance(death.tuning.respawn_delay + 0.05)
+	assert_null(death.ragdoll)
+	assert_true(ragdoll.is_queued_for_deletion())
+	assert_true(player.get_camera().current, "back to the player's eyes")
+
+
+func test_fling_direction() -> void:
+	var v: Vector3 = DeathSequence.fling_velocity(Vector3.ZERO, Vector3.FORWARD, Vector3(3, 0, 0), true, 10.0, 0.0)
+	assert_almost_eq(v, Vector3(-10, 0, 0), Vector3.ONE * 0.001, "straight away from the bot")
+	var no_bot: Vector3 = DeathSequence.fling_velocity(Vector3.ZERO, Vector3.FORWARD, Vector3.ZERO, false, 10.0, 1.0)
+	assert_gt(no_bot.z, 0.0, "backwards when there is no bot")
+	assert_almost_eq(no_bot.length(), 10.0, 0.001)

@@ -28,7 +28,7 @@ extends Resource
 ## Max look up/down, degrees.
 @export var pitch_limit: float = 89.0
 ## Horizontal field of view, degrees.
-@export var fov_base: float = 100.0
+@export var fov_base: float = 110.0
 ## Extra FOV at full sprint, degrees; scales in from walk speed to run speed.
 @export var fov_sprint_bonus: float = 10.0
 ## How quickly the FOV follows speed changes, 1/s.

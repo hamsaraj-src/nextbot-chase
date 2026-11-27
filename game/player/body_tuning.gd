@@ -94,7 +94,15 @@ extends Resource
 @export var breath_rate: float = 0.3
 
 @export_group("Look")
-@export var sleeve_color: Color = Color(0.1, 0.11, 0.13)
+## Black tracksuit top and bottoms, fingerless gloves, white sneakers.
+@export var sleeve_color: Color = Color(0.04, 0.04, 0.05)
 @export var skin_color: Color = Color(0.78, 0.6, 0.48)
-@export var trousers_color: Color = Color(0.16, 0.17, 0.2)
-@export var shoe_color: Color = Color(0.06, 0.06, 0.06)
+## Palm, knuckles and finger bases; fingertips stay bare (skin).
+@export var glove_color: Color = Color(0.03, 0.03, 0.035)
+@export var trousers_color: Color = Color(0.05, 0.05, 0.06)
+## Stripe down the outside of each leg.
+@export var stripe_color: Color = Color(0.92, 0.92, 0.92)
+@export var stripe_width: float = 0.014
+@export var shoe_color: Color = Color(0.93, 0.93, 0.92)
+@export var sole_color: Color = Color(0.2, 0.2, 0.22)
+@export var sole_height: float = 0.025

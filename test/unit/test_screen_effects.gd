@@ -56,3 +56,14 @@ func test_bots_have_a_floor_shadow() -> void:
 	assert_eq(shadow.cull_mask & (bot.get_node("Sprite") as VisualInstance3D).layers, 0,
 			"the shadow doesn't paint on the bot's own sprite")
 	bot.free()
+
+
+func test_lens_blur_follows_turns_and_is_capped() -> void:
+	var lens: CameraEffectsTuning = load("res://game/ui/effects/camera_effects_tuning.tres") as CameraEffectsTuning
+	var still: Vector2 = CameraEffects.blur_vector(Basis.IDENTITY, Basis.IDENTITY, lens)
+	assert_almost_eq(still, Vector2.ZERO, Vector2.ONE * 0.00001)
+	var small: Vector2 = CameraEffects.blur_vector(Basis.IDENTITY, Basis(Vector3.UP, deg_to_rad(2.0)), lens)
+	assert_almost_eq(absf(small.x), 2.0 * lens.blur_per_degree, 0.0005, "yaw blurs sideways")
+	assert_almost_eq(small.y, 0.0, 0.0001)
+	var huge: Vector2 = CameraEffects.blur_vector(Basis.IDENTITY, Basis(Vector3.UP, deg_to_rad(90.0)), lens)
+	assert_almost_eq(huge.length(), lens.blur_max, 0.0001, "capped")

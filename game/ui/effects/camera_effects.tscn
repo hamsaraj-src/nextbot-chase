@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/effects/camera_effects.gd" id="1_script"]
+[ext_resource type="Resource" path="res://game/ui/effects/camera_effects_tuning.tres" id="2_tuning"]
+[ext_resource type="Shader" path="res://game/ui/effects/lens.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="lens_material"]
+shader = ExtResource("3_shader")
+
+[node name="CameraEffects" type="CanvasLayer"]
+layer = -5
+script = ExtResource("1_script")
+tuning = ExtResource("2_tuning")
+
+[node name="Lens" type="ColorRect" parent="."]
+material = SubResource("lens_material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -5,6 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/textures/maps/atrium.png" id="3_atrium"]
 [ext_resource type="Texture2D" path="res://assets/textures/maps/backrooms.png" id="4_backrooms"]
 [ext_resource type="Texture2D" path="res://assets/textures/maps/garage.png" id="5_garage"]
+[ext_resource type="Texture2D" path="res://assets/textures/maps/village.png" id="6_village"]
+
+[sub_resource type="Resource" id="village"]
+script = ExtResource("2_info")
+id = &"village"
+title = "Seaside Village"
+tagline = "Sunny cobbled lanes, a fountain square, an olive grove and a beach. Cut through houses to lose them."
+scene = "res://game/levels/village/village.tscn"
+preview = ExtResource("6_village")
 
 [sub_resource type="Resource" id="atrium"]
 script = ExtResource("2_info")
@@ -32,4 +41,4 @@ preview = ExtResource("5_garage")
 
 [resource]
 script = ExtResource("1_catalog")
-maps = Array[ExtResource("2_info")]([SubResource("atrium"), SubResource("backrooms"), SubResource("garage")])
+maps = Array[ExtResource("2_info")]([SubResource("village"), SubResource("atrium"), SubResource("backrooms"), SubResource("garage")])

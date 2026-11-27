@@ -26,6 +26,9 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var _voice: AudioStreamPlayer3D = $Voice
 @onready var _shadow: Decal = $Shadow
 
+var _figure: ChaserFigure
+var _clap: AudioStreamPlayer3D
+
 
 func _ready() -> void:
 	brain = NextbotBrain.new(data)
@@ -34,13 +37,17 @@ func _ready() -> void:
 
 
 ## Voice volume follows the distance to whoever is listening (the active camera).
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null:
 		return
 	var gain: float = voice_gain(_voice.global_position.distance_to(camera.global_position),
 			data.sound_full_distance, data.sound_max_distance)
 	_voice.volume_db = data.sound_volume_db + linear_to_db(gain) if gain > 0.0 else SILENT_DB
+	if _figure:
+		_clap.volume_db = data.clap_volume_db + linear_to_db(gain) if gain > 0.0 else SILENT_DB
+		_figure.animate(delta, Vector2(velocity.x, velocity.z).length())
+		_face(camera.global_position, delta)
 
 
 ## 0..1 loudness for a listener `distance` m away: 1 up to `full`, 0 from `max_distance`, and an
@@ -89,6 +96,8 @@ func _apply_data() -> void:
 
 	# Soft contact shadow on the floor (the sprite is on layer 2, outside the decal's cull mask).
 	_shadow.size = Vector3(data.shadow_size, _shadow.size.y, data.shadow_size)
+	if data.figure:
+		_build_figure()
 
 	var kill_sphere: SphereShape3D = SphereShape3D.new()
 	kill_sphere.radius = data.kill_radius
@@ -105,6 +114,39 @@ func _apply_data() -> void:
 	# running when they quit is reported as a leaked AudioStreamWAV (Godot 4.7.2).
 	if data.sound and AudioServer.get_driver_name() != SILENT_AUDIO_DRIVER:
 		_voice.play()
+
+
+func _build_figure() -> void:
+	_sprite.visible = false
+	_figure = ChaserFigure.new()
+	_figure.name = "Figure"
+	add_child(_figure)
+	_figure.build(data.figure)
+	_clap = AudioStreamPlayer3D.new()
+	_clap.name = "Clap"
+	_clap.bus = &"SFX"
+	_clap.stream = data.clap_sound
+	_clap.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
+	_clap.max_distance = 0.0
+	_clap.volume_db = SILENT_DB
+	_clap.position = Vector3(0, data.height * 0.6, 0)
+	add_child(_clap)
+	_figure.clapped.connect(_on_figure_clapped)
+
+
+func _on_figure_clapped() -> void:
+	if data.clap_sound and AudioServer.get_driver_name() != SILENT_AUDIO_DRIVER:
+		_clap.play()
+
+
+## Turns the 3D figure (yaw only) toward `point`.
+func _face(point: Vector3, delta: float) -> void:
+	var to_point: Vector3 = point - _figure.global_position
+	to_point.y = 0.0
+	if to_point.length_squared() < 0.01:
+		return
+	var target_yaw: float = atan2(-to_point.x, -to_point.z)
+	_figure.rotation.y = lerp_angle(_figure.rotation.y, target_yaw, 1.0 - exp(-data.figure_turn_rate * delta))
 
 
 func _move(delta: float) -> void:

@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_script")
-shoulder_pitch = 45.0
-elbow_bend = 50.0
+shoulder_pitch = 42.0
+elbow_bend = 44.0
 arm_swing = 18.0
-arm_swing_elbow = 10.0
-arm_bob = 0.015
-air_arm_raise = 25.0
+arm_swing_elbow = 8.0
+arm_bob = 0.012
+air_arm_raise = 20.0
 air_elbow_open = 20.0

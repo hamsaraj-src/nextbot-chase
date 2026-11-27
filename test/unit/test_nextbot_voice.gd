@@ -8,11 +8,13 @@ const BOT_PATHS: Array[String] = [
 ]
 
 
-func test_every_bot_has_its_own_looping_sound() -> void:
+func test_voiced_bots_have_their_own_looping_sound() -> void:
 	var sounds: Array[AudioStream] = []
 	for path: String in BOT_PATHS:
 		var bot: NextbotData = load(path) as NextbotData
-		assert_not_null(bot.sound, path)
+		if bot.sound == null:
+			assert_not_null(bot.clap_sound, "%s has no voice, so its claps are the warning" % path)
+			continue
 		assert_false(bot.sound in sounds, "%s sound is unique" % path)
 		assert_eq((bot.sound as AudioStreamWAV).loop_mode, AudioStreamWAV.LOOP_FORWARD, path)
 		assert_lt(bot.sound_full_distance, bot.sound_max_distance, path)
@@ -33,3 +35,9 @@ func test_gets_louder_as_it_closes_in() -> void:
 		assert_gte(gain, previous, "closer at %d m is not quieter" % d)
 		previous = gain
 	assert_almost_eq(Nextbot.voice_gain(21.5, 3.0, 40.0), 0.25, 0.001, "half way is a quarter")
+
+
+func test_hollow_is_silent_apart_from_claps() -> void:
+	var hollow: NextbotData = load(BOT_PATHS[2]) as NextbotData
+	assert_null(hollow.sound, "the wail was removed (owner request)")
+	assert_not_null(hollow.clap_sound)

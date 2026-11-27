@@ -11,6 +11,7 @@ const OVERLAY_SCENE: String = "res://game/ui/debug_overlay.tscn"
 const PAUSE_MENU_SCENE: String = "res://game/ui/menus/pause_menu.tscn"
 const GAME_OVER_SCENE: String = "res://game/ui/menus/game_over_menu.tscn"
 const SCREEN_EFFECTS_SCENE: String = "res://game/ui/effects/screen_effects.tscn"
+const CAMERA_EFFECTS_SCENE: String = "res://game/ui/effects/camera_effects.tscn"
 const LEVEL_MUSIC_SCRIPT: String = "res://game/levels/level_music.gd"
 const DEFAULT_MUSIC: String = "res://assets/audio/music/placeholder_ambient_drone.wav"
 const DIRECTOR_SCRIPT: String = "res://game/director/nextbot_director.gd"
@@ -155,6 +156,7 @@ func _add_gameplay(player_spawn: Marker3D) -> void:
 	_add(_root, death, "DeathSequence")
 
 	_add(_root, (load(OVERLAY_SCENE) as PackedScene).instantiate(), "DebugOverlay")
+	_add(_root, (load(CAMERA_EFFECTS_SCENE) as PackedScene).instantiate(), "CameraEffects")
 	_add(_root, (load(SCREEN_EFFECTS_SCENE) as PackedScene).instantiate(), "ScreenEffects")
 	_add(_root, (load(GAME_OVER_SCENE) as PackedScene).instantiate(), "GameOverMenu")
 	_add(_root, (load(PAUSE_MENU_SCENE) as PackedScene).instantiate(), "PauseMenu")

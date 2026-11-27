@@ -9,6 +9,7 @@ extends Node
 const GRAYBOX: String = "res://game/levels/graybox/graybox.tscn"
 const BACKROOMS: String = "res://game/levels/backrooms/backrooms.tscn"
 const GARAGE: String = "res://game/levels/garage/garage.tscn"
+const VILLAGE: String = "res://game/levels/village/village.tscn"
 const TIMEOUT: float = 30.0
 const PHYSICS_DELTA: float = 1.0 / 60.0
 ## Frames to let the director spawn before optionally moving the pack.
@@ -37,6 +38,12 @@ const SCENARIOS: Array[Dictionary] = [
 	{"name": "garage: roof (two ramps up)", "map": GARAGE, "player": Vector3(4, 7, 4)},
 	{"name": "garage: lot, pack on roof (drop)", "map": GARAGE, "player": Vector3(28, 0, 4),
 			"pack": Vector3(20, 7, 0)},
+	{"name": "village: plaza spawn", "map": VILLAGE, "player": Vector3(0, 0.06, 7)},
+	{"name": "village: olive grove far corner", "map": VILLAGE, "player": Vector3(-56, 0, -26)},
+	{"name": "village: church terrace (ramp up)", "map": VILLAGE, "player": Vector3(8, 3, -36)},
+	{"name": "village: inside the open house", "map": VILLAGE, "player": Vector3(17.5, 0, 6.5)},
+	{"name": "village: beach, pack in town (drop)", "map": VILLAGE, "player": Vector3(20, -2, 26),
+			"pack": Vector3(20, 0, 15)},
 ]
 
 var _failures: int = 0

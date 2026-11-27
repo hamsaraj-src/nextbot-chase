@@ -143,6 +143,11 @@ Build from a modular kit (walls, doors, floors, lights) — TrenchBroom + func_g
 
 - Buses: Master, Music, SFX. Settings menu: master volume, music on/off + volume, sound effects
   on/off + volume. Music crossfades between scenes (menu theme → in-level ambient bed).
+- Chasers are 3D creatures built from a `ChaserLook`: gaunt, hunched humanoids with long jointed
+  arms and legs, clawed fingers, dark eye sockets with glowing pupils and toothy mouths; they stride,
+  clap, twitch their heads and work their jaws. Stretcher (giggle), Watcher (one red eye, growl),
+  Hollow (floats, gaping jaw, wail). Under 2.4 m so they fit doorways. The flat billboard style
+  remains available per bot.
 - One looping 3D sound per Nextbot, different for every bot (original or CC0 only). Full volume
   within `sound_full_distance` (3 m), easing to silent at `sound_max_distance` (40 m) on a quadratic
   curve, so a bot gets loud fast as it closes in; it still pans left/right and sounds muffled far away.

@@ -18,8 +18,8 @@ Read before any work:
    MIT, BSD, Apache-2.0, zlib, CC0, CC-BY (CC-BY needs a line in `CREDITS.md`). Log every third-party
    addon or asset in `CREDITS.md` with source URL and licence before using it.
 2. **No copyrighted characters, memes, photos of real people or songs.** The reference video uses a
-   meme character; never reproduce it. Placeholder Nextbots are original SVG faces you draw in
-   `assets/sprites/nextbots/placeholder_*.svg`. Placeholder audio is generated (jsfxr-style) or CC0.
+   meme character; never reproduce it. Placeholder chasers are original creatures defined in
+   `game/nextbot/looks/*.tres` (built in code; portraits rendered to `assets/sprites/chasers/`). Placeholder audio is generated (jsfxr-style) or CC0.
 3. **Godot 4.7.x stable, GDScript only.** No C#, no GDExtension, no engine source changes.
 4. **One milestone at a time.** Finish the current milestone's acceptance checks in `docs/ROADMAP.md`,
    tick them, summarise what changed, and stop for the user to playtest before starting the next.
@@ -52,6 +52,7 @@ Read before any work:
 "$GODOT" --headless --path . --script res://assets/audio/build_placeholder_audio.gd
 
 # Rebuild a map (edit its build_*.gd, never the .tscn by hand; shared flow in game/levels/level_builder.gd)
+"$GODOT" --headless --path . --script res://game/levels/village/build_village.gd      # Seaside Village
 "$GODOT" --headless --path . --script res://game/levels/graybox/build_graybox.gd      # Atrium
 "$GODOT" --headless --path . --script res://game/levels/backrooms/build_backrooms.gd  # Backrooms
 "$GODOT" --headless --path . --script res://game/levels/garage/build_garage.gd        # Parking Garage
@@ -78,14 +79,14 @@ and read a few of the PNGs. Never claim you saw something you didn't render.
 ```
 project.godot
 addons/            third-party plugins only (gut now; func_godot in M3; admob in M5)
-assets/            sprites/nextbots, textures, audio/{sfx,music}, models, maps (TrenchBroom .map)
+assets/            sprites/chasers, textures, audio/{sfx,music}, models, maps (TrenchBroom .map)
 game/
   autoload/        events.gd (signal bus), game_state.gd, settings.gd (+ settings_data.gd), audio.gd
   player/          player.tscn, player.gd, camera_rig.gd, grapple.gd, player_tuning.gd, player_tuning.tres
   nextbot/         nextbot.tscn, nextbot.gd, nextbot_brain.gd, nextbot_data.gd, bots/*.tres
   director/        nextbot_director.gd
   death/           death_sequence.gd, ragdoll.tscn
-  levels/          level_builder.gd, map_catalog.tres, graybox/ (Atrium), backrooms/, garage/
+  levels/          level_builder.gd, map_catalog.tres, village/, graybox/ (Atrium), backrooms/, garage/
   ui/              touch_controls.tscn, debug_overlay.tscn, menus later
 test/unit/, test/integration/
 docs/
