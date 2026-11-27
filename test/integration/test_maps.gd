@@ -7,7 +7,7 @@ const MIN_SPAWNS: int = 8
 const REACH_TOLERANCE: float = 1.0
 const MAP_SYNC_TIMEOUT: float = 5.0
 const REQUIRED_NODES: Array[String] = ["Player", "PlayerSpawn", "NextbotSpawns", "NextbotDirector",
-		"DeathSequence", "PauseMenu", "GameOverMenu", "LevelMusic", "Navigation"]
+		"DeathSequence", "PauseMenu", "GameOverMenu", "ScreenEffects", "LevelMusic", "Navigation"]
 
 var catalog: MapCatalog
 

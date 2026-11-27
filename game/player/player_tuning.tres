@@ -17,6 +17,7 @@ mouse_sensitivity = 0.12
 pitch_limit = 89.0
 fov_base = 100.0
 fov_sprint_bonus = 10.0
+fov_ease_rate = 6.0
 roll_turn_max = 15.0
 roll_fall_max = 25.0
 ledge_reach_above_head = 0.6

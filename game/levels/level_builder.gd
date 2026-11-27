@@ -10,6 +10,7 @@ const NEXTBOT_SCENE: String = "res://game/nextbot/nextbot.tscn"
 const OVERLAY_SCENE: String = "res://game/ui/debug_overlay.tscn"
 const PAUSE_MENU_SCENE: String = "res://game/ui/menus/pause_menu.tscn"
 const GAME_OVER_SCENE: String = "res://game/ui/menus/game_over_menu.tscn"
+const SCREEN_EFFECTS_SCENE: String = "res://game/ui/effects/screen_effects.tscn"
 const LEVEL_MUSIC_SCRIPT: String = "res://game/levels/level_music.gd"
 const DEFAULT_MUSIC: String = "res://assets/audio/music/placeholder_ambient_drone.wav"
 const DIRECTOR_SCRIPT: String = "res://game/director/nextbot_director.gd"
@@ -154,6 +155,7 @@ func _add_gameplay(player_spawn: Marker3D) -> void:
 	_add(_root, death, "DeathSequence")
 
 	_add(_root, (load(OVERLAY_SCENE) as PackedScene).instantiate(), "DebugOverlay")
+	_add(_root, (load(SCREEN_EFFECTS_SCENE) as PackedScene).instantiate(), "ScreenEffects")
 	_add(_root, (load(GAME_OVER_SCENE) as PackedScene).instantiate(), "GameOverMenu")
 	_add(_root, (load(PAUSE_MENU_SCENE) as PackedScene).instantiate(), "PauseMenu")
 	var music: Node = _add(_root, _new_from_script(LEVEL_MUSIC_SCRIPT) as Node, "LevelMusic")
@@ -166,7 +168,8 @@ func _new_from_script(path: String) -> Object:
 
 func _new_navigation_mesh() -> NavigationMesh:
 	var mesh: NavigationMesh = NavigationMesh.new()
-	mesh.agent_radius = 0.5
+	# Keeps bot centres 0.7 m off walls so their 1.6 m wide billboards barely touch them.
+	mesh.agent_radius = 0.7
 	mesh.agent_height = 2.0
 	mesh.agent_max_climb = 0.25
 	mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
@@ -275,6 +278,23 @@ func _ramp(node_name: String, low: Vector3, high: Vector3, width: float, zone: S
 	# Local X runs up the ramp, Y is up, extrusion goes along local -Z: centre it on the line.
 	ramp.transform = Transform3D(Basis(forward, Vector3.UP, side), low + side * width * 0.5)
 	ramp.material = _material(zone)
+
+
+## Thin wall along the side of a ramp: from the floor at `low` / `high` (x, z of the ramp's side
+## line) up to `height` above the ramp surface, so the ramp can only be entered at its ends.
+func _ramp_rail(node_name: String, low: Vector3, high: Vector3, height: float, thickness: float,
+		zone: String) -> void:
+	var run: Vector3 = Vector3(high.x - low.x, 0, high.z - low.z)
+	var rise: float = high.y - low.y
+	var rail: CSGPolygon3D = _add(_level, CSGPolygon3D.new(), node_name) as CSGPolygon3D
+	rail.polygon = PackedVector2Array([Vector2(0, 0), Vector2(run.length(), 0),
+			Vector2(run.length(), rise + height), Vector2(0, height)])
+	rail.mode = CSGPolygon3D.MODE_DEPTH
+	rail.depth = thickness
+	var forward: Vector3 = run.normalized()
+	var side: Vector3 = forward.cross(Vector3.UP)
+	rail.transform = Transform3D(Basis(forward, Vector3.UP, side), low + side * thickness * 0.5)
+	rail.material = _material(zone)
 
 
 func _rail_x(node_name: String, floor_y: float, z_min: float, spans: Array[Vector2],

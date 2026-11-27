@@ -106,7 +106,12 @@ The genre norm is omniscient chase (no Search). Keep Search behind a `NextbotDat
 5. **Respawn (2.2 s)** — hard cut: restore saturation and audio, remove the ragdoll, place the player at
    the courtyard spawn, re-enable input. Emit `Events.player_respawned`.
 
-The respawn point never changes and is far from most catch locations.
+The respawn point never changes and is far from most catch locations. Catch feedback (until the
+M2 ragdoll/grayscale): red flash, camera shake and a sting. The screen fades to black as the death
+cam ends and fades back in after the respawn, so the respawn is never a hard cut.
+
+**Danger vignette.** A red glow at the screen edges grows (and pulses faster) as the nearest bot
+closes from 14 m to 4 m. Not a HUD element: it is invisible when nothing is near.
 
 **Lives.** A game has `DeathTuning.lives_per_game` lives (3). Each catch costs one; a centred notice
 ("CAUGHT · 2 lives left") shows during the death cam, and "RUN · 3 lives" at the start. There is still

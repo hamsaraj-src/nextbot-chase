@@ -21,6 +21,7 @@ const STEP_VARIANTS: int = 4
 const LAND: String = "res://assets/audio/sfx/placeholder_land.wav"
 const BREATH_CALM: String = "res://assets/audio/sfx/placeholder_breath_calm.wav"
 const BREATH_HEAVY: String = "res://assets/audio/sfx/placeholder_breath_heavy.wav"
+const CATCH_STING: String = "res://assets/audio/sfx/placeholder_catch_sting.wav"
 ## Files whose .import must set edit/loop_mode=2.
 const LOOPING: Array[String] = [MENU_THEME, AMBIENT, GARAGE, BOT_GRINNER, BOT_CYCLOPS, BOT_GHOST,
 		BREATH_CALM, BREATH_HEAVY]
@@ -45,6 +46,7 @@ func _initialize() -> void:
 	_save(LAND, _land())
 	_save(BREATH_CALM, _loop(_breath(false, 14.4 + SHORT_LOOP_BLEND_SECONDS), SHORT_LOOP_BLEND_SECONDS))
 	_save(BREATH_HEAVY, _loop(_breath(true, 12.0 + SHORT_LOOP_BLEND_SECONDS), SHORT_LOOP_BLEND_SECONDS))
+	_save(CATCH_STING, _sting())
 	quit()
 
 
@@ -111,6 +113,27 @@ func _ghost(seconds: float) -> PackedFloat32Array:
 		var swell: float = 0.6 + 0.4 * sin(TAU * t / 4.0)
 		air = _bandpass(air, rng.randf_range(-1.0, 1.0), f * 2.0, 0.3)
 		out[i] = (sin(phase) + 0.2 * sin(phase * 1.5)) * swell + air.y * 0.5
+	return out
+
+
+## Catch sting: a noise slam and a clashing, falling chord that rings out.
+func _sting() -> PackedFloat32Array:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 99
+	var count: int = int(0.9 * RATE)
+	var out: PackedFloat32Array = _silence(count)
+	var phases: Array[float] = [0.0, 0.0, 0.0]
+	var bases: Array[float] = [220.0, 233.08, 311.13]  # A3, A#3, D#4: a minor second and a tritone.
+	var slam: Vector3 = Vector3.ZERO
+	for i: int in count:
+		var t: float = float(i) / RATE
+		var bend: float = lerpf(1.0, 0.82, minf(t / 0.6, 1.0))
+		var chord: float = 0.0
+		for k: int in bases.size():
+			phases[k] += TAU * bases[k] * bend / RATE
+			chord += sin(phases[k]) + 0.4 * sin(phases[k] * 2.0)
+		slam = _bandpass(slam, rng.randf_range(-1.0, 1.0), 700.0, 0.8)
+		out[i] = tanh(chord * 0.7) * exp(-t * 4.0) + slam.y * exp(-t * 18.0) * 1.5
 	return out
 
 

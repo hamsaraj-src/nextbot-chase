@@ -10,6 +10,7 @@ display_name = "Placeholder A (Grinner)"
 face = ExtResource("2_face")
 tint = Color(1, 1, 1, 1)
 height = 2.2
+shadow_size = 1.4
 sound = ExtResource("3_sound")
 sound_pitch = 1.0
 sound_volume_db = 0.0

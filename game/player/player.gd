@@ -18,6 +18,8 @@ var _look_delta: Vector2 = Vector2.ZERO
 ## From the player's settings (SettingsData): multiplier on tuning.mouse_sensitivity, and 1 or -1.
 var _sensitivity_scale: float = 1.0
 var _pitch_sign: float = 1.0
+## FOV before the sprint bonus: from the player's settings, else tuning.fov_base.
+var _base_fov: float = 0.0
 
 @onready var _head: Node3D = $Head
 @onready var _camera: Camera3D = $Head/Camera
@@ -27,7 +29,8 @@ var _pitch_sign: float = 1.0
 
 func _ready() -> void:
 	_alive_collision_layer = collision_layer
-	_camera.fov = tuning.fov_base
+	_base_fov = tuning.fov_base
+	_camera.fov = _base_fov
 	_body.attach_arms(_camera)
 	_body.stepped.connect(_on_body_stepped)
 	_body.landed.connect(_audio.play_land)
@@ -50,6 +53,9 @@ func _process(delta: float) -> void:
 	_body.animate(delta, horizontal_speed(), is_on_floor(), velocity.y, _look_delta, is_alive)
 	_look_delta = Vector2.ZERO
 	_audio.update(delta, horizontal_speed() / tuning.run_speed, is_alive)
+	var target_fov: float = sprint_fov(_base_fov, tuning.fov_sprint_bonus, horizontal_speed(),
+			tuning.walk_speed, tuning.run_speed)
+	_camera.fov = lerpf(_camera.fov, target_fov, 1.0 - exp(-tuning.fov_ease_rate * delta))
 
 
 func _physics_process(delta: float) -> void:
@@ -89,6 +95,13 @@ static func accelerate_horizontal(current: Vector3, wish_direction: Vector3, max
 	return current.move_toward(wish_direction * max_speed, acceleration * delta)
 
 
+## Base FOV plus a bonus that grows from 0 at walk speed to the full bonus at run speed.
+static func sprint_fov(base: float, bonus: float, speed: float, walk_speed: float, run_speed: float) -> float:
+	if run_speed <= walk_speed:
+		return base
+	return base + bonus * clampf((speed - walk_speed) / (run_speed - walk_speed), 0.0, 1.0)
+
+
 func _on_body_stepped() -> void:
 	_audio.play_step(horizontal_speed() / tuning.run_speed)
 
@@ -100,7 +113,7 @@ func apply_settings(settings: SettingsData) -> void:
 		return
 	_sensitivity_scale = settings.mouse_sensitivity
 	_pitch_sign = -1.0 if settings.invert_y else 1.0
-	_camera.fov = settings.fov
+	_base_fov = settings.fov
 
 
 ## Called by the death sequence on catch: freeze and stop being touchable.

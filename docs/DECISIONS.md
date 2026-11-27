@@ -188,3 +188,35 @@ and breathing, as fixed defaults (no new settings).
 - All values live in `player_audio_tuning.tres` / bot `.tres` files; none are in the settings menu.
   Everything plays on the SFX bus. Checked with the real CoreAudio driver: voice −25 dB at 31 m,
   −7 dB at 15 m, full at contact; ~5 steps/s at full sprint.
+
+## 2026-11-27 — Fixes from an external review of a gameplay recording
+The owner passed on a 17-point review of a 22 s screen recording (no game audio). Triage:
+- **Fixed**
+  - Grey flash between menu and level: default clear colour is black, and a new `ScreenEffects`
+    layer holds black for 3 frames then fades the level in.
+  - Respawn snap: the screen fades out as the death cam ends and back in after the respawn. Grace
+    stays 1 s (`DeathTuning.respawn_grace_time`); the director already clears bots within 25 m.
+  - Sprites clipping walls: navmesh `agent_radius` 0.5 → 0.7 m, so bot centres stay 0.7 m off walls
+    (billboard half-width ≈ 0.79 m). All Atrium doors widened 1.6 → 2 m so routes still fit.
+  - Bots now keep their momentum while airborne (no mid-air re-steering). The new courtyard ramp
+    exposed bots swerving back onto balcony 1 mid-drop and stranding on the ramp's low side edge.
+  - Danger vignette (red edge glow by nearest-bot distance) and catch hit (flash, shake, sting).
+  - Floating bots: a soft round `Decal` shadow under each bot (sprite on layer 2 so it isn't
+    painted).
+  - Disorienting corridors: darker floor overlays per zone, plus an unshadowed fill light so wall
+    faces shade differently. Room B now opens onto the loop passage, and Rooms C and D are linked
+    (fewer dead ends).
+  - No visible way up: a courtyard ramp climbs to the east balcony, with short curbs only at its low
+    end (full side rails made a 2.7 m wall beside the spawn). Balcony-south drop gaps moved to the
+    west end, clear of the ramp.
+  - Grid shimmer: mipmaps were already on; anisotropic filtering raised to 8×.
+  - "RUN" in the way: notices moved to the top 12 % of the screen, smaller, and RUN holds 0.6 s.
+  - Sprint FOV: +10° scaling in from walk to run speed, eased (`fov_ease_rate`).
+  - Black bars: stretch mode `canvas_items` / aspect `expand`, base 1280 × 720, so the window fills
+    and the UI scales on phones.
+- **Already covered:** bot sounds (now unique, by distance); the FOV slider is in Settings;
+  move_and_slide already slides along walls; both arms already swing (lowered at the owner's
+  request); balconies are also reached by the stairwell and atrium ramps.
+- **By design, not changed:** bots keep moving during the death cam (GAME_DESIGN §6) and a second catch
+  while dead is ignored (tested); no HUD and no stamina (design pillars). Bot variety is M5 content.
+- Checks: chase sim 17/17, 0 unstuck teleports; nav tests cover the ramp and the new loops.

@@ -1,6 +1,6 @@
 class_name GameOverMenu
 extends CanvasLayer
-## Lives feedback without a HUD: a short centred notice at the start ("RUN · 3 lives") and on each
+## Lives feedback without a HUD: a short notice near the top at the start ("RUN · 3 lives") and on each
 ## catch ("CAUGHT · 2 lives left"). When the last life's death cam ends (Events.game_over) it shows
 ## the game-over panel: time survived, then New Game, Main Menu or Quit (desktop only).
 
@@ -8,7 +8,9 @@ extends CanvasLayer
 @export_group("Notice")
 ## Seconds the notice takes to appear, stays fully visible, and fades out.
 @export var notice_fade_in: float = 0.15
-@export var notice_hold: float = 1.4
+@export var notice_hold: float = 1.2
+## Shorter hold for the "RUN" notice at the start, so it is out of the way quickly.
+@export var start_notice_hold: float = 0.6
 @export var notice_fade_out: float = 0.6
 
 var _notice_tween: Tween
@@ -52,14 +54,14 @@ func show_game_over() -> void:
 	_new_game.grab_focus()
 
 
-func show_notice(title: String, subtitle: String) -> void:
+func show_notice(title: String, subtitle: String, hold: float = -1.0) -> void:
 	_notice_title.text = title
 	_notice_subtitle.text = subtitle
 	if _notice_tween and _notice_tween.is_valid():
 		_notice_tween.kill()
 	_notice_tween = create_tween()
 	_notice_tween.tween_property(_notice, "modulate:a", 1.0, notice_fade_in)
-	_notice_tween.tween_interval(notice_hold)
+	_notice_tween.tween_interval(notice_hold if hold < 0.0 else hold)
 	_notice_tween.tween_property(_notice, "modulate:a", 0.0, notice_fade_out)
 
 
@@ -84,7 +86,7 @@ static func format_duration(seconds: float) -> String:
 
 func _show_start_notice() -> void:
 	var lives: int = GameState.lives_left
-	show_notice("RUN", "%d %s" % [lives, "life" if lives == 1 else "lives"])
+	show_notice("RUN", "%d %s" % [lives, "life" if lives == 1 else "lives"], start_notice_hold)
 
 
 func _on_life_lost(lives_left: int) -> void:

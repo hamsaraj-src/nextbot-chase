@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/effects/screen_effects.gd" id="1_script"]
+[ext_resource type="Resource" path="res://game/ui/effects/screen_effects_tuning.tres" id="2_tuning"]
+[ext_resource type="Resource" path="res://game/death/death_tuning.tres" id="3_death"]
+
+[sub_resource type="Gradient" id="danger_gradient"]
+offsets = PackedFloat32Array(0.45, 0.8, 1)
+colors = PackedColorArray(0.6, 0, 0, 0, 0.7, 0.02, 0.02, 0.55, 0.45, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="danger"]
+gradient = SubResource("danger_gradient")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[node name="ScreenEffects" type="CanvasLayer"]
+layer = 12
+script = ExtResource("1_script")
+tuning = ExtResource("2_tuning")
+death_tuning = ExtResource("3_death")
+
+[node name="Vignette" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("danger")
+expand_mode = 1
+
+[node name="Flash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.75, 0.02, 0.02, 1)
+
+[node name="Fade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

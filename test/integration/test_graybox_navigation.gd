@@ -127,3 +127,19 @@ func test_loop_passage_connects_back_to_atrium() -> void:
 	var path: PackedVector3Array = _path(Vector3(47.5, 0, 11.75), Vector3(3.5, 0, 8))
 	assert_true(_reaches(path, Vector3(3.5, 0, 8)))
 	assert_lt(_length(path), 55.0, "goes through the passage, not back round the corridor")
+
+
+func test_courtyard_ramp_climbs_to_balcony_1() -> void:
+	var target: Vector3 = Vector3(8.5, 4, 0)
+	var path: PackedVector3Array = _path(Vector3(0, 0, 0), target)
+	assert_true(_reaches(path, target))
+	assert_lt(_length(path), 32.0, "up the courtyard ramp (~28 m), not round by the stairwell (~45 m)")
+
+
+func test_rooms_loop_instead_of_dead_ending() -> void:
+	var b_to_passage: PackedVector3Array = _path(Vector3(40, 0, 7), Vector3(40, 0, 11.75))
+	assert_true(_reaches(b_to_passage, Vector3(40, 0, 11.75)))
+	assert_lt(_length(b_to_passage), 8.0, "Room B's south door")
+	var c_to_d: PackedVector3Array = _path(Vector3(4, 0, -20.5), Vector3(18, 0, -20.5))
+	assert_true(_reaches(c_to_d, Vector3(18, 0, -20.5)))
+	assert_lt(_length(c_to_d), 18.0, "through the link, not back out to the hall")

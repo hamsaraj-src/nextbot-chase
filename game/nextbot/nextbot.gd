@@ -24,6 +24,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var _kill_zone: Area3D = $KillZone
 @onready var _kill_shape: CollisionShape3D = $KillZone/Shape
 @onready var _voice: AudioStreamPlayer3D = $Voice
+@onready var _shadow: Decal = $Shadow
 
 
 func _ready() -> void:
@@ -86,6 +87,9 @@ func _apply_data() -> void:
 	_sprite.pixel_size = data.height / float(data.face.get_height())
 	_sprite.position.y = data.height * 0.5
 
+	# Soft contact shadow on the floor (the sprite is on layer 2, outside the decal's cull mask).
+	_shadow.size = Vector3(data.shadow_size, _shadow.size.y, data.shadow_size)
+
 	var kill_sphere: SphereShape3D = SphereShape3D.new()
 	kill_sphere.radius = data.kill_radius
 	_kill_shape.shape = kill_sphere
@@ -104,6 +108,12 @@ func _apply_data() -> void:
 
 
 func _move(delta: float) -> void:
+	if not is_on_floor():
+		# Commit to drops: keep the take-off momentum instead of re-steering mid-air, or a bot that
+		# repaths while falling can swerve back onto the ledge below and get stuck there.
+		velocity.y -= _gravity * delta
+		move_and_slide()
+		return
 	var horizontal: Vector3 = Vector3.ZERO
 	if brain.state != NextbotBrain.State.UNSTUCK and not _agent.is_navigation_finished():
 		var to_next: Vector3 = _agent.get_next_path_position() - global_position
@@ -114,10 +124,7 @@ func _move(delta: float) -> void:
 			horizontal = to_next / distance * minf(data.speed, distance / delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
-	if is_on_floor():
-		velocity.y = 0.0
-	else:
-		velocity.y -= _gravity * delta
+	velocity.y = 0.0
 	move_and_slide()
 
 

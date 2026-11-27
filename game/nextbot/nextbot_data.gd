@@ -10,6 +10,8 @@ extends Resource
 @export var tint: Color = Color.WHITE
 ## Billboard height, m.
 @export var height: float = 2.2
+## Width of the soft round shadow under the bot, m.
+@export var shadow_size: float = 1.4
 
 @export_group("Sound")
 ## Looping sound, unique per bot: the player's only warning.

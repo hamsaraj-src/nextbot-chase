@@ -6,6 +6,18 @@
 radius = 0.25
 height = 1.8
 
+[sub_resource type="Gradient" id="shadow_gradient"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 0.6, 0, 0, 0, 0.35, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="shadow"]
+gradient = SubResource("shadow_gradient")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Nextbot" type="CharacterBody3D" groups=["nextbots"]]
 collision_layer = 4
 collision_mask = 1
@@ -17,11 +29,20 @@ position = Vector3(0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_body")
 
 [node name="Sprite" type="Sprite3D" parent="."]
+layers = 2
 billboard = 2
 double_sided = true
 shaded = false
 alpha_cut = 1
 texture_filter = 3
+
+[node name="Shadow" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+size = Vector3(1.4, 2.4, 1.4)
+texture_albedo = SubResource("shadow")
+upper_fade = 0.2
+lower_fade = 0.2
+cull_mask = 1
 
 [node name="Agent" type="NavigationAgent3D" parent="."]
 path_desired_distance = 0.25
