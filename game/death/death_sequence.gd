@@ -42,6 +42,6 @@ func _on_player_caught(_bot: Node3D, caught: Node3D) -> void:
 
 
 func _respawn() -> void:
-	player.respawn(player_spawn.global_transform)
+	player.respawn(player_spawn.global_transform, tuning.respawn_grace_time)
 	GameState.start_life()
 	Events.player_respawned.emit(player)

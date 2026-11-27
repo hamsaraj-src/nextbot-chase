@@ -8,6 +8,9 @@ extends SceneTree
 ##   Ground corridor x[10,50] z[-1.25,1.25] with 4 side doors: Room A (N), stairwell (N),
 ##   Room B (S), loop passage (S) that returns to the atrium's south side.
 ##   Stairwell ramp from the corridor up to the y 4 balcony; atrium ramp from y 4 to y 8.
+##   West: Backrooms maze x[-48,-12] z[-23,13] (6 x 6 cells of 6 m, seeded partitions with gaps),
+##   entered from the atrium's west gate, the loop passage and the north hall.
+##   North hall z[-17,-14.5] from the maze to Room A's second door, with Rooms C and D off it.
 ##   The level is one solid block with every space carved out (faces take the carver's material).
 
 const OUTPUT_PATH: String = "res://game/levels/graybox/graybox.tscn"
@@ -36,7 +39,22 @@ const ZONE_COLOURS: Dictionary[String, Color] = {
 	"room": Color(0.60, 0.62, 0.38),
 	"stair": Color(0.64, 0.64, 0.66),
 	"passage": Color(0.80, 0.74, 0.86),
+	"backrooms": Color(0.93, 0.85, 0.45),
+	"backrooms_wall": Color(0.86, 0.78, 0.38),
+	"hall": Color(0.70, 0.80, 0.90),
 }
+
+const MAZE_ORIGIN: Vector2 = Vector2(-48, -23)
+const MAZE_CELLS: int = 6
+const MAZE_CELL_SIZE: float = 6.0
+const MAZE_HEIGHT: float = 3.2
+const MAZE_WALL_THICKNESS: float = 0.3
+## Every partition keeps a gap at least this wide, so every cell stays connected.
+const MAZE_GAP: float = 2.0
+## Chance that a cell edge gets a partition at all.
+const MAZE_WALL_CHANCE: float = 0.6
+## Fixed seed so the maze is the same on every rebuild; change it for a new layout.
+const MAZE_SEED: int = 7
 
 const RAIL_HEIGHT: float = 1.0
 const RAIL_THICKNESS: float = 0.1
@@ -88,7 +106,7 @@ func _build() -> void:
 
 func _build_geometry() -> void:
 	# Solid block everything is carved from.
-	_box("Shell", Vector3(-11, -1, -11), Vector3(51, 13, 14), "shell")
+	_box("Shell", Vector3(-49, -1, -24), Vector3(51, 13, 14), "shell")
 
 	# Spaces (subtract).
 	_carve("Atrium", Vector3(-10, 0, -10), Vector3(10, 30, 10), "atrium")
@@ -105,6 +123,18 @@ func _build_geometry() -> void:
 	_carve("DoorPassage", Vector3(46.7, 0, 1.1), Vector3(48.3, DOOR_HEIGHT, 1.9), "passage")
 	_carve("PassageWest", Vector3(2.5, 0, 10.5), Vector3(49, 3, 13), "passage")
 	_carve("DoorPassageAtrium", Vector3(2.5, 0, 9.9), Vector3(4.5, DOOR_HEIGHT, 10.6), "passage")
+	_carve("PassageToMaze", Vector3(-12.5, 0, 10.5), Vector3(2.5, 3, 13), "passage")
+	_carve("Maze", Vector3(MAZE_ORIGIN.x, 0, MAZE_ORIGIN.y),
+			Vector3(MAZE_ORIGIN.x + MAZE_CELLS * MAZE_CELL_SIZE, MAZE_HEIGHT,
+			MAZE_ORIGIN.y + MAZE_CELLS * MAZE_CELL_SIZE), "backrooms")
+	_carve("AtriumWestGate", Vector3(-12.5, 0, -1.5), Vector3(-9.9, DOOR_HEIGHT, 1.5), "backrooms")
+	_carve("NorthHall", Vector3(-12.5, 0, -17), Vector3(34, 3, -14.5), "hall")
+	_carve("DoorRoomANorth", Vector3(29.2, 0, -14.6), Vector3(30.8, DOOR_HEIGHT, -9.6), "room")
+	_carve("RoomC", Vector3(0, 0, -23.5), Vector3(8, 3.2, -17.5), "room")
+	_carve("DoorRoomC", Vector3(3.2, 0, -17.6), Vector3(4.8, DOOR_HEIGHT, -16.9), "room")
+	_carve("RoomD", Vector3(14, 0, -23.5), Vector3(22, 3.2, -17.5), "room")
+	_carve("DoorRoomD", Vector3(17.2, 0, -17.6), Vector3(18.8, DOOR_HEIGHT, -16.9), "room")
+	_build_maze_partitions()
 
 	# Stairwell: ramp up west to a solid landing at y 4 that opens onto the east balcony.
 	_ramp("StairRamp", Vector3(22, 0, -3.5), Vector3(14, 4, -3.5), 3.5, "stair")
@@ -137,6 +167,42 @@ func _build_geometry() -> void:
 	_rail_z("Rail2West", 8, -7.1, [Vector2(-7, -2)])
 
 
+## Partitions on interior cell edges. Each is a full edge minus one MAZE_GAP opening (at an end
+## or the middle), so the maze is always fully connected and full of loops and corners.
+func _build_maze_partitions() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = MAZE_SEED
+	var index: int = 0
+	for along_x: bool in [true, false]:
+		for line: int in range(1, MAZE_CELLS):
+			for cell: int in MAZE_CELLS:
+				if rng.randf() >= MAZE_WALL_CHANCE:
+					continue
+				var start: float = cell * MAZE_CELL_SIZE
+				var end: float = start + MAZE_CELL_SIZE
+				var gap_start: float = [start, start + (MAZE_CELL_SIZE - MAZE_GAP) * 0.5,
+						end - MAZE_GAP][rng.randi_range(0, 2)]
+				for span: Vector2 in [Vector2(start, gap_start), Vector2(gap_start + MAZE_GAP, end)]:
+					if span.y - span.x > 0.01:
+						_maze_wall("MazeWall%d" % index, along_x, line * MAZE_CELL_SIZE, span)
+						index += 1
+
+
+## A partition along x (constant z = offset) or along z (constant x = offset), maze-local metres.
+func _maze_wall(node_name: String, along_x: bool, offset: float, span: Vector2) -> void:
+	var half: float = MAZE_WALL_THICKNESS * 0.5
+	var min_corner: Vector3
+	var max_corner: Vector3
+	if along_x:
+		min_corner = Vector3(span.x, 0, offset - half)
+		max_corner = Vector3(span.y, MAZE_HEIGHT, offset + half)
+	else:
+		min_corner = Vector3(offset - half, 0, span.x)
+		max_corner = Vector3(offset + half, MAZE_HEIGHT, span.y)
+	var origin: Vector3 = Vector3(MAZE_ORIGIN.x, 0, MAZE_ORIGIN.y)
+	_box(node_name, origin + min_corner, origin + max_corner, "backrooms_wall")
+
+
 func _add_links(region: NavigationRegion3D) -> void:
 	var links: Node3D = _add(region, Node3D.new(), "DropLinks") as Node3D
 	_link(links, "Drop1North", Vector3(2, 4, -7.8), Vector3(2, 0, -4.5))
@@ -156,6 +222,11 @@ func _add_markers() -> Marker3D:
 		"PassageWest": Vector3(28, 0, 11.75),
 		"PassageEast": Vector3(47.5, 0, 7),
 		"Balcony2North": Vector3(0, 8, -8.5),
+		"MazeFar": Vector3(-45, 0, -20),
+		"MazeMiddle": Vector3(-27, 0, -2),
+		"MazeSouth": Vector3(-39, 0, 10),
+		"NorthHall": Vector3(-5, 0, -15.75),
+		"RoomD": Vector3(18, 0, -20.5),
 	}
 	for spawn_name: String in points:
 		var marker: Marker3D = _add(spawns, Marker3D.new(), "NextbotSpawn" + spawn_name) as Marker3D
@@ -219,7 +290,7 @@ func _new_navigation_mesh() -> NavigationMesh:
 	mesh.geometry_collision_mask = PhysicsLayers.WORLD
 	mesh.agent_max_slope = 40.0
 	# Only bake walkable floors up to the top balcony; ignores the shell's roof.
-	mesh.filter_baking_aabb = AABB(Vector3(-12, -1, -12), Vector3(64, 10, 27))
+	mesh.filter_baking_aabb = AABB(Vector3(-50, -1, -25), Vector3(102, 10, 40))
 	return mesh
 
 
@@ -235,6 +306,10 @@ func _probe_geometry() -> bool:
 		"atrium ramp middle": [Vector3(-9, 9.5, 2), 6.0],
 		"balcony 2 north": [Vector3(0, 10, -8.5), 8.0],
 		"passage": [Vector3(28, 2.5, 11.75), 0.0],
+		"maze cell": [Vector3(-27, 2.5, -2), 0.0],
+		"passage to maze": [Vector3(-5, 2.5, 11.75), 0.0],
+		"north hall": [Vector3(10, 2.5, -15.75), 0.0],
+		"room D": [Vector3(18, 2.5, -20.5), 0.0],
 	}
 	var space: PhysicsDirectSpaceState3D = _root.get_world_3d().direct_space_state
 	var ok: bool = true

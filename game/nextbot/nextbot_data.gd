@@ -22,7 +22,7 @@ extends Resource
 
 @export_group("Chase")
 ## Straight-line speed, m/s. Instant acceleration, no turn slowdown.
-@export var speed: float = 10.0
+@export var speed: float = 8.5
 ## Contact radius of the kill zone, m.
 @export var kill_radius: float = 1.0
 ## Seconds between path recalculations.

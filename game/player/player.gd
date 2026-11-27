@@ -7,6 +7,7 @@ extends CharacterBody3D
 
 var is_alive: bool = true
 
+var _spawn_grace_left: float = 0.0
 var _pitch_degrees: float = 0.0
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -33,6 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_spawn_grace_left = maxf(_spawn_grace_left - delta, 0.0)
 	if not is_alive:
 		return
 
@@ -75,8 +77,8 @@ func die() -> void:
 	collision_layer = 0
 
 
-## Called by the death sequence after the respawn delay.
-func respawn(at: Transform3D) -> void:
+## Called by the death sequence after the respawn delay. Can't be caught for `grace` seconds.
+func respawn(at: Transform3D, grace: float = 0.0) -> void:
 	global_transform = at
 	velocity = Vector3.ZERO
 	_pitch_degrees = 0.0
@@ -84,7 +86,12 @@ func respawn(at: Transform3D) -> void:
 	_coyote_timer = 0.0
 	_jump_buffer_timer = 0.0
 	collision_layer = _alive_collision_layer
+	_spawn_grace_left = grace
 	is_alive = true
+
+
+func is_catchable() -> bool:
+	return is_alive and _spawn_grace_left <= 0.0
 
 
 func get_camera() -> Camera3D:

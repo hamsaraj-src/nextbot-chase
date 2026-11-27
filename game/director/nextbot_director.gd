@@ -17,6 +17,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _ready() -> void:
 	_rng.randomize()
+	Events.player_respawned.connect(_on_player_respawned)
 	# Let CSG collision and the navigation map settle before checking visibility and paths.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -121,6 +122,29 @@ func _spawn_candidates() -> Array[Vector3]:
 		if marker:
 			candidates.append(marker.global_position)
 	return candidates
+
+
+## Bots crowd the body after a catch; never let them sit on the respawn point.
+func _on_player_respawned(_player: Node3D) -> void:
+	for bot: Nextbot in bots_within(_bots(), player.global_position, tuning.respawn_clear_radius):
+		bot.teleport_to(find_teleport_point())
+
+
+static func bots_within(candidates: Array[Nextbot], center: Vector3, radius: float) -> Array[Nextbot]:
+	var close: Array[Nextbot] = []
+	for bot: Nextbot in candidates:
+		if bot.global_position.distance_to(center) < radius:
+			close.append(bot)
+	return close
+
+
+func _bots() -> Array[Nextbot]:
+	var result: Array[Nextbot] = []
+	for child: Node in get_children():
+		var bot: Nextbot = child as Nextbot
+		if bot:
+			result.append(bot)
+	return result
 
 
 func _on_bot_unstuck_requested(bot: Nextbot) -> void:

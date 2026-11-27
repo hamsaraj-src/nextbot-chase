@@ -57,7 +57,7 @@ func _reaches(path: PackedVector3Array, target: Vector3) -> bool:
 func test_every_nextbot_spawn_reaches_the_player_spawn() -> void:
 	var player_spawn: Vector3 = (level.get_node("PlayerSpawn") as Marker3D).global_position
 	var spawns: Node = level.get_node("NextbotSpawns")
-	assert_eq(spawns.get_child_count(), 6)
+	assert_eq(spawns.get_child_count(), 11)
 	for marker: Node in spawns.get_children():
 		var from: Vector3 = (marker as Marker3D).global_position
 		assert_true(_reaches(_path(from, player_spawn), player_spawn), "%s → PlayerSpawn" % marker.name)
@@ -90,6 +90,37 @@ func test_balcony_to_courtyard_uses_drop_links() -> void:
 		var path: PackedVector3Array = _path(from, courtyard)
 		assert_true(_reaches(path, courtyard), "%s reaches the courtyard" % from)
 		assert_true(_has_drop(path), "%s drops instead of walking round (%.0f m)" % [from, _length(path)])
+
+
+func test_new_areas_reachable_from_courtyard() -> void:
+	var courtyard: Vector3 = Vector3(0, 0, 0)
+	var targets: Dictionary[String, Vector3] = {
+		"maze far corner": Vector3(-45, 0, -20), "maze middle": Vector3(-27, 0, -2),
+		"maze south": Vector3(-39, 0, 10), "north hall": Vector3(10, 0, -15.75),
+		"room C": Vector3(4, 0, -20.5), "room D": Vector3(18, 0, -20.5),
+	}
+	for label: String in targets:
+		assert_true(_reaches(_path(courtyard, targets[label]), targets[label]), label)
+
+
+func test_every_maze_cell_reachable() -> void:
+	var start: Vector3 = Vector3(-27, 0, -2)
+	for i: int in 6:
+		for j: int in 6:
+			var cell: Vector3 = Vector3(-45 + 6 * i, 0, -20 + 6 * j)
+			assert_true(_reaches(_path(start, cell), cell), "maze cell %d,%d" % [i, j])
+
+
+func test_atrium_west_gate_is_the_short_way_into_the_maze() -> void:
+	var path: PackedVector3Array = _path(Vector3(-5, 0, 0), Vector3(-15, 0, 0))
+	assert_true(_reaches(path, Vector3(-15, 0, 0)))
+	assert_lt(_length(path), 15.0)
+
+
+func test_north_hall_reaches_room_a_second_door() -> void:
+	var path: PackedVector3Array = _path(Vector3(25, 0, -15.75), Vector3(30, 0, -7))
+	assert_true(_reaches(path, Vector3(30, 0, -7)))
+	assert_lt(_length(path), 15.0, "through the new north door, not round the corridor")
 
 
 func test_loop_passage_connects_back_to_atrium() -> void:

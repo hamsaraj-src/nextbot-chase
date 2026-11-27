@@ -6,6 +6,8 @@ extends Resource
 @export var pack_size: int = 3
 ## Spawn and teleport points must be at least this far from the player, m.
 @export var min_spawn_distance: float = 25.0
+## On respawn, bots closer than this to the player are moved away out of view, m.
+@export var respawn_clear_radius: float = 25.0
 ## Random navmesh points tried before falling back to spawn markers for an unstuck teleport.
 @export var teleport_attempts: int = 30
 ## Spacing between bots that share one spawn point, m.

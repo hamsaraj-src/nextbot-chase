@@ -99,7 +99,7 @@ func _move(delta: float) -> void:
 func _try_catch() -> void:
 	for body: Node3D in _kill_zone.get_overlapping_bodies():
 		var player: Player = body as Player
-		if player and player.is_alive and brain.on_contact():
+		if player and player.is_catchable() and brain.on_contact():
 			Events.player_caught.emit(self, player)
 			return
 

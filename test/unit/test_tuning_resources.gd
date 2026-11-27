@@ -32,7 +32,7 @@ func test_bots_share_stats_but_differ_in_look() -> void:
 	for path: String in BOT_PATHS:
 		var bot: NextbotData = load(path) as NextbotData
 		assert_not_null(bot, path)
-		assert_eq(bot.speed, 10.0, path)
+		assert_eq(bot.speed, 8.5, path)
 		assert_eq(bot.kill_radius, 1.0, path)
 		assert_eq(bot.repath_interval, 0.25, path)
 		assert_eq(bot.stuck_time_before_teleport, 2.0, path)
@@ -50,11 +50,13 @@ func test_director_tuning_defaults() -> void:
 	var tuning: DirectorTuning = load("res://game/director/director_graybox.tres") as DirectorTuning
 	assert_eq(tuning.pack_size, 3)
 	assert_eq(tuning.min_spawn_distance, 25.0)
+	assert_eq(tuning.respawn_clear_radius, 25.0)
 
 
 func test_death_tuning_defaults() -> void:
 	var tuning: DeathTuning = load("res://game/death/death_tuning.tres") as DeathTuning
 	assert_eq(tuning.respawn_delay, 2.2)
+	assert_eq(tuning.respawn_grace_time, 1.0)
 
 
 func test_bot_faster_than_player() -> void:

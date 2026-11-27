@@ -6,6 +6,7 @@
 script = ExtResource("1_script")
 pack_size = 3
 min_spawn_distance = 25.0
+respawn_clear_radius = 25.0
 teleport_attempts = 30
 clump_spacing = 1.2
 visibility_probe_heights = PackedFloat32Array(0.3, 1.1, 2.0)

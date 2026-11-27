@@ -41,6 +41,15 @@ func test_respawns_at_spawn_after_delay() -> void:
 	assert_signal_emitted(Events, "player_respawned")
 
 
+func test_respawn_grace_blocks_catches_briefly() -> void:
+	Events.player_caught.emit(null, player)
+	death.advance(death.tuning.respawn_delay + 0.05)
+	assert_true(player.is_alive)
+	assert_false(player.is_catchable(), "grace period right after respawn")
+	player._physics_process(death.tuning.respawn_grace_time + 0.05)
+	assert_true(player.is_catchable())
+
+
 func test_second_catch_while_dead_is_ignored() -> void:
 	Events.player_caught.emit(null, player)
 	death.advance(1.0)

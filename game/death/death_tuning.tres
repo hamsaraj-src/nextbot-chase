@@ -5,3 +5,4 @@
 [resource]
 script = ExtResource("1_script")
 respawn_delay = 2.2
+respawn_grace_time = 1.0
