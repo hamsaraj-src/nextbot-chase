@@ -9,16 +9,16 @@ Week estimates are for one developer new to Godot; adjust after M1.
 
 ## M0 — Project setup (day 1)
 
-- [ ] Confirm `"$GODOT" --version` reports 4.7.x stable. If Godot isn't installed, stop and tell the user to install it from godotengine.org (standard build, not .NET).
-- [ ] `git init`; add `.gitignore` and `.gitattributes` (already in repo); first commit of the docs.
-- [ ] Create `project.godot`: name "Nextbot Chase", Mobile renderer, Jolt physics, 60 physics ticks, main scene `res://game/levels/graybox/graybox.tscn` (create an empty placeholder scene).
-- [ ] Create the folder layout from `CLAUDE.md`.
-- [ ] Define the input actions from `CLAUDE.md` (WASD, Space, C/Ctrl, Shift, right mouse or E for grapple, F3 for debug).
-- [ ] Name the physics layers from `CLAUDE.md` in project settings.
-- [ ] Add autoloads `Events`, `GameState`, `Settings` (minimal stubs; `Events` declares `player_caught`, `player_respawned`, `nextbot_spawned`).
-- [ ] Set `debug/gdscript/warnings/untyped_declaration` to Error.
-- [ ] Install GUT from the `godot_4_7` branch into `addons/gut`; add `.gutconfig.json`; add one passing test in `test/unit/test_sanity.gd`.
-- [ ] Create `CREDITS.md` (GUT, MIT).
+- [x] Confirm `"$GODOT" --version` reports 4.7.x stable. If Godot isn't installed, stop and tell the user to install it from godotengine.org (standard build, not .NET).
+- [x] `git init`; add `.gitignore` and `.gitattributes` (already in repo); first commit of the docs.
+- [x] Create `project.godot`: name "Nextbot Chase", Mobile renderer, Jolt physics, 60 physics ticks, main scene `res://game/levels/graybox/graybox.tscn` (create an empty placeholder scene).
+- [x] Create the folder layout from `CLAUDE.md`.
+- [x] Define the input actions from `CLAUDE.md` (WASD, Space, C/Ctrl, Shift, right mouse or E for grapple, F3 for debug).
+- [x] Name the physics layers from `CLAUDE.md` in project settings.
+- [x] Add autoloads `Events`, `GameState`, `Settings` (minimal stubs; `Events` declares `player_caught`, `player_respawned`, `nextbot_spawned`).
+- [x] Set `debug/gdscript/warnings/untyped_declaration` to Error.
+- [x] Install GUT from the `godot_4_7` branch into `addons/gut`; add `.gutconfig.json`; add one passing test in `test/unit/test_sanity.gd`.
+- [x] Create `CREDITS.md` (GUT, MIT).
 
 **Acceptance:** import check clean; smoke test of the placeholder scene runs 300 frames with no errors; GUT passes; committed.
 
