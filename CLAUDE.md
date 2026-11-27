@@ -48,6 +48,12 @@ Read before any work:
 # Unit + integration tests (GUT, godot_4_7 branch, in addons/gut)
 "$GODOT" --headless -d --path . -s addons/gut/gut_cmdln.gd -gdir=res://test -ginclude_subdirs -gexit
 
+# Rebuild the M1 graybox (edit build_graybox.gd, never graybox.tscn by hand)
+"$GODOT" --headless --path . --script res://game/levels/graybox/build_graybox.gd
+
+# Headless chase simulation: catch time, unstuck teleports and stuck time per zone (exit 1 = a zone never caught)
+"$GODOT" --headless --path . --fixed-fps 60 res://test/integration/chase_sim.tscn
+
 # Android debug build (needs export templates, JDK 17, Android SDK, debug keystore — see ROADMAP M4)
 "$GODOT" --headless --path . --export-debug "Android" build/android/nextbot-chase-debug.apk
 ```

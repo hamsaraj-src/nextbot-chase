@@ -28,20 +28,20 @@ Week estimates are for one developer new to Godot; adjust after M1.
 
 Goal: answer "is running away fun?" with gray boxes.
 
-- [ ] Graybox level from CSG (with collision): a 40 m hotel-style corridor with 4 side doors, two square rooms with one door each, a stairwell between two floors, and a 3-storey atrium with balconies around a ground courtyard. Courtyard has the `PlayerSpawn` marker. Add 6 `NextbotSpawn` markers spread across the level.
-- [ ] `NavigationRegion3D` baked over the level; `NavigationLink3D` for each balcony drop. If CSG won't bake, convert those parts to `MeshInstance3D` + `StaticBody3D`.
-- [ ] `PlayerTuning` resource class + `player_tuning.tres` with every player value from `GAME_DESIGN.md` §9.
-- [ ] Player (`CharacterBody3D`): mouse look, walk/sprint, jump, air control, no fall damage. Temporary capsule arms.
-- [ ] `NextbotData` resource class + `bots/placeholder_a.tres`, `placeholder_b.tres`, `placeholder_c.tres` (different SVG faces and colours; same stats).
-- [ ] Three original placeholder SVG faces in `assets/sprites/nextbots/` (simple bold shapes, big eyes, high contrast; nothing resembling an existing character).
-- [ ] Nextbot scene: `Sprite3D` (fixed-Y billboard, unshaded, ~2.2 m tall), `NavigationAgent3D`, kill-zone `Area3D`, `AudioStreamPlayer3D` (placeholder beep loop).
-- [ ] `nextbot_brain.gd`: state machine with Spawn, Chase, Kill, Unstuck (Search stubbed behind `can_lose_target`). Pure logic separated from the node so it can be unit-tested.
-- [ ] Director: spawns `pack_size` bots at spawn points not visible to the player camera and ≥ 25 m away.
-- [ ] Catch → simple respawn: fade nothing yet, just teleport the player to `PlayerSpawn` after 2.2 s (full sequence in M2).
-- [ ] Debug overlay (F3): FPS, player speed, each bot's state and distance, current life time, lives this session.
-- [ ] Tests: brain transitions (Chase→Kill on contact, Chase→Unstuck after 2 s without progress, Kill→Chase after 2 s), spawn-point selection (rejects visible and near points), tuning resources load with expected defaults.
+- [x] Graybox level from CSG (with collision): a 40 m hotel-style corridor with 4 side doors, two square rooms with one door each, a stairwell between two floors, and a 3-storey atrium with balconies around a ground courtyard. Courtyard has the `PlayerSpawn` marker. Add 6 `NextbotSpawn` markers spread across the level.
+- [x] `NavigationRegion3D` baked over the level; `NavigationLink3D` for each balcony drop. If CSG won't bake, convert those parts to `MeshInstance3D` + `StaticBody3D`.
+- [x] `PlayerTuning` resource class + `player_tuning.tres` with every player value from `GAME_DESIGN.md` §9.
+- [x] Player (`CharacterBody3D`): mouse look, walk/sprint, jump, air control, no fall damage. Temporary capsule arms.
+- [x] `NextbotData` resource class + `bots/placeholder_a.tres`, `placeholder_b.tres`, `placeholder_c.tres` (different SVG faces and colours; same stats).
+- [x] Three original placeholder SVG faces in `assets/sprites/nextbots/` (simple bold shapes, big eyes, high contrast; nothing resembling an existing character).
+- [x] Nextbot scene: `Sprite3D` (fixed-Y billboard, unshaded, ~2.2 m tall), `NavigationAgent3D`, kill-zone `Area3D`, `AudioStreamPlayer3D` (placeholder beep loop).
+- [x] `nextbot_brain.gd`: state machine with Spawn, Chase, Kill, Unstuck (Search stubbed behind `can_lose_target`). Pure logic separated from the node so it can be unit-tested.
+- [x] Director: spawns `pack_size` bots at spawn points not visible to the player camera and ≥ 25 m away.
+- [x] Catch → simple respawn: fade nothing yet, just teleport the player to `PlayerSpawn` after 2.2 s (full sequence in M2).
+- [x] Debug overlay (F3): FPS, player speed, each bot's state and distance, current life time, lives this session.
+- [x] Tests: brain transitions (Chase→Kill on contact, Chase→Unstuck after 2 s without progress, Kill→Chase after 2 s), spawn-point selection (rejects visible and near points), tuning resources load with expected defaults.
 
-**Acceptance:** bots path through doors, stairs and drops to the player; no bot stays stuck > 2 s; no errors in a 300-frame smoke test; tests pass. **User playtest:** play 10 minutes, report median life and whether escaping feels possible. Tune `player_tuning.tres` / bot `.tres` from feedback before M2.
+**Acceptance:** bots path through doors, stairs and drops to the player; no bot stays stuck > 2 s; no errors in a 300-frame smoke test; tests pass. ✅ Checked 2026-11-27 (chase sim: 42/42 caught, 0 unstuck teleports, worst stuck 0.30 s; smoke clean; GUT 53/53). **User playtest (pending):** play 10 minutes, report median life and whether escaping feels possible. Tune `player_tuning.tres` / bot `.tres` from feedback before M2.
 
 ---
 
