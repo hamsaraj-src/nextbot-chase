@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/nextbot/nextbot.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.8
+
+[node name="Nextbot" type="CharacterBody3D" groups=["nextbots"]]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 0.5
+script = ExtResource("1_script")
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Sprite" type="Sprite3D" parent="."]
+billboard = 2
+double_sided = true
+shaded = false
+alpha_cut = 1
+texture_filter = 3
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.25
+path_height_offset = 0.5
+target_desired_distance = 0.5
+radius = 0.5
+
+[node name="KillZone" type="Area3D" parent="."]
+position = Vector3(0, 0.9, 0)
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="KillZone"]
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.5, 0)
