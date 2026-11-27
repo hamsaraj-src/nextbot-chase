@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NextbotData" format=3]
+
+[ext_resource type="Script" path="res://game/nextbot/nextbot_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nextbots/placeholder_a.svg" id="2_face"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_nextbot_loop.wav" id="3_sound"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Placeholder A (Grinner)"
+face = ExtResource("2_face")
+tint = Color(1, 1, 1, 1)
+height = 2.2
+sound = ExtResource("3_sound")
+sound_pitch = 1.0
+sound_max_distance = 40.0
+sound_unit_size = 8.0
+speed = 10.0
+kill_radius = 1.0
+repath_interval = 0.25
+stuck_time_before_teleport = 2.0
+stuck_progress_distance = 0.5
+kill_state_duration = 2.0
+can_lose_target = false
+lose_sight_time = 8.0

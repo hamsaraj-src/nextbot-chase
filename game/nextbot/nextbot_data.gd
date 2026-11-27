@@ -1,0 +1,41 @@
+class_name NextbotData
+extends Resource
+## One Nextbot's look, sound and stats. One .tres per bot in bots/.
+
+@export_group("Look")
+@export var display_name: String = ""
+## Flat face image shown on the billboard.
+@export var face: Texture2D
+## Multiplied over the face colours.
+@export var tint: Color = Color.WHITE
+## Billboard height, m.
+@export var height: float = 2.2
+
+@export_group("Sound")
+## Looping sound, the player's only warning.
+@export var sound: AudioStream
+@export var sound_pitch: float = 1.0
+## Beyond this distance the sound is silent, m.
+@export var sound_max_distance: float = 40.0
+## Distance at which the sound plays at full volume, m (larger = louder far away).
+@export var sound_unit_size: float = 8.0
+
+@export_group("Chase")
+## Straight-line speed, m/s. Instant acceleration, no turn slowdown.
+@export var speed: float = 10.0
+## Contact radius of the kill zone, m.
+@export var kill_radius: float = 1.0
+## Seconds between path recalculations.
+@export var repath_interval: float = 0.25
+## Seconds without progress before teleporting out of view.
+@export var stuck_time_before_teleport: float = 2.0
+## Moving less than this within stuck_time_before_teleport counts as stuck, m.
+@export var stuck_progress_distance: float = 0.5
+## Seconds the bot stays in Kill (still moving) before chasing again.
+@export var kill_state_duration: float = 2.0
+
+@export_group("Search (off by default)")
+## When true the bot can lose the player and switch to Search.
+@export var can_lose_target: bool = false
+## Seconds without line of sight before switching to Search.
+@export var lose_sight_time: float = 8.0

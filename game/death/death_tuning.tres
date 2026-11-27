@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DeathTuning" format=3]
+
+[ext_resource type="Script" path="res://game/death/death_tuning.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+respawn_delay = 2.2
