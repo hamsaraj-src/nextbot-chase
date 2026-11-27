@@ -1,0 +1,23 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+
+# Builds
+/build/
+*.apk
+*.aab
+
+# Secrets: never commit signing keys or filled-in export presets with passwords
+*.keystore
+*.jks
+export_credentials.cfg
+
+# Tests
+/test-results/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

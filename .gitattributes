@@ -1,0 +1,10 @@
+# Normalise line endings for text; keep Godot resources diff-friendly
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.glb binary
+*.blend binary
