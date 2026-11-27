@@ -56,6 +56,9 @@ const MAZE_WALL_CHANCE: float = 0.6
 ## Fixed seed so the maze is the same on every rebuild; change it for a new layout.
 const MAZE_SEED: int = 7
 
+## Lifts the grass plane off the floor to avoid z-fighting, m.
+const GRASS_LIFT: float = 0.01
+
 const RAIL_HEIGHT: float = 1.0
 const RAIL_THICKNESS: float = 0.1
 const DOOR_HEIGHT: float = 2.4
@@ -82,6 +85,7 @@ func _build() -> void:
 	_level.collision_mask = 0
 	_build_geometry()
 	_add_links(region)
+	_add_grass()
 	var player_spawn: Marker3D = _add_markers()
 
 	# Let CSG build its mesh and collision before baking and probing.
@@ -110,7 +114,6 @@ func _build_geometry() -> void:
 
 	# Spaces (subtract).
 	_carve("Atrium", Vector3(-10, 0, -10), Vector3(10, 30, 10), "atrium")
-	_carve("Courtyard", Vector3(-7, -0.05, -7), Vector3(7, 0.5, 7), "grass")
 	_carve("Corridor", Vector3(9.5, 0, -1.25), Vector3(50, 3, 1.25), "corridor")
 	_carve("RoomA", Vector3(26, 0, -9.75), Vector3(34, 3.2, -1.75), "room")
 	_carve("DoorRoomA", Vector3(29.2, 0, -1.9), Vector3(30.8, DOOR_HEIGHT, -1.1), "room")
@@ -262,6 +265,17 @@ func _new_from_script(path: String) -> Object:
 	return (load(path) as GDScript).new()
 
 
+## Visual-only grass over the flat courtyard floor. A recessed CSG carve was tried first: bots
+## sank 0.2 m into it and snagged on its 5 cm edge.
+func _add_grass() -> void:
+	var plane: PlaneMesh = PlaneMesh.new()
+	plane.size = Vector2(14, 14)
+	var grass: MeshInstance3D = _add(_root, MeshInstance3D.new(), "CourtyardGrass") as MeshInstance3D
+	grass.mesh = plane
+	grass.position = Vector3(0, GRASS_LIFT, 0)
+	grass.material_override = _material("grass")
+
+
 func _add_environment() -> void:
 	var sky_material: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
 	var sky: Sky = Sky.new()
@@ -297,7 +311,7 @@ func _new_navigation_mesh() -> NavigationMesh:
 ## Raycasts down onto key surfaces to catch layout mistakes (ramp direction, missing floors).
 func _probe_geometry() -> bool:
 	var checks: Dictionary[String, Array] = {
-		"courtyard": [Vector3(0, 2, 0), -0.05],
+		"courtyard": [Vector3(0, 2, 0), 0.0],
 		"corridor middle": [Vector3(30, 2.5, 0), 0.0],
 		"room A": [Vector3(30, 2.5, -5.75), 0.0],
 		"stair ramp middle": [Vector3(18, 6, -3.5), 2.0],

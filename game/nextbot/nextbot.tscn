@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/nextbot/nextbot.gd" id="1_script"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
-radius = 0.35
+radius = 0.25
 height = 1.8
 
 [node name="Nextbot" type="CharacterBody3D" groups=["nextbots"]]

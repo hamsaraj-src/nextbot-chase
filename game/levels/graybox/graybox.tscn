@@ -1,17 +1,20 @@
-[gd_scene format=3 uid="uid://ch0ywovlt5j5g"]
+[gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://bpe60ktxqb6i5" path="res://assets/textures/graybox_grid.svg" id="1_3v5nt"]
+[ext_resource type="Texture2D" path="res://assets/textures/graybox_grid.svg" id="1_3v5nt"]
 [ext_resource type="PackedScene" path="res://game/player/player.tscn" id="2_f8cgo"]
-[ext_resource type="Script" uid="uid://bbno76fekqrh" path="res://game/director/nextbot_director.gd" id="5_4x1o7"]
+[ext_resource type="Script" path="res://game/player/player.gd" id="3_ugt8e"]
+[ext_resource type="Resource" path="res://game/player/player_tuning.tres" id="4_i60d8"]
+[ext_resource type="Script" path="res://game/director/nextbot_director.gd" id="5_4x1o7"]
 [ext_resource type="Resource" path="res://game/director/director_graybox.tres" id="6_yh60q"]
 [ext_resource type="PackedScene" path="res://game/nextbot/nextbot.tscn" id="7_4l0og"]
-[ext_resource type="Script" uid="uid://bi3ep515xa7tg" path="res://game/nextbot/nextbot_data.gd" id="8_moi13"]
+[ext_resource type="Script" path="res://game/nextbot/nextbot_data.gd" id="8_moi13"]
 [ext_resource type="Resource" path="res://game/nextbot/bots/placeholder_a.tres" id="9_fdymv"]
 [ext_resource type="Resource" path="res://game/nextbot/bots/placeholder_b.tres" id="10_gevwk"]
 [ext_resource type="Resource" path="res://game/nextbot/bots/placeholder_c.tres" id="11_l6yh3"]
-[ext_resource type="Script" uid="uid://bvtjawrs2srrd" path="res://game/death/death_sequence.gd" id="12_yc85q"]
+[ext_resource type="Script" path="res://game/death/death_sequence.gd" id="12_yc85q"]
 [ext_resource type="Resource" path="res://game/death/death_tuning.tres" id="13_b2fos"]
 [ext_resource type="PackedScene" path="res://game/ui/debug_overlay.tscn" id="14_k5l7k"]
+[ext_resource type="Script" path="res://game/ui/debug_overlay.gd" id="15_hd64i"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_08il1"]
 
@@ -27,7 +30,7 @@ ambient_light_energy = 0.6
 tonemap_mode = 2
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_r70rk"]
-vertices = PackedVector3Array(3.75, 0.5, -17.25, 4.25, 0.5, -17.25, 4.5, 0.5, -18, 3.5, 0.5, -18, 7.5, 0.5, -22.75, 0.75, 0.5, -22.75, 0.75, 0.5, -18, 7.5, 0.5, -18, 17.75, 0.5, -17.25, 18.25, 0.5, -17.25, 18.5, 0.5, -18, 17.5, 0.5, -18, 21.5, 0.5, -22.75, 14.75, 0.5, -22.75, 14.75, 0.5, -18, 21.5, 0.5, -18, -45.25, 0.5, -17, -44.5, 0.5, -17, -44.25, 0.5, -17.75, -45.5, 0.5, -17.75, -41.75, 0.5, -22.25, -47.25, 0.5, -22.25, -47.25, 0.5, -17.75, -41.75, 0.5, -17.75, -36.25, 0.5, -17.75, -34.25, 0.5, -17.75, -34.25, 0.5, -22.25, -41.25, 0.5, -17, -36.75, 0.5, -17, -35.25, 0.5, -12.5, -36, 0.5, -12.25, -35.75, 0.5, -11.75, -31.25, 0.5, -11.5, -30.75, 0.5, -21.25, -30, 0.5, -21.5, -30, 0.5, -22.25, -31.5, 0.5, -17.75, -31.25, 0.5, -16.5, -30.5, 0.5, -12.25, -35.25, 0.5, -16.25, -24.75, 0.5, -19.25, -24, 0.5, -19.5, -24, 0.5, -20.25, -24.75, 0.5, -20.5, -29.25, 0.5, -21.25, -29.25, 0.5, -16.75, -24.75, 0.5, -16.75, -24.75, 0.5, -22.25, -13.5, 0.5, -17.75, -13.25, 0.5, -17.25, -12.5, 0.5, -17.25, -12.5, 0.5, -22.25, -23.25, 0.5, -20.5, -23.25, 0.5, -19.25, -18.25, 0.5, -17.75, -23.25, 0.5, -22.25, -23.25, 0.5, -17.25, -18.5, 0.5, -17, -12.25, 0.5, -16.25, -13.5, 0.5, -16.25, -12.25, 0.5, -15, -24, 0.5, -16.25, -24, 0.5, -11.75, -23.25, 0.5, -11.5, -23.25, 0.5, -16.5, -18.25, 0.5, -16.25, -18.75, 0.5, -9.25, -17.75, 0.5, -9.5, -16.5, 0.5, -10.75, -16.25, 0.5, -11.75, -12.5, 0.5, -11.75, -23.25, 0.5, -8, -18.75, 0.5, -8, 18.5, 0.5, -16.25, 17.5, 0.5, -16.25, 3.5, 0.5, -16.25, 4.5, 0.5, -16.25, 29.5, 0.5, -15, 29.75, 0.5, -12, 30.25, 0.5, -12, 30.25, 0.5, -14.75, 33.5, 0.5, -15, 33.5, 0.5, -16.25, -42.75, 0.5, -9.25, -42, 0.5, -9.5, -42, 0.5, -10.25, -42.75, 0.5, -10.5, -47.25, 0.5, -4.75, -47.25, 0.5, -16.25, -44.25, 0.5, -16.25, -45.5, 0.5, -16.25, -42.75, 0.5, -4.75, -42.5, 0.5, -15.5, -42.5, 0.5, -16.25, -36.5, 0.5, -11.5, -36.75, 0.5, -12.5, -36.5, 0.5, -10.5, -36.75, 0.5, -9.25, -41.25, 0.5, -10.5, -41.25, 0.5, -9.25, -41.25, 0.5, -5.75, -39.5, 0.5, -5.75, -39.25, 0.5, -5, -38.5, 0.5, -5, -38.25, 0.5, -5.75, -36.75, 0.5, -5.75, -41.5, 0.5, -16.25, -41.25, 0.5, -15.25, -35.5, 0.5, -9.5, -35.5, 0.5, -10.25, -29.5, 0.5, -12.25, -28.5, 0.5, -11.5, -31.5, 0.5, -10.25, -28.25, 0.5, -10.25, -24.75, 0.5, -6.5, -24.75, 0.5, -10.25, -35.25, 0.5, -5, -30.25, 0.5, -3.5, -29.75, 0.5, -3.5, 29.5, 0.5, -2.25, 29.75, 0.5, -1.5, 30.25, 0.5, -1.5, 30.5, 0.5, -2.25, 30.5, 0.5, -9, 29.5, 0.5, -9, 33.5, 0.5, -2.25, 33.5, 0.5, -9, 26.75, 0.5, -9, 26.75, 0.5, -2.25, -13.25, 0.5, 1.5, -12.5, 0.5, 1.5, -12.25, 0.5, 1, -13.5, 0.5, 0.25, -17.25, 0.5, -2.5, -18, 0.5, -2.25, -18, 0.5, -1.5, -17.25, 0.5, -1.25, -13.25, 0.5, -4.5, -17.25, 0.5, -4.25, -17.25, 0.5, 0.25, -16.25, 0.5, -10.25, -17.25, 0.5, -9.25, -17.25, 0.5, -5.75, -13.5, 0.5, -5.75, -12.5, 0.5, -10.25, -9.5, 0.5, 1, -9.5, 0.5, -1, -12.5, 0.5, -1, -9.25, 0.5, -6, -7.75, 0.5, -6, -8, 0.5, -7.75, -9.25, 0.5, -9.25, -6, 0.5, -7.75, -6, 0.5, -9.25, 7.75, 4.5, -8, 8, 4.5, -6.5, 9.5, 4.5, -6.5, 9.5, 4.5, -9.25, 1.5, 4.5, -7.5, -9.25, 4.5, -9.25, -7.75, 4.5, -8, -9.25, 4.5, -2.5, -7.75, 4.5, -2.5, -8, 4.5, 7.75, -7.75, 4.75, 5.5, -8.5, 4.75, 5.25, -9.25, 4.5, 9.5, 7.5, 8.5, 2.75, 8, 8.5, 7.5, 9.5, 8.5, 7.5, 9.5, 8.5, -9.25, 7.75, 8.5, -8, -8.5, 8.5, -2.25, -7.75, 8.5, -2.5, -8, 8.5, -7.75, -9.25, 8.5, -9.25, 7.5, 4.5, 9.5, 7.5, 4.5, 8, -1.25, 4.5, 7.5, -9.25, 8.5, -2.0384617, -9.25, 4.75, 5.1730766, -6, 0.5, 7.75, -6.5, 0.5, 8, -6.5, 0.5, 9.5, 3, 0.5, 9.5, 9.5, 0.5, -6.5, 8, 0.5, -6.5, 7.75, 0.5, -6, 9.75, 0.5, -0.5, 7, 0.5, 9.5, 7, 0.5, 8, 6, 0.5, 7.75, 4.25, 0.5, 9.5, 7.75, 0.5, 6, 8, 0.5, 7, 9.5, 0.5, 7, 9.75, 0.5, 0.75, -6, 0.25, 6.25, 6, 0.25, 6.25, -9.25, 0.5, 6, -7.75, 0.5, 6, 6.25, 0.25, -6, -6.25, 0.25, -6, 6, 0.5, -7.75, 6, 0.5, -9.25, 7.75, 0.5, -8, 9.5, 0.5, -9.25, -21.5, 0.5, 0.25, -21.25, 0.5, 1, -20.5, 0.5, 1, -20.25, 0.5, 0.25, -23.25, 0.5, -6.5, -18.75, 0.5, -2.5, -18.75, 0.5, -1.25, -24, 0.5, -6.25, -24, 0.5, 0.25, -18.75, 0.5, 0.25, 9.5, 4.5, -2.75, 10.5, 4.5, -3, 10.5, 4.5, -3.75, 9.5, 4.5, -4, 8, 4.5, 7.75, 9.5, 4.5, 9.5, -27.5, 0.5, 0.25, -27.25, 0.5, 1, -26.5, 0.5, 1, -26.25, 0.5, 0.25, -29.25, 0.5, -3.25, -29.25, 0.5, 0.25, -41.25, 0.5, 5.5, -42, 0.5, 5.75, -41.75, 0.5, 6.25, -39.5, 0.5, 6.25, -39.25, 0.5, 7, -38.5, 0.5, 7, -38.25, 0.5, 6.25, -36.75, 0.5, 0.75, -37.25, 0.5, 0.5, -37.5, 0.5, 1.75, -36.75, 0.5, 3.5, -36.75, 0.5, 4.75, -36, 0.5, 4.5, -36, 0.5, 3.75, -38.25, 0.5, -4.25, -39.5, 0.5, -4.25, -42, 0.5, 0.25, -42, 0.5, -4.25, -35.75, 0.5, 0.25, -35.75, 0.5, -4.25, -36.75, 0.5, 6.25, -41.25, 0.5, 1.75, -33.5, 0.5, 0.25, -33.25, 0.5, 1, -32.5, 0.5, 1, -32.25, 0.5, 0.25, -30.75, 0.5, -3.25, -30.75, 0.5, 0.25, -47.25, 0.5, 1, -42.75, 0.5, 1, 11, 4.5, -3, 11.25, 4.5, -4.5, 22.5, 0.5, -2.25, 22.75, 0.5, -1.5, 23.25, 0.5, -1.5, 23.5, 0.5, -4.5, 11.25, 4.5, -2.25, 20.777779, 1, -4.5, 13.972221, 4.5, -4.5, 14.0625, 4.25, -2.25, 39.5, 0.5, 0.75, 39.75, 0.5, 1.75, 40, 0.5, 1.75, 40.25, 0.5, 0.75, 47.25, 0.5, 1, 47.25, 0.5, 2.25, 47.75, 0.5, 2.25, 47.75, 0.5, 1, 30.5, 0.5, -0.5, 29.5, 0.5, -0.5, 23.5, 0.5, -0.5, 22.5, 0.5, -0.5, 49.5, 0.5, 0.75, 49.5, 0.5, -0.5, 46.75, 0.5, 2.5, 46.5, 0.5, 11, 46.5, 0.5, 12.5, 48.5, 0.5, 12.5, 48.5, 0.5, 2.5, -42, 0.5, 12.5, -42, 0.5, 11.75, -42.75, 0.5, 11.5, -47.25, 0.5, 12.5, -42.75, 0.5, 6.75, -42.75, 0.5, 5.5, -35.25, 0.5, 4.75, -35.25, 0.5, 3.5, -33.5, 0.5, 6.25, -33.25, 0.5, 7, -32.5, 0.5, 7, -32.25, 0.5, 6.25, -29.25, 0.5, 5.5, -30.5, 0.5, 5.75, -25.25, 0.5, 6.5, -26.25, 0.5, 1.75, -27.5, 0.5, 1.75, -24.5, 0.5, 5.75, -24.75, 0.5, 1.75, -32.25, 0.5, 1.75, -33.5, 0.5, 1.75, -29.25, 0.5, 1.75, -35.25, 0.5, 6.25, -35.25, 0.5, 1.75, -30.75, 0.5, 1.75, -20.25, 0.5, 1.75, -21.5, 0.5, 1.75, -17.25, 0.5, 1.75, -17.25, 0.5, 3.5, -15.25, 0.5, 6.5, -12.5, 0.5, 6.25, -18.5, 0.5, 3.75, -18.75, 0.5, 1.75, -17.5, 0.5, 4.5, -17.25, 0.5, 6.25, -12.5, 0.5, 11, -12.5, 0.5, 7.75, -14.25, 0.5, 7.75, -23.25, 0.5, 1.75, -23.25, 0.5, 5.25, -18.75, 0.5, 5.25, -18.5, 0.5, 4.5, -14.5, 0.5, 6.5, -15.5, 0.5, 7.75, -17.25, 0.5, 12.5, -12.5, 0.5, 12.5, -17, 0.5, 7.75, 40.25, 0.5, 2.5, 39.25, 0.5, 2.5, 36.75, 0.5, 8.75, 43, 0.5, 8.75, 36.75, 0.5, 2.5, 43, 0.5, 2.5, -29.25, 0.5, 11.5, -30, 0.5, 11.75, -30, 0.5, 12.5, -23.5, 0.5, 5.75, -25.5, 0.5, 7.75, -18.75, 0.5, 7.5, -29.25, 0.5, 7.75, -8, 0.5, 7.75, -9.25, 0.5, 9.5, -30.75, 0.5, 11.5, -32.25, 0.5, 7.75, -33.5, 0.5, 7.75, -38.25, 0.5, 7.75, -39.5, 0.5, 7.75, -41.25, 0.5, 11.5, -30.75, 0.5, 7.75, -41.25, 0.5, 7.75, 7.75, 0.5, 8, 9.5, 0.5, 9.5, -7.75, 8.5, 8, -8, 8.5, 7.5, -9.25, 8.5, 7.5, -9.25, 8.5, 9.5, 7.75, 8.5, 8, 9.5, 8.5, 9.5, 2.5, 8.5, 7.5, 3.25, 0.5, 10.75, 4.25, 0.5, 11.25, 2.75, 0.5, 11.25)
+vertices = PackedVector3Array(3.75, 0.5, -17.25, 4.25, 0.5, -17.25, 4.5, 0.5, -18, 3.5, 0.5, -18, 7.5, 0.5, -22.75, 0.75, 0.5, -22.75, 0.75, 0.5, -18, 7.5, 0.5, -18, 17.75, 0.5, -17.25, 18.25, 0.5, -17.25, 18.5, 0.5, -18, 17.5, 0.5, -18, 21.5, 0.5, -22.75, 14.75, 0.5, -22.75, 14.75, 0.5, -18, 21.5, 0.5, -18, -45.25, 0.5, -17, -44.5, 0.5, -17, -44.25, 0.5, -17.75, -45.5, 0.5, -17.75, -41.75, 0.5, -22.25, -47.25, 0.5, -22.25, -47.25, 0.5, -17.75, -41.75, 0.5, -17.75, -36.25, 0.5, -17.75, -34.25, 0.5, -17.75, -34.25, 0.5, -22.25, -41.25, 0.5, -17, -36.75, 0.5, -17, -35.25, 0.5, -12.5, -36, 0.5, -12.25, -35.75, 0.5, -11.75, -31.25, 0.5, -11.5, -30.75, 0.5, -21.25, -30, 0.5, -21.5, -30, 0.5, -22.25, -31.5, 0.5, -17.75, -31.25, 0.5, -16.5, -30.5, 0.5, -12.25, -35.25, 0.5, -16.25, -24.75, 0.5, -19.25, -24, 0.5, -19.5, -24, 0.5, -20.25, -24.75, 0.5, -20.5, -29.25, 0.5, -21.25, -29.25, 0.5, -16.75, -24.75, 0.5, -16.75, -24.75, 0.5, -22.25, -13.5, 0.5, -17.75, -13.25, 0.5, -17.25, -12.5, 0.5, -17.25, -12.5, 0.5, -22.25, -23.25, 0.5, -20.5, -23.25, 0.5, -19.25, -18.25, 0.5, -17.75, -23.25, 0.5, -22.25, -23.25, 0.5, -17.25, -18.5, 0.5, -17, -12.25, 0.5, -16.25, -13.5, 0.5, -16.25, -12.25, 0.5, -15, -24, 0.5, -16.25, -24, 0.5, -11.75, -23.25, 0.5, -11.5, -23.25, 0.5, -16.5, -18.25, 0.5, -16.25, -18.75, 0.5, -9.25, -17.75, 0.5, -9.5, -16.5, 0.5, -10.75, -16.25, 0.5, -11.75, -12.5, 0.5, -11.75, -23.25, 0.5, -8, -18.75, 0.5, -8, 18.5, 0.5, -16.25, 17.5, 0.5, -16.25, 3.5, 0.5, -16.25, 4.5, 0.5, -16.25, 29.5, 0.5, -15, 29.75, 0.5, -12, 30.25, 0.5, -12, 30.25, 0.5, -14.75, 33.5, 0.5, -15, 33.5, 0.5, -16.25, -42.75, 0.5, -9.25, -42, 0.5, -9.5, -42, 0.5, -10.25, -42.75, 0.5, -10.5, -47.25, 0.5, -4.75, -47.25, 0.5, -16.25, -44.25, 0.5, -16.25, -45.5, 0.5, -16.25, -42.75, 0.5, -4.75, -42.5, 0.5, -15.5, -42.5, 0.5, -16.25, -36.5, 0.5, -11.5, -36.75, 0.5, -12.5, -36.5, 0.5, -10.5, -36.75, 0.5, -9.25, -41.25, 0.5, -10.5, -41.25, 0.5, -9.25, -41.25, 0.5, -5.75, -39.5, 0.5, -5.75, -39.25, 0.5, -5, -38.5, 0.5, -5, -38.25, 0.5, -5.75, -36.75, 0.5, -5.75, -41.5, 0.5, -16.25, -41.25, 0.5, -15.25, -35.5, 0.5, -9.5, -35.5, 0.5, -10.25, -29.5, 0.5, -12.25, -28.5, 0.5, -11.5, -31.5, 0.5, -10.25, -28.25, 0.5, -10.25, -24.75, 0.5, -6.5, -24.75, 0.5, -10.25, -35.25, 0.5, -5, -30.25, 0.5, -3.5, -29.75, 0.5, -3.5, 29.5, 0.5, -2.25, 29.75, 0.5, -1.5, 30.25, 0.5, -1.5, 30.5, 0.5, -2.25, 30.5, 0.5, -9, 29.5, 0.5, -9, 33.5, 0.5, -2.25, 33.5, 0.5, -9, 26.75, 0.5, -9, 26.75, 0.5, -2.25, -13.25, 0.5, 1.5, -12.5, 0.5, 1.5, -12.25, 0.5, 1, -13.5, 0.5, 0.25, -17.25, 0.5, -2.5, -18, 0.5, -2.25, -18, 0.5, -1.5, -17.25, 0.5, -1.25, -13.25, 0.5, -4.5, -17.25, 0.5, -4.25, -17.25, 0.5, 0.25, -16.25, 0.5, -10.25, -17.25, 0.5, -9.25, -17.25, 0.5, -5.75, -13.5, 0.5, -5.75, -12.5, 0.5, -10.25, -9.5, 0.5, 1, -9.5, 0.5, -1, -12.5, 0.5, -1, -9.25, 0.5, -6, -7.75, 0.5, -6, -8, 0.5, -7.75, -9.25, 0.5, -9.25, -6, 0.5, -7.75, -6, 0.5, -9.25, 7.75, 4.5, -8, 8, 4.5, -6.5, 9.5, 4.5, -6.5, 9.5, 4.5, -9.25, 1.5, 4.5, -7.5, -9.25, 4.5, -9.25, -7.75, 4.5, -8, -9.25, 4.5, -2.5, -7.75, 4.5, -2.5, -8, 4.5, 7.75, -7.75, 4.75, 5.5, -8.5, 4.75, 5.25, -9.25, 4.5, 9.5, 7.5, 8.5, 2.75, 8, 8.5, 7.5, 9.5, 8.5, 7.5, 9.5, 8.5, -9.25, 7.75, 8.5, -8, -8.5, 8.5, -2.25, -7.75, 8.5, -2.5, -8, 8.5, -7.75, -9.25, 8.5, -9.25, 7.5, 4.5, 9.5, 7.5, 4.5, 8, -1.25, 4.5, 7.5, -9.25, 8.5, -2.0384617, -9.25, 4.75, 5.1730766, -6, 0.5, 7.75, -6.5, 0.5, 8, -6.5, 0.5, 9.5, 3, 0.5, 9.5, 9.5, 0.5, -6.5, 8, 0.5, -6.5, 7.75, 0.5, -6, 9.75, 0.5, -0.5, 7, 0.5, 9.5, 7, 0.5, 8, 6, 0.5, 7.75, 4.25, 0.5, 9.5, 7.75, 0.5, 6, 8, 0.5, 7, 9.5, 0.5, 7, 9.75, 0.5, 0.75, -6, 0.5, 6.25, 6, 0.5, 6.25, -9.25, 0.5, 6, -7.75, 0.5, 6, 6.25, 0.5, -6, -6.25, 0.5, -6, 6, 0.5, -7.75, 6, 0.5, -9.25, 7.75, 0.5, -8, 9.5, 0.5, -9.25, -21.5, 0.5, 0.25, -21.25, 0.5, 1, -20.5, 0.5, 1, -20.25, 0.5, 0.25, -23.25, 0.5, -6.5, -18.75, 0.5, -2.5, -18.75, 0.5, -1.25, -24, 0.5, -6.25, -24, 0.5, 0.25, -18.75, 0.5, 0.25, 9.5, 4.5, -2.75, 10.5, 4.5, -3, 10.5, 4.5, -3.75, 9.5, 4.5, -4, 8, 4.5, 7.75, 9.5, 4.5, 9.5, -27.5, 0.5, 0.25, -27.25, 0.5, 1, -26.5, 0.5, 1, -26.25, 0.5, 0.25, -29.25, 0.5, -3.25, -29.25, 0.5, 0.25, -41.25, 0.5, 5.5, -42, 0.5, 5.75, -41.75, 0.5, 6.25, -39.5, 0.5, 6.25, -39.25, 0.5, 7, -38.5, 0.5, 7, -38.25, 0.5, 6.25, -36.75, 0.5, 0.75, -37.25, 0.5, 0.5, -37.5, 0.5, 1.75, -36.75, 0.5, 3.5, -36.75, 0.5, 4.75, -36, 0.5, 4.5, -36, 0.5, 3.75, -38.25, 0.5, -4.25, -39.5, 0.5, -4.25, -42, 0.5, 0.25, -42, 0.5, -4.25, -35.75, 0.5, 0.25, -35.75, 0.5, -4.25, -36.75, 0.5, 6.25, -41.25, 0.5, 1.75, -33.5, 0.5, 0.25, -33.25, 0.5, 1, -32.5, 0.5, 1, -32.25, 0.5, 0.25, -30.75, 0.5, -3.25, -30.75, 0.5, 0.25, -47.25, 0.5, 1, -42.75, 0.5, 1, 11, 4.5, -3, 11.25, 4.5, -4.5, 22.5, 0.5, -2.25, 22.75, 0.5, -1.5, 23.25, 0.5, -1.5, 23.5, 0.5, -4.5, 11.25, 4.5, -2.25, 20.777779, 1, -4.5, 13.972221, 4.5, -4.5, 14.0625, 4.25, -2.25, 39.5, 0.5, 0.75, 39.75, 0.5, 1.75, 40, 0.5, 1.75, 40.25, 0.5, 0.75, 47.25, 0.5, 1, 47.25, 0.5, 2.25, 47.75, 0.5, 2.25, 47.75, 0.5, 1, 30.5, 0.5, -0.5, 29.5, 0.5, -0.5, 23.5, 0.5, -0.5, 22.5, 0.5, -0.5, 49.5, 0.5, 0.75, 49.5, 0.5, -0.5, 46.75, 0.5, 2.5, 46.5, 0.5, 11, 46.5, 0.5, 12.5, 48.5, 0.5, 12.5, 48.5, 0.5, 2.5, -42, 0.5, 12.5, -42, 0.5, 11.75, -42.75, 0.5, 11.5, -47.25, 0.5, 12.5, -42.75, 0.5, 6.75, -42.75, 0.5, 5.5, -35.25, 0.5, 4.75, -35.25, 0.5, 3.5, -33.5, 0.5, 6.25, -33.25, 0.5, 7, -32.5, 0.5, 7, -32.25, 0.5, 6.25, -29.25, 0.5, 5.5, -30.5, 0.5, 5.75, -25.25, 0.5, 6.5, -26.25, 0.5, 1.75, -27.5, 0.5, 1.75, -24.5, 0.5, 5.75, -24.75, 0.5, 1.75, -32.25, 0.5, 1.75, -33.5, 0.5, 1.75, -29.25, 0.5, 1.75, -35.25, 0.5, 6.25, -35.25, 0.5, 1.75, -30.75, 0.5, 1.75, -20.25, 0.5, 1.75, -21.5, 0.5, 1.75, -17.25, 0.5, 1.75, -17.25, 0.5, 3.5, -15.25, 0.5, 6.5, -12.5, 0.5, 6.25, -18.5, 0.5, 3.75, -18.75, 0.5, 1.75, -17.5, 0.5, 4.5, -17.25, 0.5, 6.25, -12.5, 0.5, 11, -12.5, 0.5, 7.75, -14.25, 0.5, 7.75, -23.25, 0.5, 1.75, -23.25, 0.5, 5.25, -18.75, 0.5, 5.25, -18.5, 0.5, 4.5, -14.5, 0.5, 6.5, -15.5, 0.5, 7.75, -17.25, 0.5, 12.5, -12.5, 0.5, 12.5, -17, 0.5, 7.75, 40.25, 0.5, 2.5, 39.25, 0.5, 2.5, 36.75, 0.5, 8.75, 43, 0.5, 8.75, 36.75, 0.5, 2.5, 43, 0.5, 2.5, -29.25, 0.5, 11.5, -30, 0.5, 11.75, -30, 0.5, 12.5, -23.5, 0.5, 5.75, -25.5, 0.5, 7.75, -18.75, 0.5, 7.5, -29.25, 0.5, 7.75, -8, 0.5, 7.75, -9.25, 0.5, 9.5, -30.75, 0.5, 11.5, -32.25, 0.5, 7.75, -33.5, 0.5, 7.75, -38.25, 0.5, 7.75, -39.5, 0.5, 7.75, -41.25, 0.5, 11.5, -30.75, 0.5, 7.75, -41.25, 0.5, 7.75, 7.75, 0.5, 8, 9.5, 0.5, 9.5, -7.75, 8.5, 8, -8, 8.5, 7.5, -9.25, 8.5, 7.5, -9.25, 8.5, 9.5, 7.75, 8.5, 8, 9.5, 8.5, 9.5, 2.5, 8.5, 7.5, 3.25, 0.5, 10.75, 4.25, 0.5, 11.25, 2.75, 0.5, 11.25)
 polygons = [PackedInt32Array(0, 3, 1), PackedInt32Array(1, 3, 2), PackedInt32Array(3, 5, 2), PackedInt32Array(2, 5, 4), PackedInt32Array(3, 6, 5), PackedInt32Array(4, 7, 2), PackedInt32Array(8, 11, 9), PackedInt32Array(9, 11, 10), PackedInt32Array(11, 13, 10), PackedInt32Array(10, 13, 12), PackedInt32Array(11, 14, 13), PackedInt32Array(12, 15, 10), PackedInt32Array(16, 19, 17), PackedInt32Array(17, 19, 18), PackedInt32Array(19, 21, 18), PackedInt32Array(18, 21, 20), PackedInt32Array(19, 22, 21), PackedInt32Array(20, 23, 18), PackedInt32Array(26, 25, 24), PackedInt32Array(27, 23, 28), PackedInt32Array(28, 23, 24), PackedInt32Array(24, 23, 20), PackedInt32Array(24, 20, 26), PackedInt32Array(30, 29, 31), PackedInt32Array(31, 29, 32), PackedInt32Array(34, 33, 35), PackedInt32Array(35, 33, 26), PackedInt32Array(37, 36, 33), PackedInt32Array(37, 33, 38), PackedInt32Array(32, 29, 38), PackedInt32Array(38, 29, 39), PackedInt32Array(38, 39, 37), PackedInt32Array(36, 25, 33), PackedInt32Array(33, 25, 26), PackedInt32Array(41, 40, 42), PackedInt32Array(42, 40, 43), PackedInt32Array(43, 40, 44), PackedInt32Array(46, 45, 40), PackedInt32Array(40, 45, 44), PackedInt32Array(34, 35, 44), PackedInt32Array(44, 35, 47), PackedInt32Array(44, 47, 43), PackedInt32Array(49, 48, 50), PackedInt32Array(50, 48, 51), PackedInt32Array(42, 52, 41), PackedInt32Array(41, 52, 53), PackedInt32Array(53, 52, 54), PackedInt32Array(52, 55, 54), PackedInt32Array(54, 55, 48), PackedInt32Array(48, 55, 51), PackedInt32Array(57, 56, 54), PackedInt32Array(54, 56, 53), PackedInt32Array(50, 58, 49), PackedInt32Array(49, 58, 59), PackedInt32Array(59, 58, 60), PackedInt32Array(63, 62, 61), PackedInt32Array(56, 57, 64), PackedInt32Array(64, 57, 65), PackedInt32Array(67, 66, 68), PackedInt32Array(68, 66, 69), PackedInt32Array(61, 64, 63), PackedInt32Array(63, 64, 65), PackedInt32Array(63, 65, 69), PackedInt32Array(63, 69, 66), PackedInt32Array(60, 70, 59), PackedInt32Array(59, 70, 69), PackedInt32Array(59, 69, 65), PackedInt32Array(72, 71, 66), PackedInt32Array(66, 71, 63), PackedInt32Array(9, 73, 8), PackedInt32Array(8, 73, 74), PackedInt32Array(60, 58, 75), PackedInt32Array(1, 76, 0), PackedInt32Array(0, 76, 75), PackedInt32Array(74, 73, 77), PackedInt32Array(79, 78, 80), PackedInt32Array(80, 78, 77), PackedInt32Array(60, 75, 76), PackedInt32Array(80, 77, 81), PackedInt32Array(81, 77, 82), PackedInt32Array(74, 77, 76), PackedInt32Array(76, 77, 60), PackedInt32Array(73, 82, 77), PackedInt32Array(84, 83, 85), PackedInt32Array(85, 83, 86), PackedInt32Array(83, 87, 86), PackedInt32Array(86, 87, 88), PackedInt32Array(17, 89, 16), PackedInt32Array(16, 89, 90), PackedInt32Array(83, 91, 87), PackedInt32Array(89, 93, 92), PackedInt32Array(90, 89, 92), PackedInt32Array(90, 92, 88), PackedInt32Array(88, 92, 86), PackedInt32Array(31, 94, 30), PackedInt32Array(30, 94, 95), PackedInt32Array(94, 96, 95), PackedInt32Array(95, 96, 97), PackedInt32Array(85, 98, 84), PackedInt32Array(84, 98, 99), PackedInt32Array(101, 100, 99), PackedInt32Array(102, 101, 103), PackedInt32Array(103, 101, 104), PackedInt32Array(97, 105, 104), PackedInt32Array(93, 106, 92), PackedInt32Array(92, 106, 107), PackedInt32Array(28, 95, 107), PackedInt32Array(107, 95, 98), PackedInt32Array(109, 108, 96), PackedInt32Array(96, 108, 97), PackedInt32Array(104, 101, 97), PackedInt32Array(97, 101, 99), PackedInt32Array(97, 99, 98), PackedInt32Array(97, 98, 95), PackedInt32Array(106, 27, 107), PackedInt32Array(107, 27, 28), PackedInt32Array(61, 62, 46), PackedInt32Array(46, 62, 111), PackedInt32Array(46, 111, 110), PackedInt32Array(46, 110, 45), PackedInt32Array(38, 110, 32), PackedInt32Array(32, 110, 111), PackedInt32Array(32, 111, 113), PackedInt32Array(32, 113, 112), PackedInt32Array(113, 115, 114), PackedInt32Array(118, 117, 116), PackedInt32Array(112, 113, 108), PackedInt32Array(108, 113, 116), PackedInt32Array(116, 113, 118), PackedInt32Array(118, 113, 114), PackedInt32Array(108, 109, 112), PackedInt32Array(120, 119, 121), PackedInt32Array(121, 119, 122), PackedInt32Array(122, 119, 124), PackedInt32Array(122, 124, 123), PackedInt32Array(123, 126, 122), PackedInt32Array(122, 126, 125), PackedInt32Array(79, 123, 78), PackedInt32Array(78, 123, 124), PackedInt32Array(119, 128, 124), PackedInt32Array(124, 128, 127), PackedInt32Array(130, 129, 131), PackedInt32Array(131, 129, 132), PackedInt32Array(134, 133, 135), PackedInt32Array(135, 133, 136), PackedInt32Array(133, 138, 137), PackedInt32Array(132, 139, 136), PackedInt32Array(141, 67, 140), PackedInt32Array(140, 67, 68), PackedInt32Array(141, 140, 142), PackedInt32Array(142, 140, 143), PackedInt32Array(143, 140, 144), PackedInt32Array(132, 147, 131), PackedInt32Array(131, 147, 145), PackedInt32Array(145, 147, 146), PackedInt32Array(137, 143, 147), PackedInt32Array(147, 143, 144), PackedInt32Array(147, 132, 137), PackedInt32Array(137, 132, 133), PackedInt32Array(133, 132, 136), PackedInt32Array(149, 148, 150), PackedInt32Array(150, 148, 151), PackedInt32Array(152, 150, 153), PackedInt32Array(153, 150, 151), PackedInt32Array(155, 154, 156), PackedInt32Array(156, 154, 157), PackedInt32Array(154, 158, 157), PackedInt32Array(157, 158, 160), PackedInt32Array(157, 160, 159), PackedInt32Array(162, 161, 160), PackedInt32Array(160, 161, 159), PackedInt32Array(164, 163, 165), PackedInt32Array(165, 163, 166), PackedInt32Array(168, 167, 169), PackedInt32Array(169, 167, 171), PackedInt32Array(169, 171, 170), PackedInt32Array(173, 172, 174), PackedInt32Array(174, 172, 175), PackedInt32Array(163, 178, 166), PackedInt32Array(166, 178, 177), PackedInt32Array(166, 177, 176), PackedInt32Array(166, 180, 165), PackedInt32Array(165, 180, 179), PackedInt32Array(165, 179, 172), PackedInt32Array(172, 179, 175), PackedInt32Array(174, 175, 171), PackedInt32Array(171, 175, 170), PackedInt32Array(182, 181, 183), PackedInt32Array(183, 181, 184), PackedInt32Array(186, 185, 187), PackedInt32Array(187, 185, 188), PackedInt32Array(190, 189, 191), PackedInt32Array(191, 189, 192), PackedInt32Array(194, 193, 195), PackedInt32Array(195, 193, 196), PackedInt32Array(184, 181, 197), PackedInt32Array(192, 184, 191), PackedInt32Array(191, 184, 198), PackedInt32Array(196, 198, 184), PackedInt32Array(146, 148, 149), PackedInt32Array(200, 199, 145), PackedInt32Array(152, 201, 202), PackedInt32Array(202, 201, 196), PackedInt32Array(202, 196, 197), PackedInt32Array(197, 196, 184), PackedInt32Array(152, 203, 201), PackedInt32Array(149, 202, 146), PackedInt32Array(146, 202, 145), PackedInt32Array(145, 202, 200), PackedInt32Array(200, 202, 197), PackedInt32Array(152, 153, 203), PackedInt32Array(203, 153, 204), PackedInt32Array(187, 188, 201), PackedInt32Array(201, 188, 196), PackedInt32Array(196, 193, 198), PackedInt32Array(203, 204, 205), PackedInt32Array(205, 204, 206), PackedInt32Array(186, 205, 185), PackedInt32Array(185, 205, 206), PackedInt32Array(208, 207, 209), PackedInt32Array(209, 207, 210), PackedInt32Array(71, 72, 211), PackedInt32Array(211, 72, 212), PackedInt32Array(135, 213, 134), PackedInt32Array(134, 213, 212), PackedInt32Array(213, 207, 212), PackedInt32Array(212, 207, 215), PackedInt32Array(212, 215, 211), PackedInt32Array(211, 215, 214), PackedInt32Array(213, 216, 210), PackedInt32Array(213, 210, 207), PackedInt32Array(218, 217, 219), PackedInt32Array(219, 217, 220), PackedInt32Array(155, 220, 217), PackedInt32Array(177, 221, 176), PackedInt32Array(176, 221, 222), PackedInt32Array(222, 221, 217), PackedInt32Array(217, 221, 155), PackedInt32Array(155, 156, 220), PackedInt32Array(224, 223, 225), PackedInt32Array(225, 223, 226), PackedInt32Array(114, 214, 227), PackedInt32Array(227, 214, 226), PackedInt32Array(226, 214, 215), PackedInt32Array(223, 228, 227), PackedInt32Array(226, 223, 227), PackedInt32Array(227, 118, 114), PackedInt32Array(230, 229, 231), PackedInt32Array(231, 229, 232), PackedInt32Array(233, 232, 234), PackedInt32Array(234, 232, 235), PackedInt32Array(237, 236, 238), PackedInt32Array(238, 236, 239), PackedInt32Array(241, 240, 242), PackedInt32Array(242, 240, 239), PackedInt32Array(243, 237, 244), PackedInt32Array(244, 237, 245), PackedInt32Array(103, 243, 102), PackedInt32Array(102, 243, 244), PackedInt32Array(245, 246, 244), PackedInt32Array(236, 237, 247), PackedInt32Array(247, 237, 248), PackedInt32Array(248, 237, 243), PackedInt32Array(240, 249, 235), PackedInt32Array(235, 232, 229), PackedInt32Array(239, 240, 238), PackedInt32Array(238, 240, 235), PackedInt32Array(238, 235, 229), PackedInt32Array(238, 229, 250), PackedInt32Array(252, 251, 253), PackedInt32Array(253, 251, 254), PackedInt32Array(248, 116, 247), PackedInt32Array(247, 116, 251), PackedInt32Array(251, 116, 255), PackedInt32Array(255, 256, 254), PackedInt32Array(255, 254, 251), PackedInt32Array(116, 117, 255), PackedInt32Array(246, 245, 91), PackedInt32Array(91, 245, 258), PackedInt32Array(91, 258, 257), PackedInt32Array(91, 257, 87), PackedInt32Array(218, 219, 259), PackedInt32Array(259, 219, 260), PackedInt32Array(262, 261, 263), PackedInt32Array(263, 261, 264), PackedInt32Array(259, 260, 265), PackedInt32Array(265, 260, 267), PackedInt32Array(265, 267, 268), PackedInt32Array(268, 267, 266), PackedInt32Array(268, 266, 261), PackedInt32Array(261, 266, 264), PackedInt32Array(270, 269, 271), PackedInt32Array(271, 269, 272), PackedInt32Array(276, 275, 273), PackedInt32Array(273, 275, 274), PackedInt32Array(121, 277, 120), PackedInt32Array(120, 277, 278), PackedInt32Array(278, 269, 279), PackedInt32Array(279, 269, 196), PackedInt32Array(263, 279, 262), PackedInt32Array(262, 279, 280), PackedInt32Array(196, 188, 280), PackedInt32Array(276, 273, 281), PackedInt32Array(281, 273, 282), PackedInt32Array(282, 273, 272), PackedInt32Array(275, 287, 283), PackedInt32Array(283, 287, 284), PackedInt32Array(284, 287, 285), PackedInt32Array(285, 287, 286), PackedInt32Array(278, 277, 269), PackedInt32Array(196, 280, 279), PackedInt32Array(269, 277, 272), PackedInt32Array(272, 277, 282), PackedInt32Array(274, 275, 283), PackedInt32Array(289, 288, 290), PackedInt32Array(290, 288, 291), PackedInt32Array(230, 231, 293), PackedInt32Array(293, 231, 292), PackedInt32Array(293, 292, 257), PackedInt32Array(257, 292, 291), PackedInt32Array(291, 292, 290), PackedInt32Array(257, 258, 293), PackedInt32Array(242, 295, 241), PackedInt32Array(241, 295, 294), PackedInt32Array(297, 296, 298), PackedInt32Array(298, 296, 299), PackedInt32Array(301, 300, 299), PackedInt32Array(299, 300, 302), PackedInt32Array(225, 303, 224), PackedInt32Array(224, 303, 304), PackedInt32Array(303, 306, 305), PackedInt32Array(253, 307, 252), PackedInt32Array(252, 307, 308), PackedInt32Array(300, 309, 304), PackedInt32Array(302, 300, 305), PackedInt32Array(305, 300, 304), PackedInt32Array(305, 304, 303), PackedInt32Array(296, 310, 294), PackedInt32Array(295, 311, 308), PackedInt32Array(296, 294, 295), PackedInt32Array(295, 308, 307), PackedInt32Array(299, 296, 301), PackedInt32Array(301, 296, 295), PackedInt32Array(301, 295, 307), PackedInt32Array(301, 307, 312), PackedInt32Array(209, 313, 208), PackedInt32Array(208, 313, 314), PackedInt32Array(129, 130, 315), PackedInt32Array(315, 130, 316), PackedInt32Array(316, 130, 317), PackedInt32Array(317, 130, 318), PackedInt32Array(313, 320, 319), PackedInt32Array(321, 316, 322), PackedInt32Array(322, 316, 317), PackedInt32Array(314, 313, 319), PackedInt32Array(325, 324, 323), PackedInt32Array(329, 328, 319), PackedInt32Array(319, 328, 314), PackedInt32Array(314, 328, 326), PackedInt32Array(326, 328, 327), PackedInt32Array(330, 325, 317), PackedInt32Array(317, 325, 331), PackedInt32Array(325, 323, 331), PackedInt32Array(333, 332, 323), PackedInt32Array(323, 332, 331), PackedInt32Array(331, 332, 334), PackedInt32Array(329, 319, 321), PackedInt32Array(321, 319, 316), PackedInt32Array(318, 330, 317), PackedInt32Array(270, 271, 335), PackedInt32Array(270, 335, 336), PackedInt32Array(336, 335, 337), PackedInt32Array(337, 335, 338), PackedInt32Array(337, 339, 336), PackedInt32Array(335, 340, 338), PackedInt32Array(343, 342, 341), PackedInt32Array(305, 344, 302), PackedInt32Array(302, 344, 345), PackedInt32Array(343, 341, 345), PackedInt32Array(327, 328, 344), PackedInt32Array(344, 328, 346), PackedInt32Array(344, 346, 345), PackedInt32Array(345, 346, 332), PackedInt32Array(345, 332, 343), PackedInt32Array(346, 334, 332), PackedInt32Array(341, 347, 345), PackedInt32Array(200, 348, 199), PackedInt32Array(199, 348, 349), PackedInt32Array(182, 183, 348), PackedInt32Array(348, 183, 349), PackedInt32Array(350, 342, 343), PackedInt32Array(298, 351, 297), PackedInt32Array(297, 351, 352), PackedInt32Array(352, 350, 353), PackedInt32Array(234, 353, 233), PackedInt32Array(233, 353, 354), PackedInt32Array(355, 353, 288), PackedInt32Array(288, 353, 350), PackedInt32Array(288, 350, 343), PackedInt32Array(288, 289, 355), PackedInt32Array(351, 356, 350), PackedInt32Array(355, 357, 354), PackedInt32Array(352, 351, 350), PackedInt32Array(355, 354, 353), PackedInt32Array(189, 190, 358), PackedInt32Array(358, 194, 195), PackedInt32Array(189, 358, 359), PackedInt32Array(359, 358, 195), PackedInt32Array(361, 360, 362), PackedInt32Array(362, 360, 363), PackedInt32Array(168, 169, 364), PackedInt32Array(364, 169, 365), PackedInt32Array(364, 365, 366), PackedInt32Array(366, 365, 360), PackedInt32Array(360, 365, 363), PackedInt32Array(184, 192, 367), PackedInt32Array(367, 192, 368), PackedInt32Array(284, 285, 368), PackedInt32Array(368, 285, 333), PackedInt32Array(368, 369, 367), PackedInt32Array(333, 323, 369), PackedInt32Array(333, 369, 368)]
 geometry_parsed_geometry_type = 1
 geometry_collision_mask = 1
@@ -52,14 +55,6 @@ uv1_world_triplanar = true
 texture_filter = 5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5nlt"]
-resource_name = "grass"
-albedo_color = Color(0.42, 0.66, 0.3, 1)
-albedo_texture = ExtResource("1_3v5nt")
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 5
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usp0g"]
 resource_name = "corridor"
 albedo_color = Color(0.95, 0.88, 0.7, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -67,7 +62,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vfdhs"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usp0g"]
 resource_name = "room"
 albedo_color = Color(0.6, 0.62, 0.38, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -75,7 +70,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8gg2"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vfdhs"]
 resource_name = "stair"
 albedo_color = Color(0.64, 0.64, 0.66, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -83,7 +78,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2wmxf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8gg2"]
 resource_name = "passage"
 albedo_color = Color(0.8, 0.74, 0.86, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -91,7 +86,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_58tfd"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2wmxf"]
 resource_name = "backrooms"
 albedo_color = Color(0.93, 0.85, 0.45, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -99,7 +94,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_322ms"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_58tfd"]
 resource_name = "hall"
 albedo_color = Color(0.7, 0.8, 0.9, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -107,7 +102,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vtrt"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_322ms"]
 resource_name = "backrooms_wall"
 albedo_color = Color(0.86, 0.78, 0.38, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -115,7 +110,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pgfjm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vtrt"]
 resource_name = "balcony"
 albedo_color = Color(0.78, 0.56, 0.34, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -123,7 +118,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3cil7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pgfjm"]
 resource_name = "pillar"
 albedo_color = Color(0.14, 0.14, 0.15, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -131,7 +126,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kbd2h"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3cil7"]
 resource_name = "rail"
 albedo_color = Color(0.62, 0.82, 0.88, 1)
 albedo_texture = ExtResource("1_3v5nt")
@@ -139,601 +134,615 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[node name="Graybox" type="Node3D" unique_id=174421708]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kbd2h"]
+resource_name = "grass"
+albedo_color = Color(0.42, 0.66, 0.3, 1)
+albedo_texture = ExtResource("1_3v5nt")
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2145176070]
+[sub_resource type="PlaneMesh" id="PlaneMesh_6ej0j"]
+size = Vector2(14, 14)
+
+[node name="Graybox" type="Node3D" unique_id=203939593]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=48165826]
 environment = SubResource("Environment_vhfaa")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=340422819]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=881019829]
 transform = Transform3D(0.81915206, -0.4967318, 0.2867882, 0, 0.49999997, 0.86602545, -0.57357645, -0.70940655, 0.409576, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=314399419]
+[node name="Navigation" type="NavigationRegion3D" parent="." unique_id=358248725]
 navigation_mesh = SubResource("NavigationMesh_r70rk")
 
-[node name="Level" type="CSGCombiner3D" parent="Navigation" unique_id=957455995]
+[node name="Level" type="CSGCombiner3D" parent="Navigation" unique_id=1899309532]
 use_collision = true
 collision_mask = 0
 
-[node name="Shell" type="CSGBox3D" parent="Navigation/Level" unique_id=2058948472]
+[node name="Shell" type="CSGBox3D" parent="Navigation/Level" unique_id=852181003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6, -5)
 size = Vector3(100, 14, 38)
 material = SubResource("StandardMaterial3D_5yblu")
 
-[node name="Atrium" type="CSGBox3D" parent="Navigation/Level" unique_id=1563863053]
+[node name="Atrium" type="CSGBox3D" parent="Navigation/Level" unique_id=967764340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
 operation = 2
 size = Vector3(20, 30, 20)
 material = SubResource("StandardMaterial3D_p308j")
 
-[node name="Courtyard" type="CSGBox3D" parent="Navigation/Level" unique_id=1428677900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04491806, 0.0293127, 0.06678188)
-operation = 2
-size = Vector3(14, 0.55, 14)
-material = SubResource("StandardMaterial3D_k5nlt")
-
-[node name="Corridor" type="CSGBox3D" parent="Navigation/Level" unique_id=1623279045]
+[node name="Corridor" type="CSGBox3D" parent="Navigation/Level" unique_id=2075822469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.75, 1.5, 0)
 operation = 2
 size = Vector3(40.5, 3, 2.5)
-material = SubResource("StandardMaterial3D_usp0g")
+material = SubResource("StandardMaterial3D_k5nlt")
 
-[node name="RoomA" type="CSGBox3D" parent="Navigation/Level" unique_id=1442074236]
+[node name="RoomA" type="CSGBox3D" parent="Navigation/Level" unique_id=2059265310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.6, -5.75)
 operation = 2
 size = Vector3(8, 3.2, 8)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="DoorRoomA" type="CSGBox3D" parent="Navigation/Level" unique_id=534851197]
+[node name="DoorRoomA" type="CSGBox3D" parent="Navigation/Level" unique_id=1889669030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.2, -1.5)
 operation = 2
 size = Vector3(1.5999985, 2.4, 0.79999995)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="RoomB" type="CSGBox3D" parent="Navigation/Level" unique_id=980815871]
+[node name="RoomB" type="CSGBox3D" parent="Navigation/Level" unique_id=1135238682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 1.6, 5.5)
 operation = 2
 size = Vector3(7.5, 3.2, 7.5)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="DoorRoomB" type="CSGBox3D" parent="Navigation/Level" unique_id=957554052]
+[node name="DoorRoomB" type="CSGBox3D" parent="Navigation/Level" unique_id=361518387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 1.2, 1.5)
 operation = 2
 size = Vector3(1.5999985, 2.4, 0.79999995)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="Stairwell" type="CSGBox3D" parent="Navigation/Level" unique_id=884240205]
+[node name="Stairwell" type="CSGBox3D" parent="Navigation/Level" unique_id=1798986747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.25, 3.75, -3.5)
 operation = 2
 size = Vector3(13.5, 7.5, 3.5)
-material = SubResource("StandardMaterial3D_g8gg2")
+material = SubResource("StandardMaterial3D_vfdhs")
 
-[node name="DoorStairwell" type="CSGBox3D" parent="Navigation/Level" unique_id=1648885868]
+[node name="DoorStairwell" type="CSGBox3D" parent="Navigation/Level" unique_id=2013266333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1.2, -1.5)
 operation = 2
 size = Vector3(1.5999985, 2.4, 0.79999995)
-material = SubResource("StandardMaterial3D_g8gg2")
+material = SubResource("StandardMaterial3D_vfdhs")
 
-[node name="StairwellTopExit" type="CSGBox3D" parent="Navigation/Level" unique_id=180240518]
+[node name="StairwellTopExit" type="CSGBox3D" parent="Navigation/Level" unique_id=526160803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 5.2, -3.5)
 operation = 2
 size = Vector3(0.70000076, 2.4, 2)
-material = SubResource("StandardMaterial3D_g8gg2")
+material = SubResource("StandardMaterial3D_vfdhs")
 
-[node name="PassageEast" type="CSGBox3D" parent="Navigation/Level" unique_id=1990188671]
+[node name="PassageEast" type="CSGBox3D" parent="Navigation/Level" unique_id=458456061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 1.5, 7.375)
 operation = 2
 size = Vector3(3, 3, 11.25)
-material = SubResource("StandardMaterial3D_2wmxf")
+material = SubResource("StandardMaterial3D_g8gg2")
 
-[node name="DoorPassage" type="CSGBox3D" parent="Navigation/Level" unique_id=1762146957]
+[node name="DoorPassage" type="CSGBox3D" parent="Navigation/Level" unique_id=1677485210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 1.2, 1.5)
 operation = 2
 size = Vector3(1.5999985, 2.4, 0.79999995)
-material = SubResource("StandardMaterial3D_2wmxf")
+material = SubResource("StandardMaterial3D_g8gg2")
 
-[node name="PassageWest" type="CSGBox3D" parent="Navigation/Level" unique_id=1355649126]
+[node name="PassageWest" type="CSGBox3D" parent="Navigation/Level" unique_id=693920829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.75, 1.5, 11.75)
 operation = 2
 size = Vector3(46.5, 3, 2.5)
-material = SubResource("StandardMaterial3D_2wmxf")
+material = SubResource("StandardMaterial3D_g8gg2")
 
-[node name="DoorPassageAtrium" type="CSGBox3D" parent="Navigation/Level" unique_id=306611015]
+[node name="DoorPassageAtrium" type="CSGBox3D" parent="Navigation/Level" unique_id=1658300055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.2, 10.25)
 operation = 2
 size = Vector3(2, 2.4, 0.70000076)
-material = SubResource("StandardMaterial3D_2wmxf")
+material = SubResource("StandardMaterial3D_g8gg2")
 
-[node name="PassageToMaze" type="CSGBox3D" parent="Navigation/Level" unique_id=1031389111]
+[node name="PassageToMaze" type="CSGBox3D" parent="Navigation/Level" unique_id=17473784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 11.75)
 operation = 2
 size = Vector3(15, 3, 2.5)
-material = SubResource("StandardMaterial3D_2wmxf")
+material = SubResource("StandardMaterial3D_g8gg2")
 
-[node name="Maze" type="CSGBox3D" parent="Navigation/Level" unique_id=160667214]
+[node name="Maze" type="CSGBox3D" parent="Navigation/Level" unique_id=926384491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.6, -5)
 operation = 2
 size = Vector3(36, 3.2, 36)
-material = SubResource("StandardMaterial3D_58tfd")
+material = SubResource("StandardMaterial3D_2wmxf")
 
-[node name="AtriumWestGate" type="CSGBox3D" parent="Navigation/Level" unique_id=32352883]
+[node name="AtriumWestGate" type="CSGBox3D" parent="Navigation/Level" unique_id=779781341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 1.2, 0)
 operation = 2
 size = Vector3(2.6000004, 2.4, 3)
-material = SubResource("StandardMaterial3D_58tfd")
+material = SubResource("StandardMaterial3D_2wmxf")
 
-[node name="NorthHall" type="CSGBox3D" parent="Navigation/Level" unique_id=395142448]
+[node name="NorthHall" type="CSGBox3D" parent="Navigation/Level" unique_id=897400882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.75, 1.5, -15.75)
 operation = 2
 size = Vector3(46.5, 3, 2.5)
-material = SubResource("StandardMaterial3D_322ms")
+material = SubResource("StandardMaterial3D_58tfd")
 
-[node name="DoorRoomANorth" type="CSGBox3D" parent="Navigation/Level" unique_id=1217669577]
+[node name="DoorRoomANorth" type="CSGBox3D" parent="Navigation/Level" unique_id=2008626626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.2, -12.1)
 operation = 2
 size = Vector3(1.5999985, 2.4, 5)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="RoomC" type="CSGBox3D" parent="Navigation/Level" unique_id=1709743493]
+[node name="RoomC" type="CSGBox3D" parent="Navigation/Level" unique_id=1128824790]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, -20.5)
 operation = 2
 size = Vector3(8, 3.2, 6)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="DoorRoomC" type="CSGBox3D" parent="Navigation/Level" unique_id=1097179427]
+[node name="DoorRoomC" type="CSGBox3D" parent="Navigation/Level" unique_id=787669574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2, -17.25)
 operation = 2
 size = Vector3(1.6000001, 2.4, 0.70000076)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="RoomD" type="CSGBox3D" parent="Navigation/Level" unique_id=985179720]
+[node name="RoomD" type="CSGBox3D" parent="Navigation/Level" unique_id=224390548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.6, -20.5)
 operation = 2
 size = Vector3(8, 3.2, 6)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="DoorRoomD" type="CSGBox3D" parent="Navigation/Level" unique_id=1326121783]
+[node name="DoorRoomD" type="CSGBox3D" parent="Navigation/Level" unique_id=185118322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.2, -17.25)
 operation = 2
 size = Vector3(1.5999985, 2.4, 0.70000076)
-material = SubResource("StandardMaterial3D_vfdhs")
+material = SubResource("StandardMaterial3D_usp0g")
 
-[node name="MazeWall0" type="CSGBox3D" parent="Navigation/Level" unique_id=1078058058]
+[node name="MazeWall0" type="CSGBox3D" parent="Navigation/Level" unique_id=520423093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 1.6, -17)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall1" type="CSGBox3D" parent="Navigation/Level" unique_id=464336460]
+[node name="MazeWall1" type="CSGBox3D" parent="Navigation/Level" unique_id=580752605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 1.6, -17)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall2" type="CSGBox3D" parent="Navigation/Level" unique_id=1179456955]
+[node name="MazeWall2" type="CSGBox3D" parent="Navigation/Level" unique_id=1681400525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.6, -17)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall3" type="CSGBox3D" parent="Navigation/Level" unique_id=1416739664]
+[node name="MazeWall3" type="CSGBox3D" parent="Navigation/Level" unique_id=1864449773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.6, -17)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall4" type="CSGBox3D" parent="Navigation/Level" unique_id=53151162]
+[node name="MazeWall4" type="CSGBox3D" parent="Navigation/Level" unique_id=2092172037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.6, -11)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall5" type="CSGBox3D" parent="Navigation/Level" unique_id=1289758359]
+[node name="MazeWall5" type="CSGBox3D" parent="Navigation/Level" unique_id=1227822224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 1.6, -11)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall6" type="CSGBox3D" parent="Navigation/Level" unique_id=1190107242]
+[node name="MazeWall6" type="CSGBox3D" parent="Navigation/Level" unique_id=281186882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.6, -11)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall7" type="CSGBox3D" parent="Navigation/Level" unique_id=516519109]
+[node name="MazeWall7" type="CSGBox3D" parent="Navigation/Level" unique_id=2043170729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 1.6, -5)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall8" type="CSGBox3D" parent="Navigation/Level" unique_id=1071986305]
+[node name="MazeWall8" type="CSGBox3D" parent="Navigation/Level" unique_id=2075673400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.6, -5)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall9" type="CSGBox3D" parent="Navigation/Level" unique_id=19085169]
+[node name="MazeWall9" type="CSGBox3D" parent="Navigation/Level" unique_id=1590333582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.6, -5)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall10" type="CSGBox3D" parent="Navigation/Level" unique_id=1548810597]
+[node name="MazeWall10" type="CSGBox3D" parent="Navigation/Level" unique_id=924391506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1.6, 1)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall11" type="CSGBox3D" parent="Navigation/Level" unique_id=1293093934]
+[node name="MazeWall11" type="CSGBox3D" parent="Navigation/Level" unique_id=648306491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1.6, 1)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall12" type="CSGBox3D" parent="Navigation/Level" unique_id=2075170844]
+[node name="MazeWall12" type="CSGBox3D" parent="Navigation/Level" unique_id=747998301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.6, 1)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall13" type="CSGBox3D" parent="Navigation/Level" unique_id=426139190]
+[node name="MazeWall13" type="CSGBox3D" parent="Navigation/Level" unique_id=549497794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 1.6, 1)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall14" type="CSGBox3D" parent="Navigation/Level" unique_id=620888384]
+[node name="MazeWall14" type="CSGBox3D" parent="Navigation/Level" unique_id=1955807862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1.6, 1)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall15" type="CSGBox3D" parent="Navigation/Level" unique_id=2031414380]
+[node name="MazeWall15" type="CSGBox3D" parent="Navigation/Level" unique_id=1383980818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 1.6, 1)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall16" type="CSGBox3D" parent="Navigation/Level" unique_id=1042310212]
+[node name="MazeWall16" type="CSGBox3D" parent="Navigation/Level" unique_id=578305181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 1.6, 1)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall17" type="CSGBox3D" parent="Navigation/Level" unique_id=1502094816]
+[node name="MazeWall17" type="CSGBox3D" parent="Navigation/Level" unique_id=1573149580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.6, 1)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall18" type="CSGBox3D" parent="Navigation/Level" unique_id=144458304]
+[node name="MazeWall18" type="CSGBox3D" parent="Navigation/Level" unique_id=1326245241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 1.6, 7)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall19" type="CSGBox3D" parent="Navigation/Level" unique_id=408285512]
+[node name="MazeWall19" type="CSGBox3D" parent="Navigation/Level" unique_id=1485858528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37, 1.6, 7)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall20" type="CSGBox3D" parent="Navigation/Level" unique_id=351447876]
+[node name="MazeWall20" type="CSGBox3D" parent="Navigation/Level" unique_id=1981855930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1.6, 7)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall21" type="CSGBox3D" parent="Navigation/Level" unique_id=829826264]
+[node name="MazeWall21" type="CSGBox3D" parent="Navigation/Level" unique_id=1848430083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 1.6, 7)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall22" type="CSGBox3D" parent="Navigation/Level" unique_id=1792074736]
+[node name="MazeWall22" type="CSGBox3D" parent="Navigation/Level" unique_id=1792583321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 1.6, 7)
 size = Vector3(4, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall23" type="CSGBox3D" parent="Navigation/Level" unique_id=2016609068]
+[node name="MazeWall23" type="CSGBox3D" parent="Navigation/Level" unique_id=1187684809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.6, 7)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall24" type="CSGBox3D" parent="Navigation/Level" unique_id=490397464]
+[node name="MazeWall24" type="CSGBox3D" parent="Navigation/Level" unique_id=482136606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1.6, 7)
 size = Vector3(2, 3.2, 0.29999924)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall25" type="CSGBox3D" parent="Navigation/Level" unique_id=494868079]
+[node name="MazeWall25" type="CSGBox3D" parent="Navigation/Level" unique_id=1092395963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 1.6, -13)
 size = Vector3(0.30000305, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall26" type="CSGBox3D" parent="Navigation/Level" unique_id=1484749723]
+[node name="MazeWall26" type="CSGBox3D" parent="Navigation/Level" unique_id=587742077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 1.6, -7)
 size = Vector3(0.30000305, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall27" type="CSGBox3D" parent="Navigation/Level" unique_id=1760245532]
+[node name="MazeWall27" type="CSGBox3D" parent="Navigation/Level" unique_id=1060374839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 1.6, 3)
 size = Vector3(0.30000305, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall28" type="CSGBox3D" parent="Navigation/Level" unique_id=376768822]
+[node name="MazeWall28" type="CSGBox3D" parent="Navigation/Level" unique_id=707811737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 1.6, 9)
 size = Vector3(0.30000305, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall29" type="CSGBox3D" parent="Navigation/Level" unique_id=2092960123]
+[node name="MazeWall29" type="CSGBox3D" parent="Navigation/Level" unique_id=2133096462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 1.6, -15)
 size = Vector3(0.30000305, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall30" type="CSGBox3D" parent="Navigation/Level" unique_id=1061707638]
+[node name="MazeWall30" type="CSGBox3D" parent="Navigation/Level" unique_id=2096545079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 1.6, -7)
 size = Vector3(0.30000305, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall31" type="CSGBox3D" parent="Navigation/Level" unique_id=150712065]
+[node name="MazeWall31" type="CSGBox3D" parent="Navigation/Level" unique_id=904742115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 1.6, 2)
 size = Vector3(0.30000305, 3.2, 2)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall32" type="CSGBox3D" parent="Navigation/Level" unique_id=1740372936]
+[node name="MazeWall32" type="CSGBox3D" parent="Navigation/Level" unique_id=554970149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 1.6, 6)
 size = Vector3(0.30000305, 3.2, 2)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall33" type="CSGBox3D" parent="Navigation/Level" unique_id=1553265459]
+[node name="MazeWall33" type="CSGBox3D" parent="Navigation/Level" unique_id=2039015696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.6, -19)
 size = Vector3(0.29999924, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall34" type="CSGBox3D" parent="Navigation/Level" unique_id=139403124]
+[node name="MazeWall34" type="CSGBox3D" parent="Navigation/Level" unique_id=1744170072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.6, -15)
 size = Vector3(0.29999924, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall35" type="CSGBox3D" parent="Navigation/Level" unique_id=1886557125]
+[node name="MazeWall35" type="CSGBox3D" parent="Navigation/Level" unique_id=1140347621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.6, -1)
 size = Vector3(0.29999924, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall36" type="CSGBox3D" parent="Navigation/Level" unique_id=899688302]
+[node name="MazeWall36" type="CSGBox3D" parent="Navigation/Level" unique_id=1062290134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.6, 3)
 size = Vector3(0.29999924, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall37" type="CSGBox3D" parent="Navigation/Level" unique_id=799745066]
+[node name="MazeWall37" type="CSGBox3D" parent="Navigation/Level" unique_id=413019280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.6, 9)
 size = Vector3(0.29999924, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall38" type="CSGBox3D" parent="Navigation/Level" unique_id=746521076]
+[node name="MazeWall38" type="CSGBox3D" parent="Navigation/Level" unique_id=553311274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1.6, -22)
 size = Vector3(0.29999924, 3.2, 2)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall39" type="CSGBox3D" parent="Navigation/Level" unique_id=1328368504]
+[node name="MazeWall39" type="CSGBox3D" parent="Navigation/Level" unique_id=265222269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1.6, -18)
 size = Vector3(0.29999924, 3.2, 2)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall40" type="CSGBox3D" parent="Navigation/Level" unique_id=571424335]
+[node name="MazeWall40" type="CSGBox3D" parent="Navigation/Level" unique_id=1050850333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1.6, -9)
 size = Vector3(0.29999924, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall41" type="CSGBox3D" parent="Navigation/Level" unique_id=718621757]
+[node name="MazeWall41" type="CSGBox3D" parent="Navigation/Level" unique_id=1158209677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 1.6, 3)
 size = Vector3(0.29999924, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall42" type="CSGBox3D" parent="Navigation/Level" unique_id=1079538241]
+[node name="MazeWall42" type="CSGBox3D" parent="Navigation/Level" unique_id=262700139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.6, -7)
 size = Vector3(0.29999924, 3.2, 4)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall43" type="CSGBox3D" parent="Navigation/Level" unique_id=1265353954]
+[node name="MazeWall43" type="CSGBox3D" parent="Navigation/Level" unique_id=1199794646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.6, -4)
 size = Vector3(0.29999924, 3.2, 2)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall44" type="CSGBox3D" parent="Navigation/Level" unique_id=448751593]
+[node name="MazeWall44" type="CSGBox3D" parent="Navigation/Level" unique_id=1985816416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.6, 0)
 size = Vector3(0.29999924, 3.2, 2)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall45" type="CSGBox3D" parent="Navigation/Level" unique_id=1540696938]
+[node name="MazeWall45" type="CSGBox3D" parent="Navigation/Level" unique_id=1722460117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.6, 2)
 size = Vector3(0.29999924, 3.2, 2)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="MazeWall46" type="CSGBox3D" parent="Navigation/Level" unique_id=1672203312]
+[node name="MazeWall46" type="CSGBox3D" parent="Navigation/Level" unique_id=300943143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.6, 6)
 size = Vector3(0.29999924, 3.2, 2)
-material = SubResource("StandardMaterial3D_4vtrt")
+material = SubResource("StandardMaterial3D_322ms")
 
-[node name="StairRamp" type="CSGPolygon3D" parent="Navigation/Level" unique_id=7439526]
+[node name="StairRamp" type="CSGPolygon3D" parent="Navigation/Level" unique_id=1869832301]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22, 0, -5.25)
 polygon = PackedVector2Array(0, -0.25, 8, -0.25, 8, 4, 0, 0)
 depth = 3.5
-material = SubResource("StandardMaterial3D_g8gg2")
+material = SubResource("StandardMaterial3D_vfdhs")
 
-[node name="StairLanding" type="CSGBox3D" parent="Navigation/Level" unique_id=1807588559]
+[node name="StairLanding" type="CSGBox3D" parent="Navigation/Level" unique_id=266565604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.25, 2, -3.5)
 size = Vector3(3.5, 4, 3.5)
-material = SubResource("StandardMaterial3D_g8gg2")
+material = SubResource("StandardMaterial3D_vfdhs")
 
-[node name="Balcony1North" type="CSGBox3D" parent="Navigation/Level" unique_id=886932850]
+[node name="Balcony1North" type="CSGBox3D" parent="Navigation/Level" unique_id=1370577499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, -8.5)
 size = Vector3(20, 0.29999995, 3)
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="Balcony1South" type="CSGBox3D" parent="Navigation/Level" unique_id=575726671]
+[node name="Balcony1South" type="CSGBox3D" parent="Navigation/Level" unique_id=507301303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 8.5)
 size = Vector3(20, 0.29999995, 3)
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="Balcony1East" type="CSGBox3D" parent="Navigation/Level" unique_id=1954545212]
+[node name="Balcony1East" type="CSGBox3D" parent="Navigation/Level" unique_id=914019848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 3.85, 0)
 size = Vector3(3, 0.29999995, 14)
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="Balcony2North" type="CSGBox3D" parent="Navigation/Level" unique_id=1269795777]
+[node name="Balcony2North" type="CSGBox3D" parent="Navigation/Level" unique_id=566138940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.85, -8.5)
 size = Vector3(20, 0.3000002, 3)
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="Balcony2South" type="CSGBox3D" parent="Navigation/Level" unique_id=227388490]
+[node name="Balcony2South" type="CSGBox3D" parent="Navigation/Level" unique_id=674890315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.85, 8.5)
 size = Vector3(20, 0.3000002, 3)
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="Balcony2East" type="CSGBox3D" parent="Navigation/Level" unique_id=1091754856]
+[node name="Balcony2East" type="CSGBox3D" parent="Navigation/Level" unique_id=1040916111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 7.85, 0)
 size = Vector3(3, 0.3000002, 14)
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="Balcony1West" type="CSGBox3D" parent="Navigation/Level" unique_id=836179629]
+[node name="Balcony1West" type="CSGBox3D" parent="Navigation/Level" unique_id=549547812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3.85, 0)
 size = Vector3(3, 0.29999995, 14)
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="Balcony2West" type="CSGBox3D" parent="Navigation/Level" unique_id=1177522742]
+[node name="Balcony2West" type="CSGBox3D" parent="Navigation/Level" unique_id=2043857087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 7.85, -4.5)
 size = Vector3(3, 0.3000002, 5)
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="AtriumRamp" type="CSGPolygon3D" parent="Navigation/Level" unique_id=1536168967]
+[node name="AtriumRamp" type="CSGPolygon3D" parent="Navigation/Level" unique_id=1463357981]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8, 4, 6)
 polygon = PackedVector2Array(0, -0.25, 8, -0.25, 8, 4, 0, 0)
 depth = 2.0
-material = SubResource("StandardMaterial3D_pgfjm")
+material = SubResource("StandardMaterial3D_4vtrt")
 
-[node name="Pillar-7-7" type="CSGBox3D" parent="Navigation/Level" unique_id=1373323224]
+[node name="Pillar-7-7" type="CSGBox3D" parent="Navigation/Level" unique_id=1050411659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5.95, -7)
 size = Vector3(0.6000004, 12.1, 0.6000004)
-material = SubResource("StandardMaterial3D_3cil7")
+material = SubResource("StandardMaterial3D_pgfjm")
 
-[node name="Pillar7-7" type="CSGBox3D" parent="Navigation/Level" unique_id=143269493]
+[node name="Pillar7-7" type="CSGBox3D" parent="Navigation/Level" unique_id=1716800065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 5.95, -7)
 size = Vector3(0.6000004, 12.1, 0.6000004)
-material = SubResource("StandardMaterial3D_3cil7")
+material = SubResource("StandardMaterial3D_pgfjm")
 
-[node name="Pillar-77" type="CSGBox3D" parent="Navigation/Level" unique_id=728193065]
+[node name="Pillar-77" type="CSGBox3D" parent="Navigation/Level" unique_id=1929693371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5.95, 7)
 size = Vector3(0.6000004, 12.1, 0.6000004)
-material = SubResource("StandardMaterial3D_3cil7")
+material = SubResource("StandardMaterial3D_pgfjm")
 
-[node name="Pillar77" type="CSGBox3D" parent="Navigation/Level" unique_id=1702762962]
+[node name="Pillar77" type="CSGBox3D" parent="Navigation/Level" unique_id=118283526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 5.95, 7)
 size = Vector3(0.6000004, 12.1, 0.6000004)
-material = SubResource("StandardMaterial3D_3cil7")
+material = SubResource("StandardMaterial3D_pgfjm")
 
-[node name="Rail1North0" type="CSGBox3D" parent="Navigation/Level" unique_id=1094159886]
+[node name="Rail1North0" type="CSGBox3D" parent="Navigation/Level" unique_id=1834138143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4.5, -7.05)
 size = Vector3(8, 1, 0.099999905)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail1North1" type="CSGBox3D" parent="Navigation/Level" unique_id=1276895223]
+[node name="Rail1North1" type="CSGBox3D" parent="Navigation/Level" unique_id=75154995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4.5, -7.05)
 size = Vector3(4, 1, 0.099999905)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail1South0" type="CSGBox3D" parent="Navigation/Level" unique_id=605490655]
+[node name="Rail1South0" type="CSGBox3D" parent="Navigation/Level" unique_id=702834878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.5, 7.05)
 size = Vector3(4, 1, 0.099999905)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail1South1" type="CSGBox3D" parent="Navigation/Level" unique_id=1747342943]
+[node name="Rail1South1" type="CSGBox3D" parent="Navigation/Level" unique_id=1487147033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.5, 7.05)
 size = Vector3(8, 1, 0.099999905)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail1East0" type="CSGBox3D" parent="Navigation/Level" unique_id=1772867704]
+[node name="Rail1East0" type="CSGBox3D" parent="Navigation/Level" unique_id=935717317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.05, 4.5, 0)
 size = Vector3(0.099999905, 1, 14)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail1West0" type="CSGBox3D" parent="Navigation/Level" unique_id=1283185515]
+[node name="Rail1West0" type="CSGBox3D" parent="Navigation/Level" unique_id=617931172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.05, 4.5, 0)
 size = Vector3(0.099999905, 1, 14)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail2North0" type="CSGBox3D" parent="Navigation/Level" unique_id=651976914]
+[node name="Rail2North0" type="CSGBox3D" parent="Navigation/Level" unique_id=252381799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -7.05)
 size = Vector3(14, 1, 0.099999905)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail2South0" type="CSGBox3D" parent="Navigation/Level" unique_id=89627472]
+[node name="Rail2South0" type="CSGBox3D" parent="Navigation/Level" unique_id=585515314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 8.5, 7.05)
 size = Vector3(9, 1, 0.099999905)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail2South1" type="CSGBox3D" parent="Navigation/Level" unique_id=1959145269]
+[node name="Rail2South1" type="CSGBox3D" parent="Navigation/Level" unique_id=1095160460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 8.5, 7.05)
 size = Vector3(3, 1, 0.099999905)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail2East0" type="CSGBox3D" parent="Navigation/Level" unique_id=659270842]
+[node name="Rail2East0" type="CSGBox3D" parent="Navigation/Level" unique_id=1606450961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.05, 8.5, -3)
 size = Vector3(0.099999905, 1, 8)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail2East1" type="CSGBox3D" parent="Navigation/Level" unique_id=1605301759]
+[node name="Rail2East1" type="CSGBox3D" parent="Navigation/Level" unique_id=1739213393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.05, 8.5, 5)
 size = Vector3(0.099999905, 1, 4)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="Rail2West0" type="CSGBox3D" parent="Navigation/Level" unique_id=2103639982]
+[node name="Rail2West0" type="CSGBox3D" parent="Navigation/Level" unique_id=131696394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.05, 8.5, -4.5)
 size = Vector3(0.099999905, 1, 5)
-material = SubResource("StandardMaterial3D_kbd2h")
+material = SubResource("StandardMaterial3D_3cil7")
 
-[node name="DropLinks" type="Node3D" parent="Navigation" unique_id=1237986106]
+[node name="DropLinks" type="Node3D" parent="Navigation" unique_id=2040300922]
 
-[node name="Drop1North" type="NavigationLink3D" parent="Navigation/DropLinks" unique_id=885107586]
+[node name="Drop1North" type="NavigationLink3D" parent="Navigation/DropLinks" unique_id=862242734]
 bidirectional = false
 start_position = Vector3(2, 4, -7.8)
 end_position = Vector3(2, 0, -4.5)
 
-[node name="Drop1South" type="NavigationLink3D" parent="Navigation/DropLinks" unique_id=1349865242]
+[node name="Drop1South" type="NavigationLink3D" parent="Navigation/DropLinks" unique_id=1138231362]
 bidirectional = false
 start_position = Vector3(-2, 4, 7.8)
 end_position = Vector3(-2, 0, 4.5)
 
-[node name="Drop2East" type="NavigationLink3D" parent="Navigation/DropLinks" unique_id=1797873801]
+[node name="Drop2East" type="NavigationLink3D" parent="Navigation/DropLinks" unique_id=1087745572]
 bidirectional = false
 start_position = Vector3(7.8, 8, 2)
 end_position = Vector3(4.5, 0, 2)
 
-[node name="Drop2South" type="NavigationLink3D" parent="Navigation/DropLinks" unique_id=1492437302]
+[node name="Drop2South" type="NavigationLink3D" parent="Navigation/DropLinks" unique_id=490252313]
 bidirectional = false
 start_position = Vector3(3, 8, 7.8)
 end_position = Vector3(3, 0, 4.5)
 
-[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=875214677]
+[node name="CourtyardGrass" type="MeshInstance3D" parent="." unique_id=1713386178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_kbd2h")
+mesh = SubResource("PlaneMesh_6ej0j")
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1428229360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 
-[node name="NextbotSpawns" type="Node3D" parent="." unique_id=1069004242]
+[node name="NextbotSpawns" type="Node3D" parent="." unique_id=55253789]
 
-[node name="NextbotSpawnCorridorEnd" type="Marker3D" parent="NextbotSpawns" unique_id=1119330616]
+[node name="NextbotSpawnCorridorEnd" type="Marker3D" parent="NextbotSpawns" unique_id=526077576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.5, 0, 0)
 
-[node name="NextbotSpawnRoomA" type="Marker3D" parent="NextbotSpawns" unique_id=1006066519]
+[node name="NextbotSpawnRoomA" type="Marker3D" parent="NextbotSpawns" unique_id=735763072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -5.75)
 
-[node name="NextbotSpawnRoomB" type="Marker3D" parent="NextbotSpawns" unique_id=381789545]
+[node name="NextbotSpawnRoomB" type="Marker3D" parent="NextbotSpawns" unique_id=566364159]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 0, 5.5)
 
-[node name="NextbotSpawnPassageWest" type="Marker3D" parent="NextbotSpawns" unique_id=1678124833]
+[node name="NextbotSpawnPassageWest" type="Marker3D" parent="NextbotSpawns" unique_id=950641283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 11.75)
 
-[node name="NextbotSpawnPassageEast" type="Marker3D" parent="NextbotSpawns" unique_id=676278530]
+[node name="NextbotSpawnPassageEast" type="Marker3D" parent="NextbotSpawns" unique_id=741426277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 0, 7)
 
-[node name="NextbotSpawnBalcony2North" type="Marker3D" parent="NextbotSpawns" unique_id=523064843]
+[node name="NextbotSpawnBalcony2North" type="Marker3D" parent="NextbotSpawns" unique_id=236909992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -8.5)
 
-[node name="NextbotSpawnMazeFar" type="Marker3D" parent="NextbotSpawns" unique_id=663528749]
+[node name="NextbotSpawnMazeFar" type="Marker3D" parent="NextbotSpawns" unique_id=1015988581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 0, -20)
 
-[node name="NextbotSpawnMazeMiddle" type="Marker3D" parent="NextbotSpawns" unique_id=655692195]
+[node name="NextbotSpawnMazeMiddle" type="Marker3D" parent="NextbotSpawns" unique_id=1856642129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, -2)
 
-[node name="NextbotSpawnMazeSouth" type="Marker3D" parent="NextbotSpawns" unique_id=2016464521]
+[node name="NextbotSpawnMazeSouth" type="Marker3D" parent="NextbotSpawns" unique_id=1029350416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, 10)
 
-[node name="NextbotSpawnNorthHall" type="Marker3D" parent="NextbotSpawns" unique_id=246785397]
+[node name="NextbotSpawnNorthHall" type="Marker3D" parent="NextbotSpawns" unique_id=927423782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -15.75)
 
-[node name="NextbotSpawnRoomD" type="Marker3D" parent="NextbotSpawns" unique_id=1863331602]
+[node name="NextbotSpawnRoomD" type="Marker3D" parent="NextbotSpawns" unique_id=1558902529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -20.5)
 
-[node name="Player" parent="." unique_id=1536491911 instance=ExtResource("2_f8cgo")]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=735640114 groups=["player"] instance=ExtResource("2_f8cgo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+collision_layer = 2
+floor_snap_length = 0.35
+script = ExtResource("3_ugt8e")
+tuning = ExtResource("4_i60d8")
 
-[node name="NextbotDirector" type="Node3D" parent="." unique_id=2003349666 node_paths=PackedStringArray("player", "spawn_points_root")]
+[node name="NextbotDirector" type="Node3D" parent="." unique_id=825338220 node_paths=PackedStringArray("player", "spawn_points_root")]
 script = ExtResource("5_4x1o7")
 tuning = ExtResource("6_yh60q")
 nextbot_scene = ExtResource("7_4l0og")
@@ -741,11 +750,13 @@ bots = Array[ExtResource("8_moi13")]([ExtResource("9_fdymv"), ExtResource("10_ge
 player = NodePath("../Player")
 spawn_points_root = NodePath("../NextbotSpawns")
 
-[node name="DeathSequence" type="Node" parent="." unique_id=2050717825 node_paths=PackedStringArray("player", "player_spawn")]
+[node name="DeathSequence" type="Node" parent="." unique_id=2126641415 node_paths=PackedStringArray("player", "player_spawn")]
 script = ExtResource("12_yc85q")
 tuning = ExtResource("13_b2fos")
 player = NodePath("../Player")
 player_spawn = NodePath("../PlayerSpawn")
 
-[node name="DebugOverlay" parent="." unique_id=137387029 instance=ExtResource("14_k5l7k")]
+[node name="DebugOverlay" type="CanvasLayer" parent="." unique_id=1024720973 instance=ExtResource("14_k5l7k")]
+layer = 10
 visible = false
+script = ExtResource("15_hd64i")
