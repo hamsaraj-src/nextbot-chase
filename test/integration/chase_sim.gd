@@ -1,0 +1,84 @@
+extends Node
+## Headless chase simulation (not a GUT test; real bodies, real time steps). Places a standing
+## player in each zone, lets the director spawn the pack, and records how long until a catch,
+## how many unstuck teleports happened and the longest stuck time.
+##   "$GODOT" --headless --path . --fixed-fps 60 res://test/integration/chase_sim.tscn
+## Exit code 1 if any scenario is never caught within TIMEOUT.
+
+const GRAYBOX: String = "res://game/levels/graybox/graybox.tscn"
+const TIMEOUT: float = 30.0
+const PHYSICS_DELTA: float = 1.0 / 60.0
+## Frames to let the director spawn before optionally moving the pack.
+const SETTLE_FRAMES: int = 4
+
+const SCENARIOS: Array[Dictionary] = [
+	{"name": "courtyard spawn", "player": Vector3(0, 0, 3)},
+	{"name": "room A (doorway)", "player": Vector3(30, 0, -7.5)},
+	{"name": "stair landing (stairs up)", "player": Vector3(12, 4, -3.5)},
+	{"name": "balcony 2 north (ramp up)", "player": Vector3(0, 8, -8.5)},
+	{"name": "loop passage", "player": Vector3(20, 0, 11.75)},
+	{"name": "courtyard, pack on balcony 2 (drops)", "player": Vector3(0, 0, 0),
+			"pack": Vector3(-3, 8, -8.5)},
+	{"name": "courtyard, pack on balcony 1 (drops)", "player": Vector3(0, 0, 0),
+			"pack": Vector3(-3, 4, 8.5)},
+]
+
+var _failures: int = 0
+var _caught_by: String = ""
+
+
+func _ready() -> void:
+	Events.player_caught.connect(_on_player_caught)
+	_run_all.call_deferred()
+
+
+func _run_all() -> void:
+	for scenario: Dictionary in SCENARIOS:
+		await _run(scenario)
+	print("[sim] %s" % ("ALL CAUGHT" if _failures == 0 else "%d scenario(s) never caught" % _failures))
+	get_tree().quit(1 if _failures > 0 else 0)
+
+
+func _run(scenario: Dictionary) -> void:
+	var level: Node3D = (load(GRAYBOX) as PackedScene).instantiate() as Node3D
+	add_child(level)
+	var player: Player = level.get_node("Player") as Player
+	player.global_position = scenario["player"]
+	# Spawn checks need the camera to look somewhere sensible: face the level centre.
+	player.look_at(Vector3(0, player.global_position.y, 0) if player.global_position.length() > 1.0
+			else Vector3(0, 0, -10), Vector3.UP, true)
+	player.rotation.x = 0.0
+	player.rotation.z = 0.0
+	var director: NextbotDirector = level.get_node("NextbotDirector") as NextbotDirector
+	var unstuck_count: Array[int] = [0]
+	director.child_entered_tree.connect(func(node: Node) -> void:
+		var bot: Nextbot = node as Nextbot
+		if bot:
+			bot.unstuck_requested.connect(func(_b: Nextbot) -> void: unstuck_count[0] += 1))
+
+	for _i: int in SETTLE_FRAMES:
+		await get_tree().physics_frame
+	if scenario.has("pack"):
+		for bot: Node in get_tree().get_nodes_in_group("nextbots"):
+			(bot as Nextbot).global_position = scenario["pack"]
+
+	_caught_by = ""
+	var elapsed: float = 0.0
+	var max_stuck: float = 0.0
+	while _caught_by.is_empty() and elapsed < TIMEOUT:
+		await get_tree().physics_frame
+		elapsed += PHYSICS_DELTA
+		for node: Node in get_tree().get_nodes_in_group("nextbots"):
+			max_stuck = maxf(max_stuck, (node as Nextbot).brain.stuck_time)
+
+	if _caught_by.is_empty():
+		_failures += 1
+	print("[sim] %-38s %s | unstuck teleports %d | longest stuck %.2f s" % [scenario["name"],
+			"caught at %5.1f s by %s" % [elapsed, _caught_by] if not _caught_by.is_empty()
+			else "NOT CAUGHT in %.0f s" % TIMEOUT, unstuck_count[0], max_stuck])
+	level.queue_free()
+	await get_tree().process_frame
+
+
+func _on_player_caught(bot: Node3D, _player: Node3D) -> void:
+	_caught_by = (bot as Nextbot).data.display_name
