@@ -76,3 +76,25 @@ door jambs and pillars. `test/integration/chase_sim.tscn` measures this: 42 runs
 In Godot 4.7.2, a looping `AudioStreamPlayer3D` started after the first frame and still playing at
 quit is reported as a leaked `AudioStreamWAV` in headless runs (Dummy audio driver). Bots skip
 `play()` on that driver, which outputs nothing anyway, so smoke tests stay error-free.
+
+## 2026-11-27 — Playtest 1 fixes
+Playtest log: lives of 3.9 s, then 0.0 s four times; feedback "reduce chasing speed, add more
+spaces and rooms / maze, hanging too much".
+- **Re-catch loop (bug).** The pack crowded the body near the courtyard and the respawned player
+  appeared inside a kill zone, so every respawn was caught instantly and the screen sat frozen
+  (the "hanging"). On `player_respawned` the director now teleports bots within
+  `respawn_clear_radius` (25 m) out of view, and `DeathTuning.respawn_grace_time` (1 s) blocks
+  catches right after respawn. The chase sim checks this (life after respawn ≥ 2 s; measured 3.6 s+).
+- **Bot speed 10 → 8.5 m/s** (owner request). Still above the 8 m/s sprint, so pillar 2 (bots win
+  straight races) holds; escapes rely more on corners. GAME_DESIGN.md §9's 10 m/s was the start value.
+- **Bigger graybox beyond the M1 spec** (owner request): a 36 × 36 m Backrooms maze (seeded
+  partitions, every edge keeps a 2 m gap so it is always connected), a north hall with Rooms C/D,
+  a second door into Room A, and links from the atrium's west gate, the loop passage and the hall.
+  11 Nextbot spawn markers.
+- **Courtyard grass is a visual plane.** The recessed 5 cm grass carve made bodies rest 0.2 m inside
+  the floor and snag on its edge (bots stuck 2 s at the courtyard rim). The floor is now flat.
+- **Bot body radius 0.35 → 0.25 m** so body radius + `path_desired_distance` (0.25) fits inside the
+  navmesh's 0.5 m wall clearance; bots stopped clipping door jambs. Catching still uses the 1 m kill zone.
+- Windowed real-time runs showed a few 50–150 ms frames, mostly in the first seconds, with physics
+  ~1–2 ms, navigation ~0.1 ms and no pipeline compilations reported; not attributed to game code
+  (the test window was unfocused). Revisit if the user still sees hitches with F3 FPS.

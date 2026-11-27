@@ -41,7 +41,7 @@ Goal: answer "is running away fun?" with gray boxes.
 - [x] Debug overlay (F3): FPS, player speed, each bot's state and distance, current life time, lives this session.
 - [x] Tests: brain transitions (Chase→Kill on contact, Chase→Unstuck after 2 s without progress, Kill→Chase after 2 s), spawn-point selection (rejects visible and near points), tuning resources load with expected defaults.
 
-**Acceptance:** bots path through doors, stairs and drops to the player; no bot stays stuck > 2 s; no errors in a 300-frame smoke test; tests pass. ✅ Checked 2026-11-27 (chase sim: 42/42 caught, 0 unstuck teleports, worst stuck 0.30 s; smoke clean; GUT 53/53). **User playtest (pending):** play 10 minutes, report median life and whether escaping feels possible. Tune `player_tuning.tres` / bot `.tres` from feedback before M2.
+**Acceptance:** bots path through doors, stairs and drops to the player; no bot stays stuck > 2 s; no errors in a 300-frame smoke test; tests pass. ✅ Checked 2026-11-27 (chase sim: 42/42 caught, 0 unstuck teleports, worst stuck 0.30 s; smoke clean; GUT 53/53). Playtest 1 (2026-11-27): instant re-catch after respawn fixed, bots 8.5 m/s, maze + north hall added; chase sim now 10 scenarios incl. respawn safety, 80/80 runs clean. **User playtest (pending, round 2):** play 10 minutes, report median life and whether escaping feels possible. Tune `player_tuning.tres` / bot `.tres` from feedback before M2.
 
 ---
 
