@@ -86,3 +86,46 @@ func test_approach_is_frame_rate_independent() -> void:
 	var a: float = BodyRig.approach(0.0, 1.0, 5.0, 0.1)
 	var b: float = BodyRig.approach(BodyRig.approach(0.0, 1.0, 5.0, 0.05), 1.0, 5.0, 0.05)
 	assert_almost_eq(a, b, 0.0001)
+
+
+func test_crossed_step_at_zero_and_pi() -> void:
+	assert_true(BodyRig.crossed_step(PI - 0.1, PI + 0.1), "passing PI")
+	assert_true(BodyRig.crossed_step(TAU - 0.1, 0.05), "wrapping past TAU")
+	assert_false(BodyRig.crossed_step(0.2, 0.4))
+	assert_false(BodyRig.crossed_step(1.0, 1.0), "standing still")
+
+
+func _rig() -> BodyRig:
+	var rig: BodyRig = BodyRig.new()
+	rig.tuning = t
+	add_child_autofree(rig)
+	return rig
+
+
+func test_running_steps_twice_per_cycle() -> void:
+	var rig: BodyRig = _rig()
+	watch_signals(rig)
+	var speed: float = 8.0
+	for _i: int in 120:  # 2 s
+		rig.animate(DELTA, speed, true, 0.0, Vector2.ZERO, true)
+	var expected: float = 2.0 * BodyRig.cycle_rate(speed, t) * 2.0
+	var count: int = get_signal_emit_count(rig, "stepped")
+	assert_between(count, int(expected) - 2, int(expected) + 1, "~%.0f steps in 2 s" % expected)
+
+
+func test_no_steps_standing_or_airborne() -> void:
+	var rig: BodyRig = _rig()
+	watch_signals(rig)
+	for _i: int in 60:
+		rig.animate(DELTA, 0.0, true, 0.0, Vector2.ZERO, true)
+	for _i: int in 60:
+		rig.animate(DELTA, 8.0, false, -2.0, Vector2.ZERO, true)
+	assert_signal_not_emitted(rig, "stepped")
+
+
+func test_landing_reports_fall_speed() -> void:
+	var rig: BodyRig = _rig()
+	watch_signals(rig)
+	rig.animate(DELTA, 0.0, false, -9.0, Vector2.ZERO, true)
+	rig.animate(DELTA, 0.0, true, 0.0, Vector2.ZERO, true)
+	assert_signal_emitted_with_parameters(rig, "landed", [9.0])

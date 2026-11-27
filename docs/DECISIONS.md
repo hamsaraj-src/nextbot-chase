@@ -149,3 +149,42 @@ Owner asked for a session of 3 lives, then a choice to start a new game or quit.
 - Lives are shown only as a short notice on start and on each catch, keeping the no-HUD rule.
 - Focus-loss auto-pause now only starts after the window has had focus once, so a window that opens
   unfocused (seen in Movie Maker runs) doesn't start the game paused.
+
+## 2026-11-27 — Map select with three generated maps
+Owner asked for a choice of locations. Start Game now opens a map picker (preview, name, blurb).
+- **Maps are generated like the M1 graybox**, not built in TrenchBroom yet (that's M3). The shared
+  build flow (CSG helpers, maze generator, navmesh bake, probes, gameplay nodes, menus, music) moved
+  to `game/levels/level_builder.gd`; each map's `build_*.gd` overrides hooks for geometry, markers,
+  links, decor, environment, navmesh bounds and probes. The Atrium output is unchanged by the
+  refactor (node-for-node identical apart from the grass no longer casting a shadow).
+- **Backrooms:** 60 × 60 m, 10 × 10 cells of 6 m, seed 21, three open areas, warm fog, fake ceiling
+  light panels and an unshadowed angled fill light (no real lights: the CSG level is one mesh and the
+  Mobile renderer caps lights per mesh).
+- **Parking Garage:** night, three decks joined by two walled ramps inside a walled lot, four sodium
+  OmniLights, drop links off deck 1 and the roof. First version let bots step onto ramp B from the
+  side at its low end and stick (roof scenario never caught); walls along both sides of each ramp fixed
+  it (0 unstuck teleports).
+- `MapInfo` / `MapCatalog` resources list the maps; previews are rendered by
+  `assets/textures/maps/render_map_previews.gd`. New Game on the game-over screen replays the same map.
+- New placeholder music `placeholder_garage_ambience.wav` (wind, hum, drips), generated like the rest.
+- Tests: `test/integration/test_maps.gd` checks every catalog map (nodes, ≥ 8 spawns, every spawn
+  paths to the player spawn); the chase sim gained 7 Backrooms/Garage scenarios (17 total, all caught).
+
+## 2026-11-27 — Creature voices by distance, footsteps, breathing
+Owner asked for a unique sound per creature that rises as it gets near and falls away, plus footsteps
+and breathing, as fixed defaults (no new settings).
+- **Voices.** Each bot has its own generated loop: Grinner a falling giggle, Cyclops a low breathing
+  growl, Ghost a sliding wail (the shared beep loop was removed). Godot's built-in 3D attenuation
+  was replaced by `Nextbot.voice_gain()`: 1 within `sound_full_distance` (3 m), 0 at
+  `sound_max_distance` (40 m), `(1 - t)²` between (−6 dB at ~14 m, −12 dB at ~21 m). Applied every frame
+  from the active camera; the player node keeps panning and its distance high-cut. `sound_unit_size`
+  is gone; per-bot `sound_volume_db` balances the three.
+- **Footsteps** come from `BodyRig.stepped` (the run cycle crossing 0 or π on the ground, once the
+  swing is past `step_min_swing`), so sound and legs always agree. Four variants, never the same twice
+  in a row, ±8 % pitch, −10 dB quieter at a crawl than at full sprint. `BodyRig.landed` gives a
+  landing thud for falls of 3 m/s or more.
+- **Breathing** is two loops (calm, heavy) crossfaded with equal power by exertion, which rises
+  0.12/s at full sprint above 70 % of run speed and recovers 0.08/s otherwise; it fades out on death.
+- All values live in `player_audio_tuning.tres` / bot `.tres` files; none are in the settings menu.
+  Everything plays on the SFX bus. Checked with the real CoreAudio driver: voice −25 dB at 31 m,
+  −7 dB at 15 m, full at contact; ~5 steps/s at full sprint.

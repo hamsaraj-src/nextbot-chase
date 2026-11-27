@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/nextbots/placeholder_b.svg" id="5_face_b"]
 [ext_resource type="Texture2D" path="res://assets/sprites/nextbots/placeholder_c.svg" id="6_face_c"]
 [ext_resource type="PackedScene" path="res://game/ui/menus/settings_menu.tscn" id="7_settings"]
+[ext_resource type="PackedScene" path="res://game/ui/menus/map_select.tscn" id="8_map_select"]
 
 [sub_resource type="Gradient" id="vignette_gradient"]
 offsets = PackedFloat32Array(0.3, 1)
@@ -35,7 +36,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_script")
-game_scene = "res://game/levels/graybox/graybox.tscn"
 music = ExtResource("3_music")
 faces = Array[Texture2D]([ExtResource("4_face_a"), ExtResource("5_face_b"), ExtResource("6_face_c")])
 
@@ -251,6 +251,9 @@ alignment = 2
 unique_name_in_owner = true
 layout_mode = 2
 text = "Back"
+
+[node name="MapSelect" parent="." instance=ExtResource("8_map_select")]
+layout_mode = 1
 
 [node name="SettingsMenu" parent="." instance=ExtResource("7_settings")]
 layout_mode = 1

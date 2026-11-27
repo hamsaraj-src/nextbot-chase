@@ -7,6 +7,8 @@ extends Node
 ## again sooner than MIN_LIFE_AFTER_RESPAWN (the pack must not camp the spawn).
 
 const GRAYBOX: String = "res://game/levels/graybox/graybox.tscn"
+const BACKROOMS: String = "res://game/levels/backrooms/backrooms.tscn"
+const GARAGE: String = "res://game/levels/garage/garage.tscn"
 const TIMEOUT: float = 30.0
 const PHYSICS_DELTA: float = 1.0 / 60.0
 ## Frames to let the director spawn before optionally moving the pack.
@@ -27,6 +29,14 @@ const SCENARIOS: Array[Dictionary] = [
 	{"name": "maze far corner", "player": Vector3(-45, 0, -20)},
 	{"name": "room D (north hall)", "player": Vector3(18, 0, -20.5)},
 	{"name": "respawn after catch at spawn", "player": Vector3(0, 0, 3), "respawn": true},
+	{"name": "backrooms: spawn", "map": BACKROOMS, "player": Vector3(3, 0, 3)},
+	{"name": "backrooms: south-west corner", "map": BACKROOMS, "player": Vector3(-27, 0, 27)},
+	{"name": "backrooms: pillar hall", "map": BACKROOMS, "player": Vector3(15, 0, 9)},
+	{"name": "garage: ground spawn", "map": GARAGE, "player": Vector3(4, 0, 2)},
+	{"name": "garage: deck 1 (ramp up)", "map": GARAGE, "player": Vector3(10, 3.5, 10)},
+	{"name": "garage: roof (two ramps up)", "map": GARAGE, "player": Vector3(4, 7, 4)},
+	{"name": "garage: lot, pack on roof (drop)", "map": GARAGE, "player": Vector3(28, 0, 4),
+			"pack": Vector3(20, 7, 0)},
 ]
 
 var _failures: int = 0
@@ -46,7 +56,7 @@ func _run_all() -> void:
 
 
 func _run(scenario: Dictionary) -> void:
-	var level: Node3D = (load(GRAYBOX) as PackedScene).instantiate() as Node3D
+	var level: Node3D = (load(scenario.get("map", GRAYBOX)) as PackedScene).instantiate() as Node3D
 	add_child(level)
 	var player: Player = level.get_node("Player") as Player
 	player.global_position = scenario["player"]

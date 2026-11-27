@@ -138,7 +138,13 @@ Build from a modular kit (walls, doors, floors, lights) — TrenchBroom + func_g
 
 - Buses: Master, Music, SFX. Settings menu: master volume, music on/off + volume, sound effects
   on/off + volume. Music crossfades between scenes (menu theme → in-level ambient bed).
-- One looping 3D sound per Nextbot (original or CC0 only).
+- One looping 3D sound per Nextbot, different for every bot (original or CC0 only). Full volume
+  within `sound_full_distance` (3 m), easing to silent at `sound_max_distance` (40 m) on a quadratic
+  curve, so a bot gets loud fast as it closes in; it still pans left/right and sounds muffled far away.
+- Player footsteps synced to the leg animation (two per run cycle, louder when faster, random
+  variant and pitch), a heavier thud on landing from 3 m/s+ falls, and breathing that crossfades from
+  calm to heavy panting as exertion builds while sprinting (recovers when slow). Fixed game sounds,
+  not options: they follow the Sound effects volume only.
 - Ambient room tone per zone (fluorescent hum in the Backrooms, near silence in tunnels).
 - Player: fast footsteps by surface, wind while falling, grapple fire + zip, grunt on ledge grab.
 - Death: short hit sting, then muffled audio under the death cam; full audio returns on respawn.

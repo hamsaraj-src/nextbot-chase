@@ -1,7 +1,8 @@
 class_name Player
 extends CharacterBody3D
 ## First-person runner: mouse look, walk/sprint, jump with coyote time, strong air control,
-## no fall damage. Procedural arms and legs via BodyRig. Ledge grab, crouch, grapple and the camera rig arrive in M2.
+## no fall damage. Procedural arms and legs via BodyRig; footsteps and breathing via PlayerAudio.
+## Ledge grab, crouch, grapple and the camera rig arrive in M2.
 
 @export var tuning: PlayerTuning
 
@@ -21,12 +22,15 @@ var _pitch_sign: float = 1.0
 @onready var _head: Node3D = $Head
 @onready var _camera: Camera3D = $Head/Camera
 @onready var _body: BodyRig = $BodyRig
+@onready var _audio: PlayerAudio = $Audio
 
 
 func _ready() -> void:
 	_alive_collision_layer = collision_layer
 	_camera.fov = tuning.fov_base
 	_body.attach_arms(_camera)
+	_body.stepped.connect(_on_body_stepped)
+	_body.landed.connect(_audio.play_land)
 	# Looked up by path: the graybox builder compiles this script where autoloads don't exist.
 	var settings: Node = get_node_or_null("/root/Settings")
 	if settings:
@@ -45,6 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	_body.animate(delta, horizontal_speed(), is_on_floor(), velocity.y, _look_delta, is_alive)
 	_look_delta = Vector2.ZERO
+	_audio.update(delta, horizontal_speed() / tuning.run_speed, is_alive)
 
 
 func _physics_process(delta: float) -> void:
@@ -82,6 +87,10 @@ static func accelerate_horizontal(current: Vector3, wish_direction: Vector3, max
 	if not on_floor and wish_direction.is_zero_approx():
 		return current
 	return current.move_toward(wish_direction * max_speed, acceleration * delta)
+
+
+func _on_body_stepped() -> void:
+	_audio.play_step(horizontal_speed() / tuning.run_speed)
 
 
 ## Called by the Settings autoload (via the "player" group) whenever options change.

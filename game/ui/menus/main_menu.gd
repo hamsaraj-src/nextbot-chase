@@ -1,12 +1,11 @@
 class_name MainMenu
 extends Control
 ## Title screen: Start, Settings, Credits, Quit (desktop only). A Nextbot face drifts and flickers
-## behind the title; menu music plays through the Audio autoload; Start fades to black and loads
-## the game scene.
+## behind the title; menu music plays through the Audio autoload. Start opens the map picker;
+## picking a map fades to black and loads it.
 
 const CREDITS_PATH: String = "res://CREDITS.md"
 
-@export_file("*.tscn") var game_scene: String
 @export var music: AudioStream
 @export var faces: Array[Texture2D] = []
 @export_group("Feel")
@@ -37,6 +36,7 @@ var _leaving: bool = false
 @onready var _credits_button: Button = %CreditsButton
 @onready var _quit: Button = %Quit
 @onready var _settings_menu: SettingsMenu = $SettingsMenu
+@onready var _map_select: MapSelect = $MapSelect
 @onready var _credits: Control = $Credits
 @onready var _credits_text: RichTextLabel = %CreditsText
 @onready var _credits_back: Button = %CreditsBack
@@ -59,6 +59,8 @@ func _ready() -> void:
 	_quit.visible = OS.has_feature("pc")
 	_credits_back.pressed.connect(_close_credits)
 	_settings_menu.closed.connect(_settings_button.grab_focus)
+	_map_select.map_chosen.connect(start_map)
+	_map_select.closed.connect(_start.grab_focus)
 	_credits.visible = false
 	_credits_text.text = credits_bbcode(_read_credits())
 	Audio.wire_buttons(self)
@@ -97,14 +99,21 @@ func _process(delta: float) -> void:
 
 
 func _on_start() -> void:
-	if _leaving:
+	_map_select.open()
+
+
+## Fades to black and loads `map`'s scene.
+func start_map(map: MapInfo) -> void:
+	if _leaving or map == null:
 		return
 	_leaving = true
 	for button: Button in [_start, _settings_button, _credits_button, _quit]:
 		button.disabled = true
+	for card: Button in _map_select.cards():
+		card.disabled = true
 	var tween: Tween = create_tween()
 	tween.tween_property(_fade, "modulate:a", 1.0, fade_time)
-	tween.tween_callback(get_tree().change_scene_to_file.bind(game_scene))
+	tween.tween_callback(get_tree().change_scene_to_file.bind(map.scene))
 
 
 func _on_settings() -> void:

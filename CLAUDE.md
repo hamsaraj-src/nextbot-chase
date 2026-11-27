@@ -51,8 +51,13 @@ Read before any work:
 # Regenerate placeholder music and menu sounds (then run the import)
 "$GODOT" --headless --path . --script res://assets/audio/build_placeholder_audio.gd
 
-# Rebuild the M1 graybox (edit build_graybox.gd, never graybox.tscn by hand)
-"$GODOT" --headless --path . --script res://game/levels/graybox/build_graybox.gd
+# Rebuild a map (edit its build_*.gd, never the .tscn by hand; shared flow in game/levels/level_builder.gd)
+"$GODOT" --headless --path . --script res://game/levels/graybox/build_graybox.gd      # Atrium
+"$GODOT" --headless --path . --script res://game/levels/backrooms/build_backrooms.gd  # Backrooms
+"$GODOT" --headless --path . --script res://game/levels/garage/build_garage.gd        # Parking Garage
+
+# Re-render the map-select preview images (needs a display; rebuild maps first)
+"$GODOT" --path . --resolution 1280x720 --script res://assets/textures/maps/render_map_previews.gd
 
 # Headless chase simulation: catch time, unstuck teleports and stuck time per zone (exit 1 = a zone never caught)
 "$GODOT" --headless --path . --fixed-fps 60 res://test/integration/chase_sim.tscn
@@ -80,7 +85,7 @@ game/
   nextbot/         nextbot.tscn, nextbot.gd, nextbot_brain.gd, nextbot_data.gd, bots/*.tres
   director/        nextbot_director.gd
   death/           death_sequence.gd, ragdoll.tscn
-  levels/          graybox/, atrium/ …
+  levels/          level_builder.gd, map_catalog.tres, graybox/ (Atrium), backrooms/, garage/
   ui/              touch_controls.tscn, debug_overlay.tscn, menus later
 test/unit/, test/integration/
 docs/

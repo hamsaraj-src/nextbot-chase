@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PlayerAudioTuning" format=3]
+
+[ext_resource type="Script" path="res://game/player/player_audio_tuning.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_step_1.wav" id="2_step1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_step_2.wav" id="3_step2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_step_3.wav" id="4_step3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_step_4.wav" id="5_step4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_land.wav" id="6_land"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_breath_calm.wav" id="7_calm"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_breath_heavy.wav" id="8_heavy"]
+
+[resource]
+script = ExtResource("1_script")
+steps = Array[AudioStream]([ExtResource("2_step1"), ExtResource("3_step2"), ExtResource("4_step3"), ExtResource("5_step4")])
+land = ExtResource("6_land")
+breath_calm = ExtResource("7_calm")
+breath_heavy = ExtResource("8_heavy")

@@ -12,13 +12,15 @@ extends Resource
 @export var height: float = 2.2
 
 @export_group("Sound")
-## Looping sound, the player's only warning.
+## Looping sound, unique per bot: the player's only warning.
 @export var sound: AudioStream
 @export var sound_pitch: float = 1.0
-## Beyond this distance the sound is silent, m.
+## Level at full volume (within sound_full_distance), dB.
+@export var sound_volume_db: float = 0.0
+## Within this distance the sound plays at full volume, m.
+@export var sound_full_distance: float = 3.0
+## The sound fades smoothly from full to silent between sound_full_distance and this, m.
 @export var sound_max_distance: float = 40.0
-## Distance at which the sound plays at full volume, m (larger = louder far away).
-@export var sound_unit_size: float = 8.0
 
 @export_group("Chase")
 ## Straight-line speed, m/s. Instant acceleration, no turn slowdown.

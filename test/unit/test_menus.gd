@@ -52,8 +52,6 @@ func test_format_value() -> void:
 func test_main_menu_builds_and_opens_settings() -> void:
 	var menu: MainMenu = (load("res://game/ui/menus/main_menu.tscn") as PackedScene).instantiate() as MainMenu
 	add_child_autofree(menu)
-	assert_eq(menu.game_scene, "res://game/levels/graybox/graybox.tscn")
-	assert_true(ResourceLoader.exists(menu.game_scene))
 	var settings: SettingsMenu = menu.get_node("SettingsMenu") as SettingsMenu
 	assert_false(settings.visible)
 	(menu.get_node("%SettingsButton") as Button).pressed.emit()
@@ -126,3 +124,27 @@ func test_format_duration() -> void:
 	assert_eq(GameOverMenu.format_duration(0.0), "0:00")
 	assert_eq(GameOverMenu.format_duration(83.7), "1:23")
 	assert_eq(GameOverMenu.format_duration(600.0), "10:00")
+
+
+func test_start_opens_map_select_with_a_card_per_map() -> void:
+	var menu: MainMenu = (load("res://game/ui/menus/main_menu.tscn") as PackedScene).instantiate() as MainMenu
+	add_child_autofree(menu)
+	var picker: MapSelect = menu.get_node("MapSelect") as MapSelect
+	assert_false(picker.visible)
+	(menu.get_node("%Start") as Button).pressed.emit()
+	assert_true(picker.visible)
+	assert_eq(picker.cards().size(), picker.catalog.maps.size())
+	assert_true(picker.cards()[0].has_focus())
+	picker.close()
+	assert_false(picker.visible)
+
+
+func test_picking_a_map_starts_leaving() -> void:
+	var menu: MainMenu = (load("res://game/ui/menus/main_menu.tscn") as PackedScene).instantiate() as MainMenu
+	add_child_autofree(menu)
+	var picker: MapSelect = menu.get_node("MapSelect") as MapSelect
+	picker.open()
+	watch_signals(picker)
+	picker.cards()[1].pressed.emit()
+	assert_signal_emitted(picker, "map_chosen")
+	assert_true((menu.get_node("%Start") as Button).disabled, "menu locks while fading out")

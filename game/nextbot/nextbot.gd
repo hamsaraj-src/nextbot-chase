@@ -9,6 +9,7 @@ signal unstuck_requested(bot: Nextbot)
 const MIN_STEER_DISTANCE: float = 0.05
 const EYE_HEIGHT_FRACTION: float = 0.8
 const SILENT_AUDIO_DRIVER: String = "Dummy"
+const SILENT_DB: float = -80.0
 
 @export var data: NextbotData
 
@@ -29,6 +30,27 @@ func _ready() -> void:
 	brain = NextbotBrain.new(data)
 	brain.state_changed.connect(_on_brain_state_changed)
 	_apply_data()
+
+
+## Voice volume follows the distance to whoever is listening (the active camera).
+func _process(_delta: float) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var gain: float = voice_gain(_voice.global_position.distance_to(camera.global_position),
+			data.sound_full_distance, data.sound_max_distance)
+	_voice.volume_db = data.sound_volume_db + linear_to_db(gain) if gain > 0.0 else SILENT_DB
+
+
+## 0..1 loudness for a listener `distance` m away: 1 up to `full`, 0 from `max_distance`, and an
+## eased (quadratic) fade in between, so a bot gets loud quickly as it closes in.
+static func voice_gain(distance: float, full: float, max_distance: float) -> float:
+	if distance <= full:
+		return 1.0
+	if distance >= max_distance or max_distance <= full:
+		return 0.0
+	var t: float = (distance - full) / (max_distance - full)
+	return (1.0 - t) * (1.0 - t)
 
 
 func _physics_process(delta: float) -> void:
@@ -70,8 +92,11 @@ func _apply_data() -> void:
 
 	_voice.stream = data.sound
 	_voice.pitch_scale = data.sound_pitch
-	_voice.max_distance = data.sound_max_distance
-	_voice.unit_size = data.sound_unit_size
+	# Distance volume is set every frame by _process (voice_gain); the player node keeps 3D
+	# panning and the high-frequency roll-off with distance, so far bots sound muffled.
+	_voice.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
+	_voice.max_distance = 0.0
+	_voice.volume_db = SILENT_DB
 	# Headless runs (tests, smoke) use the silent Dummy driver; a looping 3D playback still
 	# running when they quit is reported as a leaked AudioStreamWAV (Godot 4.7.2).
 	if data.sound and AudioServer.get_driver_name() != SILENT_AUDIO_DRIVER:

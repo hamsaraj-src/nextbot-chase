@@ -5,6 +5,11 @@ extends Node3D
 ## The Player calls attach_arms() once and animate() every frame; no animation files.
 ## Every value lives in BodyTuning.
 
+## A foot touched down in the run cycle (twice per cycle, on the ground only).
+signal stepped
+## Touched down after being airborne; `fall_speed` is the downward speed just before, m/s.
+signal landed(fall_speed: float)
+
 const RIGHT: float = 1.0
 const LEFT: float = -1.0
 const FINGER_COUNT: int = 4
@@ -60,13 +65,17 @@ func animate(delta: float, horizontal_speed: float, on_floor: bool, vertical_spe
 		return
 	_time += delta
 
+	var previous_phase: float = _phase
 	_phase = fmod(_phase + TAU * cycle_rate(horizontal_speed, tuning) * delta, TAU)
+	if on_floor and _swing >= tuning.step_min_swing and crossed_step(previous_phase, _phase):
+		stepped.emit()
 	var ground_swing: float = swing_target(horizontal_speed, tuning) if on_floor else 0.0
 	_swing = approach(_swing, ground_swing, tuning.swing_blend_rate, delta)
 	_air = approach(_air, air_target(on_floor, vertical_speed, tuning), tuning.air_blend_rate, delta)
 
 	if on_floor and not _was_on_floor:
 		_land_dip = maxf(_land_dip, land_dip(_last_air_vertical_speed, tuning))
+		landed.emit(maxf(-_last_air_vertical_speed, 0.0))
 	if not on_floor:
 		_last_air_vertical_speed = vertical_speed
 	_was_on_floor = on_floor
@@ -79,6 +88,13 @@ func animate(delta: float, horizontal_speed: float, on_floor: bool, vertical_spe
 
 
 # --- Pose maths (static so tests can call them without a scene) ---
+
+## True when the run cycle passed a footfall (phase 0 or PI) between two frames.
+static func crossed_step(previous_phase: float, phase: float) -> bool:
+	if phase < previous_phase:
+		return true  # Wrapped past TAU back to 0.
+	return previous_phase < PI and phase >= PI
+
 
 ## Run cycles per second for a given ground speed.
 static func cycle_rate(speed: float, t: BodyTuning) -> float:

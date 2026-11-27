@@ -57,6 +57,8 @@ extends Resource
 @export var leg_swing: float = 40.0
 ## Knee bend on the recovery half of each step at full swing.
 @export var knee_bend: float = 75.0
+## Footstep sounds start once the swing is at least this big (0..1), so shuffling is silent.
+@export var step_min_swing: float = 0.15
 ## How quickly the swing size follows speed changes, 1/s.
 @export var swing_blend_rate: float = 8.0
 

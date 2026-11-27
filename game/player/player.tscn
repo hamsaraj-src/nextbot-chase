@@ -4,6 +4,8 @@
 [ext_resource type="Resource" path="res://game/player/player_tuning.tres" id="2_tuning"]
 [ext_resource type="Script" path="res://game/player/body_rig.gd" id="3_body"]
 [ext_resource type="Resource" path="res://game/player/body_tuning.tres" id="4_body_tuning"]
+[ext_resource type="Script" path="res://game/player/player_audio.gd" id="5_audio"]
+[ext_resource type="Resource" path="res://game/player/player_audio_tuning.tres" id="6_audio_tuning"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -31,3 +33,7 @@ near = 0.03
 [node name="BodyRig" type="Node3D" parent="."]
 script = ExtResource("3_body")
 tuning = ExtResource("4_body_tuning")
+
+[node name="Audio" type="Node" parent="."]
+script = ExtResource("5_audio")
+tuning = ExtResource("6_audio_tuning")
