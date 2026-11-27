@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AudioTuning" format=3]
+
+[ext_resource type="Script" path="res://game/autoload/audio_tuning.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_ui_click.wav" id="2_click"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/placeholder_ui_hover.wav" id="3_hover"]
+
+[resource]
+script = ExtResource("1_script")
+ui_click = ExtResource("2_click")
+ui_hover = ExtResource("3_hover")

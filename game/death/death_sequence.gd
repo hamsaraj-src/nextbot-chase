@@ -1,7 +1,8 @@
 class_name DeathSequence
 extends Node
 ## Catch → respawn. M1: freeze the player, wait respawn_delay, teleport to PlayerSpawn.
-## M2 adds the ragdoll fling, grayscale and detached death camera (GAME_DESIGN.md §6).
+## Each game has tuning.lives_per_game lives; after the last one the delay ends in
+## Events.game_over instead of a respawn. M2 adds the ragdoll fling, grayscale and detached death camera (GAME_DESIGN.md §6).
 
 @export var tuning: DeathTuning
 @export var player: Player
@@ -13,6 +14,7 @@ var respawn_time_left: float = -1.0
 
 func _ready() -> void:
 	Events.player_caught.connect(_on_player_caught)
+	GameState.new_game(tuning.lives_per_game)
 	GameState.start_life()
 
 
@@ -30,7 +32,10 @@ func advance(delta: float) -> void:
 	respawn_time_left -= delta
 	if respawn_time_left <= 0.0:
 		respawn_time_left = -1.0
-		_respawn()
+		if GameState.is_game_over():
+			Events.game_over.emit()
+		else:
+			_respawn()
 
 
 func _on_player_caught(_bot: Node3D, caught: Node3D) -> void:
@@ -38,6 +43,7 @@ func _on_player_caught(_bot: Node3D, caught: Node3D) -> void:
 		return
 	player.die()
 	GameState.end_life()
+	Events.life_lost.emit(GameState.lives_left)
 	respawn_time_left = tuning.respawn_delay
 
 

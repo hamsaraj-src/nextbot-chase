@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 ## First-person runner: mouse look, walk/sprint, jump with coyote time, strong air control,
-## no fall damage. Ledge grab, crouch, grapple and the camera rig arrive in M2.
+## no fall damage. Procedural arms and legs via BodyRig. Ledge grab, crouch, grapple and the camera rig arrive in M2.
 
 @export var tuning: PlayerTuning
 
@@ -12,14 +12,25 @@ var _pitch_degrees: float = 0.0
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 var _alive_collision_layer: int = 0
+## Degrees turned since the last rendered frame (x = yaw right, y = pitch up), for arm sway.
+var _look_delta: Vector2 = Vector2.ZERO
+## From the player's settings (SettingsData): multiplier on tuning.mouse_sensitivity, and 1 or -1.
+var _sensitivity_scale: float = 1.0
+var _pitch_sign: float = 1.0
 
 @onready var _head: Node3D = $Head
 @onready var _camera: Camera3D = $Head/Camera
+@onready var _body: BodyRig = $BodyRig
 
 
 func _ready() -> void:
 	_alive_collision_layer = collision_layer
 	_camera.fov = tuning.fov_base
+	_body.attach_arms(_camera)
+	# Looked up by path: the graybox builder compiles this script where autoloads don't exist.
+	var settings: Node = get_node_or_null("/root/Settings")
+	if settings:
+		apply_settings(settings.get("data") as SettingsData)
 	_capture_mouse()
 
 
@@ -27,10 +38,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if motion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_look(motion.relative)
-	elif event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.is_pressed():
 		_capture_mouse()
+
+
+func _process(delta: float) -> void:
+	_body.animate(delta, horizontal_speed(), is_on_floor(), velocity.y, _look_delta, is_alive)
+	_look_delta = Vector2.ZERO
 
 
 func _physics_process(delta: float) -> void:
@@ -70,6 +84,16 @@ static func accelerate_horizontal(current: Vector3, wish_direction: Vector3, max
 	return current.move_toward(wish_direction * max_speed, acceleration * delta)
 
 
+## Called by the Settings autoload (via the "player" group) whenever options change.
+func apply_settings(settings: SettingsData) -> void:
+	# Before _ready the camera doesn't exist yet; _ready applies the settings itself.
+	if settings == null or not is_node_ready():
+		return
+	_sensitivity_scale = settings.mouse_sensitivity
+	_pitch_sign = -1.0 if settings.invert_y else 1.0
+	_camera.fov = settings.fov
+
+
 ## Called by the death sequence on catch: freeze and stop being touchable.
 func die() -> void:
 	is_alive = false
@@ -105,9 +129,12 @@ func horizontal_speed() -> float:
 func _look(relative: Vector2) -> void:
 	if not is_alive:
 		return
-	rotate_y(deg_to_rad(-relative.x * tuning.mouse_sensitivity))
-	_pitch_degrees = clampf(_pitch_degrees - relative.y * tuning.mouse_sensitivity,
+	var sensitivity: float = tuning.mouse_sensitivity * _sensitivity_scale
+	rotate_y(deg_to_rad(-relative.x * sensitivity))
+	var previous_pitch: float = _pitch_degrees
+	_pitch_degrees = clampf(_pitch_degrees - relative.y * sensitivity * _pitch_sign,
 			-tuning.pitch_limit, tuning.pitch_limit)
+	_look_delta += Vector2(relative.x * sensitivity, _pitch_degrees - previous_pitch)
 	_head.rotation.x = deg_to_rad(_pitch_degrees)
 
 

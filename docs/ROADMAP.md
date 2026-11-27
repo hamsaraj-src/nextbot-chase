@@ -51,7 +51,7 @@ Goal: answer "is running away fun?" with gray boxes.
 - [ ] Crouch (shorter capsule; low tunnel in graybox to test it).
 - [ ] Grapple: ray to layer-5 surfaces up to 30 m, pull 18 m/s, release on arrival/jump/2 s, 1.5 s cooldown, rope drawn from hand to hit point. Mark atrium walls and balcony undersides as grapple surfaces.
 - [ ] Camera rig: FOV 100° + 10° sprint (eased), roll on turn (≤ 15°) and fall (≤ 25°), head bob. All values in `PlayerTuning`.
-- [ ] Arms: placeholder arm meshes that swing while running and reach forward on jump, fall, grab and grapple.
+- [ ] Arms: placeholder arm meshes that swing while running and reach forward on jump, fall, grab and grapple. *Pulled forward on owner request (2026-11-27): procedural `BodyRig` with arms, hands, fingers and legs; run swing, jump/fall reach, look sway, landing dip done. Grab and grapple poses still to do with those mechanics.*
 - [ ] `DeathTuning` resource + `death_sequence.gd` implementing `GAME_DESIGN.md` §6 exactly (fling, grayscale, detached camera 3.5 m away, bots keep moving, respawn at 2.2 s).
 - [ ] Ragdoll: simple humanoid ragdoll (rigid bodies + joints, or `PhysicalBoneSimulator3D` on a free rigged placeholder). Must never fall through the floor.
 - [ ] Audio placeholders: per-bot loop with 40 m falloff, footsteps, grapple fire/zip, death sting.
@@ -79,8 +79,8 @@ Goal: answer "is running away fun?" with gray boxes.
 
 - [ ] Touch controls: floating joystick on the left (auto-sprint past 70%), swipe-to-look on the right, buttons Jump / Grapple / Crouch; optional gyro look.
 - [ ] Grapple assist: snap to the nearest valid anchor within ~8° of screen centre, highlight when in range.
-- [ ] Settings: look sensitivity, FOV, camera roll intensity, graphics quality; saved with `ConfigFile` in `user://`.
-- [ ] Android export preset; guide the user through installing export templates, JDK 17, Android SDK and a debug keystore. Never commit keystores or passwords.
+- [ ] Settings: look sensitivity, FOV, camera roll intensity, graphics quality; saved with `ConfigFile` in `user://`. *Partly pulled forward (2026-11-27): settings menu with master/music/SFX volume and on/off, mouse sensitivity, invert Y, FOV, fullscreen, V-Sync, saved to `user://settings.cfg`. Camera roll intensity and graphics quality still to do.*
+- [ ] Android export preset (add `*.md` to the include filter so the Credits screen can read `CREDITS.md`); guide the user through installing export templates, JDK 17, Android SDK and a debug keystore. Never commit keystores or passwords.
 - [ ] Performance pass: target 60 fps on the user's Android phone (check draw calls, lights, shadow settings, texture sizes).
 
 **Acceptance:** debug APK installs and runs on the user's phone; touch controls usable; no export secrets in git.
@@ -91,7 +91,8 @@ Goal: answer "is running away fun?" with gray boxes.
 
 - [ ] 5–8 original Nextbots (faces + sounds) — the user provides or approves the art; each is a `NextbotData` `.tres`.
 - [ ] Survival timer and best time per map, saved locally.
-- [ ] Main menu, pause, credits screen (from `CREDITS.md`).
+- [x] Lives: 3 per game, "CAUGHT · N lives left" notice, game-over screen with New Game / Main Menu / Quit. *Owner request 2026-11-27.*
+- [x] Main menu, pause, credits screen (from `CREDITS.md`). *Pulled forward on owner request (2026-11-27). Mobile pause button arrives with touch controls in M4.*
 - [ ] AdMob via the Poing Studios plugin (MIT): rewarded "revive in place" only. Google UMP consent flow. Test ad units only until release.
 - [ ] Cosmetic player skins (unlock by best time first; purchases later).
 

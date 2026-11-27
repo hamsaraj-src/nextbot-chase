@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1_script")
-run_speed = 8.0
-walk_speed = 5.0
-ground_acceleration = 60.0
+run_speed = 16.0
+walk_speed = 10.0
+ground_acceleration = 120.0
 air_control = 0.7
 gravity = 9.8
 jump_height = 1.3

@@ -76,8 +76,11 @@ The genre norm is omniscient chase (no Search). Keep Search behind a `NextbotDat
 
 ## 5. The player
 
-- First person, two visible arms only (placeholder capsules until there's a model). Arms swing while
-  running and stretch forward on jump, fall, grab and grapple.
+- First person with a procedural body built from primitives (`BodyRig`, values in `BodyTuning`):
+  jointed arms with curled fingers attached to the camera, plus pelvis and legs that show when looking
+  down. Arms pump and legs stride with speed; arms stretch forward and knees tuck on jump and fall
+  (grab and grapple poses arrive with those mechanics). Arms lag behind look turns and dip on landing.
+  Swap for a free rigged model later if wanted.
 - Always sprinting by default on mobile (auto-sprint past 70% stick); `sprint` held on desktop.
 - Jump; strong air control; **no fall damage**.
 - **Ledge grab + mantle:** when moving into a ledge whose top is ≤ 0.6 m above head height, grab and
@@ -105,6 +108,12 @@ The genre norm is omniscient chase (no Search). Keep Search behind a `NextbotDat
 
 The respawn point never changes and is far from most catch locations.
 
+**Lives.** A game has `DeathTuning.lives_per_game` lives (3). Each catch costs one; a centred notice
+("CAUGHT · 2 lives left") shows during the death cam, and "RUN · 3 lives" at the start. There is still
+no persistent HUD. After the last life's death cam, step 5 is replaced by the game-over screen:
+time survived over the game, longest life, then **New Game** (reload the level with full lives),
+**Main Menu** or **Quit** (desktop). Esc does nothing on that screen.
+
 ## 7. Levels
 
 One map around a vertical atrium hub. Every zone has a distinct palette so no minimap is needed.
@@ -127,6 +136,8 @@ Build from a modular kit (walls, doors, floors, lights) — TrenchBroom + func_g
 
 ## 8. Audio
 
+- Buses: Master, Music, SFX. Settings menu: master volume, music on/off + volume, sound effects
+  on/off + volume. Music crossfades between scenes (menu theme → in-level ambient bed).
 - One looping 3D sound per Nextbot (original or CC0 only).
 - Ambient room tone per zone (fluorescent hum in the Backrooms, near silence in tunnels).
 - Player: fast footsteps by surface, wind while falling, grapple fire + zip, grunt on ledge grab.

@@ -48,6 +48,9 @@ Read before any work:
 # Unit + integration tests (GUT, godot_4_7 branch, in addons/gut)
 "$GODOT" --headless -d --path . -s addons/gut/gut_cmdln.gd -gdir=res://test -ginclude_subdirs -gexit
 
+# Regenerate placeholder music and menu sounds (then run the import)
+"$GODOT" --headless --path . --script res://assets/audio/build_placeholder_audio.gd
+
 # Rebuild the M1 graybox (edit build_graybox.gd, never graybox.tscn by hand)
 "$GODOT" --headless --path . --script res://game/levels/graybox/build_graybox.gd
 
@@ -72,7 +75,7 @@ project.godot
 addons/            third-party plugins only (gut now; func_godot in M3; admob in M5)
 assets/            sprites/nextbots, textures, audio/{sfx,music}, models, maps (TrenchBroom .map)
 game/
-  autoload/        events.gd (signal bus), game_state.gd, settings.gd
+  autoload/        events.gd (signal bus), game_state.gd, settings.gd (+ settings_data.gd), audio.gd
   player/          player.tscn, player.gd, camera_rig.gd, grapple.gd, player_tuning.gd, player_tuning.tres
   nextbot/         nextbot.tscn, nextbot.gd, nextbot_brain.gd, nextbot_data.gd, bots/*.tres
   director/        nextbot_director.gd

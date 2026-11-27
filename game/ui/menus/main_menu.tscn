@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/menus/main_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://game/ui/menus/menu_theme.tres" id="2_theme"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/placeholder_menu_theme.wav" id="3_music"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nextbots/placeholder_a.svg" id="4_face_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nextbots/placeholder_b.svg" id="5_face_b"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nextbots/placeholder_c.svg" id="6_face_c"]
+[ext_resource type="PackedScene" path="res://game/ui/menus/settings_menu.tscn" id="7_settings"]
+
+[sub_resource type="Gradient" id="vignette_gradient"]
+offsets = PackedFloat32Array(0.3, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.95)
+
+[sub_resource type="GradientTexture2D" id="vignette"]
+gradient = SubResource("vignette_gradient")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="shade_gradient"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.02, 0.02, 0.025, 0.97, 0.02, 0.02, 0.025, 0.7, 0.02, 0.02, 0.025, 0)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("shade_gradient")
+fill_to = Vector2(1, 0)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+game_scene = "res://game/levels/graybox/graybox.tscn"
+music = ExtResource("3_music")
+faces = Array[Texture2D]([ExtResource("4_face_a"), ExtResource("5_face_b"), ExtResource("6_face_c")])
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.045, 0.04, 0.045, 1)
+
+[node name="Face" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.16)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -720.0
+offset_top = -360.0
+offset_right = -200.0
+offset_bottom = 368.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(260, 364)
+mouse_filter = 2
+texture = ExtResource("4_face_a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("shade")
+expand_mode = 1
+
+[node name="Vignette" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("vignette")
+expand_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 96
+theme_override_constants/margin_bottom = 104
+
+[node name="Column" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 0
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Margin/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.95, 0.93, 1)
+theme_override_colors/font_shadow_color = Color(0.9, 0.1, 0.08, 0.55)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/line_spacing = -26
+theme_override_font_sizes/font_size = 92
+text = "NEXTBOT
+CHASE"
+
+[node name="Accent" type="ColorRect" parent="Margin/Column"]
+custom_minimum_size = Vector2(140, 6)
+layout_mode = 2
+size_flags_horizontal = 0
+color = Color(0.95, 0.18, 0.14, 1)
+
+[node name="Tagline" type="Label" parent="Margin/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.64, 1)
+theme_override_font_sizes/font_size = 22
+text = "They are faster than you. Keep moving."
+
+[node name="Gap" type="Control" parent="Margin/Column"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Margin/Column"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="Start" type="Button" parent="Margin/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start Game"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Margin/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Settings"
+alignment = 0
+
+[node name="CreditsButton" type="Button" parent="Margin/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Margin/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+alignment = 0
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -56.0
+offset_right = 900.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.45, 0.45, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "WASD move  ·  Shift sprint  ·  Space jump  ·  Mouse look  ·  Esc pause"
+
+[node name="Build" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -56.0
+offset_right = -96.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.45, 0.45, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Playtest build"
+horizontal_alignment = 2
+
+[node name="Credits" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Credits"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="Credits"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Credits/Center"]
+custom_minimum_size = Vector2(760, 520)
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Credits/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Credits/Center/Panel/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "CREDITS"
+
+[node name="CreditsText" type="RichTextLabel" parent="Credits/Center/Panel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="Row" type="HBoxContainer" parent="Credits/Center/Panel/Column"]
+layout_mode = 2
+alignment = 2
+
+[node name="CreditsBack" type="Button" parent="Credits/Center/Panel/Column/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("7_settings")]
+layout_mode = 1
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

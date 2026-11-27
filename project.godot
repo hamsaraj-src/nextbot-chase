@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Nextbot Chase"
-run/main_scene="res://game/levels/graybox/graybox.tscn"
+run/main_scene="res://game/ui/menus/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]
@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.7", "Mobile")
 Events="*res://game/autoload/events.gd"
 GameState="*res://game/autoload/game_state.gd"
 Settings="*res://game/autoload/settings.gd"
+Audio="*res://game/autoload/audio.gd"
 
 [debug]
 

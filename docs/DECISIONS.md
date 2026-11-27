@@ -98,3 +98,54 @@ spaces and rooms / maze, hanging too much".
 - Windowed real-time runs showed a few 50–150 ms frames, mostly in the first seconds, with physics
   ~1–2 ms, navigation ~0.1 ms and no pipeline compilations reported; not attributed to game code
   (the test window was unfocused). Revisit if the user still sees hitches with F3 FPS.
+
+## 2026-11-27 — Procedural first-person body, pulled forward from M2
+Owner asked for realistic arm swing while running and legs visible when looking down, during the M1
+playtest round. Options: a procedural body from primitives, or a free CC0 rigged model. **Chose
+procedural** (owner's pick): `game/player/body_rig.gd` builds shoulder/elbow/wrist chains with a palm,
+four two-joint fingers and a thumb under the camera, and a pelvis plus hip/knee/ankle legs at the
+player's feet. Run cycle rate is speed / `stride_length` (capped), swing size blends with speed, air
+pose blends with fall speed; arms lag look turns and dip on landing. All values in
+`body_tuning.tres`; the pose maths are static functions with unit tests. Arms don't cast shadows; legs
+do. The old capsule arms in `player.tscn` were removed. The rig drives node rotations directly, so the
+same code can later pose a CC0 rigged model's bones instead.
+- Player speed is under test: sprint 16 m/s, walk 10 m/s, ground acceleration 120 m/s² (2× the M1
+  start values, after a 10× trial). This breaks pillar 2 (bots 8.5 m/s win straight races) and two
+  tuning tests until the owner decides the final speed.
+
+## 2026-11-27 — Main menu, settings, pause and audio buses, pulled forward from M4/M5
+Owner asked for a real game flow: start screen, settings with sound and music toggles.
+- **Flow.** `project.godot` main scene is now `game/ui/menus/main_menu.tscn` (Start Game, Settings,
+  Credits, Quit on desktop). Start fades to black and loads the graybox. The graybox builder adds a
+  `PauseMenu` (Esc, or losing window/app focus: Resume, Settings, Main Menu, Quit) and a
+  `LevelMusic` node. Smoke tests still run the graybox directly.
+- **Settings.** Options live in `SettingsData` (defaults in `default_settings.tres`), saved by the
+  `Settings` autoload with `ConfigFile` to `user://settings.cfg`. Bad or unknown values in the file fall
+  back to defaults. The settings menu builds its rows from the data and reads slider ranges from the
+  `@export_range` hints, so ranges live in one place. Changes apply live; Back saves.
+- **Audio.** Buses Master / Music / SFX (`default_bus_layout.tres`); Nextbot voices moved to SFX. New
+  `Audio` autoload crossfades music (`audio_tuning.tres`) and plays menu hover/click sounds; it
+  skips playback on the headless Dummy driver like the bots do. Music and UI sounds are original,
+  synthesised by `assets/audio/build_placeholder_audio.gd` (no licence needed); music loops via
+  `edit/loop_mode=2` in the `.import` files.
+- **Player and autoloads.** `player.gd` gets settings through `get_node_or_null("/root/Settings")` and
+  the `apply_settings()` group call, not the `Settings` identifier, because the graybox builder
+  compiles `player.gd` in `--script` mode where autoload names don't exist.
+- **Font.** Godot's default font. Most good free fonts are SIL OFL, which isn't on the allowed licence
+  list; ask the owner before adding one.
+- Menu look: dark background, a drifting and occasionally glitching placeholder Nextbot face, red
+  accent. Feel values (fade time, drift, flicker) are exported on the main menu node.
+
+## 2026-11-27 — Three lives per game, then game over
+Owner asked for a session of 3 lives, then a choice to start a new game or quit.
+- `DeathTuning.lives_per_game = 3`. `GameState` tracks `lives_left` and the current game's life times
+  (session-wide stats stay for playtest medians). `DeathSequence` starts a game in `_ready`, emits
+  `Events.life_lost(lives_left)` on each catch, and when the last life's death cam ends emits
+  `Events.game_over` instead of respawning.
+- Game over keeps the world running (bots keep moving behind the dimmed screen) rather than pausing
+  the tree, matching the death-cam feel; the pause menu ignores Esc and focus loss while it shows.
+- New Game reloads the level (fresh director, bots and lives). Quit is desktop only, like the other
+  menus; mobile uses Main Menu.
+- Lives are shown only as a short notice on start and on each catch, keeping the no-HUD rule.
+- Focus-loss auto-pause now only starts after the window has had focus once, so a window that opens
+  unfocused (seen in Movie Maker runs) doesn't start the game paused.

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BodyTuning" format=3]
+
+[ext_resource type="Script" path="res://game/player/body_tuning.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+shoulder_pitch = 45.0
+elbow_bend = 50.0
+arm_swing = 18.0
+arm_swing_elbow = 10.0
+arm_bob = 0.015
+air_arm_raise = 25.0
+air_elbow_open = 20.0

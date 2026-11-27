@@ -57,6 +57,7 @@ func test_death_tuning_defaults() -> void:
 	var tuning: DeathTuning = load("res://game/death/death_tuning.tres") as DeathTuning
 	assert_eq(tuning.respawn_delay, 2.2)
 	assert_eq(tuning.respawn_grace_time, 1.0)
+	assert_eq(tuning.lives_per_game, 3)
 
 
 func test_bot_faster_than_player() -> void:

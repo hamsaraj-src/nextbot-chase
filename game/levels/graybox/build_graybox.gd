@@ -18,6 +18,10 @@ const GRID_TEXTURE: String = "res://assets/textures/graybox_grid.svg"
 const PLAYER_SCENE: String = "res://game/player/player.tscn"
 const NEXTBOT_SCENE: String = "res://game/nextbot/nextbot.tscn"
 const OVERLAY_SCENE: String = "res://game/ui/debug_overlay.tscn"
+const PAUSE_MENU_SCENE: String = "res://game/ui/menus/pause_menu.tscn"
+const GAME_OVER_SCENE: String = "res://game/ui/menus/game_over_menu.tscn"
+const LEVEL_MUSIC_SCRIPT: String = "res://game/levels/level_music.gd"
+const LEVEL_MUSIC: String = "res://assets/audio/music/placeholder_ambient_drone.wav"
 const DIRECTOR_SCRIPT: String = "res://game/director/nextbot_director.gd"
 const DEATH_SCRIPT: String = "res://game/death/death_sequence.gd"
 const DIRECTOR_TUNING: String = "res://game/director/director_graybox.tres"
@@ -253,12 +257,18 @@ func _add_gameplay(player_spawn: Marker3D) -> void:
 	director.set("player", player)
 	director.set("spawn_points_root", _root.get_node("NextbotSpawns"))
 
-	var death: Node = _add(_root, _new_from_script(DEATH_SCRIPT) as Node, "DeathSequence")
+	# Set before adding: _ready reads tuning.lives_per_game.
+	var death: Node = _new_from_script(DEATH_SCRIPT) as Node
 	death.set("tuning", load(DEATH_TUNING))
 	death.set("player", player)
 	death.set("player_spawn", player_spawn)
+	_add(_root, death, "DeathSequence")
 
 	_add(_root, (load(OVERLAY_SCENE) as PackedScene).instantiate(), "DebugOverlay")
+	_add(_root, (load(GAME_OVER_SCENE) as PackedScene).instantiate(), "GameOverMenu")
+	_add(_root, (load(PAUSE_MENU_SCENE) as PackedScene).instantiate(), "PauseMenu")
+	var music: Node = _add(_root, _new_from_script(LEVEL_MUSIC_SCRIPT) as Node, "LevelMusic")
+	music.set("music", load(LEVEL_MUSIC))
 
 
 func _new_from_script(path: String) -> Object:

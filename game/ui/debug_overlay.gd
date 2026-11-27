@@ -26,8 +26,9 @@ func build_text() -> String:
 	var player: Player = get_tree().get_first_node_in_group("player") as Player
 	if player:
 		lines.append("Speed %.1f m/s%s" % [player.horizontal_speed(), "" if player.is_alive else "  (caught)"])
-	lines.append("Life %.1f s | lives %d | median %.1f s" % [
-			GameState.current_life_time, GameState.lives_this_session, GameState.median_life_time()])
+	lines.append("Life %.1f s | lives left %d | lives this session %d | median %.1f s" % [
+			GameState.current_life_time, GameState.lives_left, GameState.lives_this_session,
+			GameState.median_life_time()])
 	var recent: Array[float] = GameState.life_times.slice(-RECENT_LIVES_SHOWN)
 	if not recent.is_empty():
 		var parts: PackedStringArray = []

@@ -1,48 +1,33 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ceqwiq8pconjy"]
 
-[ext_resource type="Script" path="res://game/player/player.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b8jcf3v7ap6v6" path="res://game/player/player.gd" id="1_script"]
 [ext_resource type="Resource" path="res://game/player/player_tuning.tres" id="2_tuning"]
+[ext_resource type="Script" path="res://game/player/body_rig.gd" id="3_body"]
+[ext_resource type="Resource" path="res://game/player/body_tuning.tres" id="4_body_tuning"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
 height = 1.8
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
-radius = 0.055
-height = 0.7
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arm"]
-albedo_color = Color(0.07, 0.07, 0.08, 1)
-roughness = 0.6
-
-[node name="Player" type="CharacterBody3D" groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1380748487 groups=["player"]]
 collision_layer = 2
-collision_mask = 1
 floor_snap_length = 0.35
 script = ExtResource("1_script")
 tuning = ExtResource("2_tuning")
 
-[node name="Body" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.9, 0)
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1336348627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Head" type="Node3D" parent="."]
-position = Vector3(0, 1.6, 0)
+[node name="Head" type="Node3D" parent="." unique_id=1858215245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
-[node name="Camera" type="Camera3D" parent="Head"]
+[node name="Camera" type="Camera3D" parent="Head" unique_id=1470286909]
 keep_aspect = 0
 current = true
 fov = 100.0
 near = 0.03
 
-[node name="ArmLeft" type="MeshInstance3D" parent="Head/Camera"]
-position = Vector3(-0.28, -0.32, -0.42)
-rotation = Vector3(-1.25, 0.15, 0)
-mesh = SubResource("CapsuleMesh_arm")
-surface_material_override/0 = SubResource("StandardMaterial3D_arm")
-
-[node name="ArmRight" type="MeshInstance3D" parent="Head/Camera"]
-position = Vector3(0.28, -0.32, -0.42)
-rotation = Vector3(-1.25, -0.15, 0)
-mesh = SubResource("CapsuleMesh_arm")
-surface_material_override/0 = SubResource("StandardMaterial3D_arm")
+[node name="BodyRig" type="Node3D" parent="."]
+script = ExtResource("3_body")
+tuning = ExtResource("4_body_tuning")
